@@ -1,0 +1,14 @@
+{
+  "mode": "baseline",
+  "symbol": "do_filp_open",
+  "symbol_addr": "0xffffffff813826d0",
+  "probe_addr": "0xffffffff8138276a",
+  "offset_dec": 154,
+  "offset_hex": "0x9a",
+  "probe_bytes": "e8 b1 00 00 00",
+  "probe_insn": "callq\t0xffffffff81382820 <path_openat>",
+  "prev_addr": "0xffffffff81382767",
+  "prev_bytes": "48 89 de",
+  "prev_insn": "movq\t%rbx, %rsi",
+  "has_uno_nop5": false
+}

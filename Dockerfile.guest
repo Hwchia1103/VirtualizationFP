@@ -1,0 +1,19 @@
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    docker.io \
+    iproute2 \
+    iptables \
+    kmod \
+    procps \
+    util-linux \
+    busybox \
+    libbpf1 \
+    libelf1t64 \
+    zlib1g \
+    jq \
+    python3 \
+    && rm -rf /var/lib/apt/lists/*

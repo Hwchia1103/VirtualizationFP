@@ -1,0 +1,3 @@
+FROM busybox:latest
+COPY src/syscall_bench /usr/local/bin/syscall_bench
+ENTRYPOINT ["/usr/local/bin/syscall_bench"]

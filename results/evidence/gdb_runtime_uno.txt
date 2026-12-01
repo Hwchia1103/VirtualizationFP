@@ -1,0 +1,16 @@
+native_irq_disable () at /atc24/linux/arch/x86/include/asm/irqflags.h:37
+37		asm volatile("cli": : :"memory");
+=== BYTES_AT_PROBE_MINUS_5 ===
+0xffffffff814cbcfb <do_filp_open+171>:	0xe8	0x10	0x90	0xbb	0xff	0xe8	0xfb	0x00
+0xffffffff814cbd03 <do_filp_open+179>:	0x00	0x00	0x49	0x89	0xc6	0x48	0x83	0xf8
+=== DISASM_FROM_PROBE_MINUS_5 ===
+   0xffffffff814cbcfb <do_filp_open+171>:	call   0xffffffff81084d10 <kprobe_nop_tramp>
+   0xffffffff814cbd00 <do_filp_open+176>:	call   0xffffffff814cbe00 <path_openat>
+   0xffffffff814cbd05 <do_filp_open+181>:	mov    %rax,%r14
+   0xffffffff814cbd08 <do_filp_open+184>:	cmp    $0xfffffffffffffff6,%rax
+=== DISASM_AT_PROBE ===
+   0xffffffff814cbd00 <do_filp_open+176>:	call   0xffffffff814cbe00 <path_openat>
+   0xffffffff814cbd05 <do_filp_open+181>:	mov    %rax,%r14
+=== KPROBE_NOP_TRAMP_ADDR ===
+Symbol "kprobe_nop_tramp" is at 0xffffffff81084d10 in a file compiled without debugging.
+[Inferior 1 (process 1) detached]

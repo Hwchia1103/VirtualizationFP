@@ -1,0 +1,17 @@
+{
+  "symbol": "do_filp_open",
+  "offset": "0x9a",
+  "nr_cpus": 2,
+  "kprobe_list": "ffffffff8138276a  k  do_filp_open+0x9a    ",
+  "global_total_hits": 50157,
+  "global_matched_hits": 50000,
+  "targets": [
+    {
+      "label": "A1_r8",
+      "pid": 2802,
+      "cgroup_path": "/sys/fs/cgroup/docker/0a984cabf2ab8ab1b322f76f520422834d7554ed60b3e58799b94f7ea4aa3e34",
+      "cgroup_id": 905,
+      "bpf_hits": 50000
+    }
+  ]
+}

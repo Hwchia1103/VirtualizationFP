@@ -1,0 +1,20 @@
+# Upstream artifact cloned separately at the revision in README.md.
+/atc24-uno-kprobe/
+
+# Generated kernel, guest, and benchmark build outputs.
+/build/
+/guest/
+/src/syscall_bench
+/src/trace_loader
+*.o
+
+# Local build logs. Experiment evidence under results/ is tracked.
+/*.log
+
+# Local tool state and caches.
+/.agents/
+/.aws/
+/.codex/
+__pycache__/
+*.py[cod]
+.DS_Store

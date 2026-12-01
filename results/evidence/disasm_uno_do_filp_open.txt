@@ -1,0 +1,115 @@
+
+/work/build/uno/vmlinux:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+ffffffff814cbc50 <do_filp_open>:
+ffffffff814cbc50: 0f 1f 44 00 00       	nopl	(%rax,%rax)
+ffffffff814cbc55: 55                   	pushq	%rbp
+ffffffff814cbc56: 41 57                	pushq	%r15
+ffffffff814cbc58: 41 56                	pushq	%r14
+ffffffff814cbc5a: 53                   	pushq	%rbx
+ffffffff814cbc5b: 48 81 ec f0 00 00 00 	subq	$0xf0, %rsp
+ffffffff814cbc62: 48 89 d3             	movq	%rdx, %rbx
+ffffffff814cbc65: 65 48 8b 04 25 28 00 00 00   	movq	%gs:0x28, %rax
+ffffffff814cbc6e: 48 89 84 24 e8 00 00 00      	movq	%rax, 0xe8(%rsp)
+ffffffff814cbc76: 8b 6a 10             	movl	0x10(%rdx), %ebp
+ffffffff814cbc79: 65 4c 8b 3d 7f 05 b6 7e      	movq	%gs:0x7eb6057f(%rip), %r15
+ffffffff814cbc81: 49 8b 87 c0 07 00 00 	movq	0x7c0(%r15), %rax
+ffffffff814cbc88: 48 8d 4c 24 68       	leaq	0x68(%rsp), %rcx
+ffffffff814cbc8d: 48 89 4c 24 60       	movq	%rcx, 0x60(%rsp)
+ffffffff814cbc92: c7 44 24 54 00 00 00 00      	movl	$0x0, 0x54(%rsp)
+ffffffff814cbc9a: 89 bc 24 dc 00 00 00 	movl	%edi, 0xdc(%rsp)
+ffffffff814cbca1: 48 89 b4 24 c8 00 00 00      	movq	%rsi, 0xc8(%rsp)
+ffffffff814cbca9: 48 c7 04 24 00 00 00 00      	movq	$0x0, (%rsp)
+ffffffff814cbcb1: 48 c7 44 24 08 00 00 00 00   	movq	$0x0, 0x8(%rsp)
+ffffffff814cbcba: 48 85 c0             	testq	%rax, %rax
+ffffffff814cbcbd: 0f 1f 44 00 08       	nopl	0x8(%rax,%rax)
+ffffffff814cbcc2: 74 0a                	je	0xffffffff814cbcce <do_filp_open+0x7e>
+ffffffff814cbcc4: 8b 48 58             	movl	0x58(%rax), %ecx
+ffffffff814cbcc7: 0f 1f 44 00 08       	nopl	0x8(%rax,%rax)
+ffffffff814cbccc: eb 07                	jmp	0xffffffff814cbcd5 <do_filp_open+0x85>
+ffffffff814cbcce: 0f 1f 44 00 08       	nopl	0x8(%rax,%rax)
+ffffffff814cbcd3: 31 c9                	xorl	%ecx, %ecx
+ffffffff814cbcd5: 89 4c 24 58          	movl	%ecx, 0x58(%rsp)
+ffffffff814cbcd9: 48 89 84 24 d0 00 00 00      	movq	%rax, 0xd0(%rsp)
+ffffffff814cbce1: 48 89 e7             	movq	%rsp, %rdi
+ffffffff814cbce4: 49 89 bf c0 07 00 00 	movq	%rdi, 0x7c0(%r15)
+ffffffff814cbceb: c7 44 24 3c 00 00 00 00      	movl	$0x0, 0x3c(%rsp)
+ffffffff814cbcf3: 89 ea                	movl	%ebp, %edx
+ffffffff814cbcf5: 83 ca 40             	orl	$0x40, %edx
+ffffffff814cbcf8: 48 89 de             	movq	%rbx, %rsi
+ffffffff814cbcfb: 0f 1f 44 00 08       	nopl	0x8(%rax,%rax)
+ffffffff814cbd00: e8 fb 00 00 00       	callq	0xffffffff814cbe00 <path_openat>
+ffffffff814cbd05: 49 89 c6             	movq	%rax, %r14
+ffffffff814cbd08: 48 83 f8 f6          	cmpq	$-0xa, %rax
+ffffffff814cbd0c: 0f 1f 44 00 08       	nopl	0x8(%rax,%rax)
+ffffffff814cbd11: 0f 84 88 00 00 00    	je	0xffffffff814cbd9f <do_filp_open+0x14f>
+ffffffff814cbd17: 49 83 fe 8c          	cmpq	$-0x74, %r14
+ffffffff814cbd1b: 0f 1f 44 00 08       	nopl	0x8(%rax,%rax)
+ffffffff814cbd20: 0f 84 9d 00 00 00    	je	0xffffffff814cbdc3 <do_filp_open+0x173>
+ffffffff814cbd26: 49 8b 87 c0 07 00 00 	movq	0x7c0(%r15), %rax
+ffffffff814cbd2d: 48 8b 88 d0 00 00 00 	movq	0xd0(%rax), %rcx
+ffffffff814cbd34: 49 89 8f c0 07 00 00 	movq	%rcx, 0x7c0(%r15)
+ffffffff814cbd3b: 48 85 c9             	testq	%rcx, %rcx
+ffffffff814cbd3e: 0f 1f 44 00 08       	nopl	0x8(%rax,%rax)
+ffffffff814cbd43: 74 0b                	je	0xffffffff814cbd50 <do_filp_open+0x100>
+ffffffff814cbd45: 8b 50 58             	movl	0x58(%rax), %edx
+ffffffff814cbd48: 0f 1f 44 00 08       	nopl	0x8(%rax,%rax)
+ffffffff814cbd4d: 89 51 58             	movl	%edx, 0x58(%rcx)
+ffffffff814cbd50: 48 8b 78 60          	movq	0x60(%rax), %rdi
+ffffffff814cbd54: 48 83 c0 68          	addq	$0x68, %rax
+ffffffff814cbd58: 48 39 c7             	cmpq	%rax, %rdi
+ffffffff814cbd5b: 0f 1f 44 00 08       	nopl	0x8(%rax,%rax)
+ffffffff814cbd60: 74 0a                	je	0xffffffff814cbd6c <do_filp_open+0x11c>
+ffffffff814cbd62: 0f 1f 44 00 08       	nopl	0x8(%rax,%rax)
+ffffffff814cbd67: e8 54 8a f2 ff       	callq	0xffffffff813f47c0 <kfree>
+ffffffff814cbd6c: 65 48 8b 04 25 28 00 00 00   	movq	%gs:0x28, %rax
+ffffffff814cbd75: 48 3b 84 24 e8 00 00 00      	cmpq	0xe8(%rsp), %rax
+ffffffff814cbd7d: 0f 1f 44 00 08       	nopl	0x8(%rax,%rax)
+ffffffff814cbd82: 75 61                	jne	0xffffffff814cbde5 <do_filp_open+0x195>
+ffffffff814cbd84: 4c 89 f0             	movq	%r14, %rax
+ffffffff814cbd87: 48 81 c4 f0 00 00 00 	addq	$0xf0, %rsp
+ffffffff814cbd8e: 5b                   	popq	%rbx
+ffffffff814cbd8f: 41 5e                	popq	%r14
+ffffffff814cbd91: 41 5f                	popq	%r15
+ffffffff814cbd93: 5d                   	popq	%rbp
+ffffffff814cbd94: 2e 0f 1f 44 00 08    	nopl	%cs:0x8(%rax,%rax)
+ffffffff814cbd9a: e9 e1 ba ba 00       	jmp	0xffffffff82077880 <__x86_return_thunk>
+ffffffff814cbd9f: 48 89 e7             	movq	%rsp, %rdi
+ffffffff814cbda2: 48 89 de             	movq	%rbx, %rsi
+ffffffff814cbda5: 89 ea                	movl	%ebp, %edx
+ffffffff814cbda7: 0f 1f 44 00 08       	nopl	0x8(%rax,%rax)
+ffffffff814cbdac: e8 4f 00 00 00       	callq	0xffffffff814cbe00 <path_openat>
+ffffffff814cbdb1: 49 89 c6             	movq	%rax, %r14
+ffffffff814cbdb4: 49 83 fe 8c          	cmpq	$-0x74, %r14
+ffffffff814cbdb8: 0f 1f 44 00 08       	nopl	0x8(%rax,%rax)
+ffffffff814cbdbd: 0f 85 63 ff ff ff    	jne	0xffffffff814cbd26 <do_filp_open+0xd6>
+ffffffff814cbdc3: 83 cd 20             	orl	$0x20, %ebp
+ffffffff814cbdc6: 48 89 e7             	movq	%rsp, %rdi
+ffffffff814cbdc9: 48 89 de             	movq	%rbx, %rsi
+ffffffff814cbdcc: 89 ea                	movl	%ebp, %edx
+ffffffff814cbdce: 0f 1f 44 00 08       	nopl	0x8(%rax,%rax)
+ffffffff814cbdd3: e8 28 00 00 00       	callq	0xffffffff814cbe00 <path_openat>
+ffffffff814cbdd8: 49 89 c6             	movq	%rax, %r14
+ffffffff814cbddb: 0f 1f 44 00 08       	nopl	0x8(%rax,%rax)
+ffffffff814cbde0: e9 41 ff ff ff       	jmp	0xffffffff814cbd26 <do_filp_open+0xd6>
+ffffffff814cbde5: 0f 1f 44 00 08       	nopl	0x8(%rax,%rax)
+ffffffff814cbdea: e8 51 50 b9 00       	callq	0xffffffff82060e40 <__stack_chk_fail>
+ffffffff814cbdef: 90                   	nop
+ffffffff814cbdf0: 90                   	nop
+ffffffff814cbdf1: 90                   	nop
+ffffffff814cbdf2: 90                   	nop
+ffffffff814cbdf3: 90                   	nop
+ffffffff814cbdf4: 90                   	nop
+ffffffff814cbdf5: 90                   	nop
+ffffffff814cbdf6: 90                   	nop
+ffffffff814cbdf7: 90                   	nop
+ffffffff814cbdf8: 90                   	nop
+ffffffff814cbdf9: 90                   	nop
+ffffffff814cbdfa: 90                   	nop
+ffffffff814cbdfb: 90                   	nop
+ffffffff814cbdfc: 90                   	nop
+ffffffff814cbdfd: 90                   	nop
+ffffffff814cbdfe: 90                   	nop
+ffffffff814cbdff: 90                   	nop
