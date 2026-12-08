@@ -63,6 +63,7 @@ apply_common_config() {
             -e KPROBES_NOP_OPT
     else
         "$LINUX_SRC/scripts/config" --file "$out_dir/.config" \
+            -e CFI_CLANG \
             -d KPROBES_NOP_OPT
     fi
 }
@@ -71,6 +72,12 @@ build_one() {
     local mode="$1"
     local out_dir="$WORK_DIR/build/$mode"
     local env_path="$PATH"
+    local llvm_arg="1"
+    local clang_bin="clang"
+    local lld_bin="ld.lld"
+    local objdump_bin="llvm-objdump"
+
+    mkdir -p "$out_dir"
 
     if [ "$mode" = "uno" ]; then
         if [ ! -x "$UNO_LLVM_BIN/clang" ]; then
@@ -78,35 +85,45 @@ build_one() {
             exit 1
         fi
         env_path="$UNO_LLVM_BIN:$PATH"
+    elif [ "$mode" = "baseline-clang16" ]; then
+        if ! command -v clang-16 >/dev/null 2>&1 || ! command -v ld.lld-16 >/dev/null 2>&1; then
+            echo "=== Installing unmodified Ubuntu clang-16 / lld-16 / llvm-16 ==="
+            apt-get update -qq
+            apt-get install -y -qq --no-install-recommends clang-16 lld-16 llvm-16
+        fi
+        llvm_arg="-16"
+        clang_bin="clang-16"
+        lld_bin="ld.lld-16"
+        objdump_bin="llvm-objdump-16"
     fi
 
     echo "=== Configuring $mode kernel in $out_dir ==="
     apply_common_config "$out_dir" "$mode"
 
-    PATH="$env_path" make -C "$LINUX_SRC" O="$out_dir" LLVM=1 olddefconfig
+    PATH="$env_path" make -C "$LINUX_SRC" O="$out_dir" LLVM="$llvm_arg" olddefconfig
 
     {
         echo "mode=$mode"
         echo "date=$(date -Iseconds)"
         echo "linux_commit=$(git -C "$LINUX_SRC" rev-parse HEAD 2>/dev/null || echo unknown)"
-        echo "clang_path=$(PATH="$env_path" which clang)"
-        echo "clang_version=$(PATH="$env_path" clang --version | head -n1)"
-        echo "lld_version=$(PATH="$env_path" ld.lld --version | head -n1)"
+        echo "clang_path=$(PATH="$env_path" which "$clang_bin")"
+        echo "clang_version=$(PATH="$env_path" "$clang_bin" --version | head -n1)"
+        echo "lld_version=$(PATH="$env_path" "$lld_bin" --version | head -n1)"
         echo "KPROBES_NOP_OPT=$(grep 'CONFIG_KPROBES_NOP_OPT' "$out_dir/.config" || true)"
         echo "OPTPROBES=$(grep 'CONFIG_OPTPROBES=' "$out_dir/.config" || true)"
         echo "CFI_CLANG=$(grep 'CONFIG_CFI_CLANG=' "$out_dir/.config" || true)"
     } > "$out_dir/toolchain_info.txt"
 
-    echo "=== Building $mode kernel (jobs=$JOBS) ==="
-    PATH="$env_path" make -C "$LINUX_SRC" O="$out_dir" LLVM=1 -j"$JOBS" bzImage vmlinux modules
+    echo "=== Building $mode kernel (jobs=$JOBS, LLVM=$llvm_arg) ==="
+    PATH="$env_path" make -C "$LINUX_SRC" O="$out_dir" LLVM="$llvm_arg" -j"$JOBS" bzImage vmlinux modules
 
     # Build kprobe_example.ko sample module against this build directory
-    PATH="$env_path" make -C "$LINUX_SRC" O="$out_dir" LLVM=1 M=samples/kprobes modules
+    PATH="$env_path" make -C "$LINUX_SRC" O="$out_dir" LLVM="$llvm_arg" M=samples/kprobes modules
 
     echo "=== Verifying built artifacts for $mode ==="
     ls -lh "$out_dir/arch/x86/boot/bzImage" "$out_dir/vmlinux" "$out_dir/samples/kprobes/kprobe_example.ko"
     echo "=== Disassembly of kprobe_bench_test_func ($mode) ==="
-    PATH="$env_path" llvm-objdump -d --disassemble-symbols=kprobe_bench_test_func "$out_dir/vmlinux" > "$out_dir/disasm_kprobe_bench_test_func.txt" || true
+    PATH="$env_path" "$objdump_bin" -d --disassemble-symbols=kprobe_bench_test_func "$out_dir/vmlinux" > "$out_dir/disasm_kprobe_bench_test_func.txt" || true
     cat "$out_dir/disasm_kprobe_bench_test_func.txt"
 }
 
@@ -114,6 +131,9 @@ TARGET="${1:-all}"
 case "$TARGET" in
     baseline)
         build_one baseline
+        ;;
+    baseline-clang16)
+        build_one baseline-clang16
         ;;
     uno)
         build_one uno
@@ -123,7 +143,7 @@ case "$TARGET" in
         build_one uno
         ;;
     *)
-        echo "Usage: $0 [baseline|uno|all]" >&2
+        echo "Usage: $0 [baseline|baseline-clang16|uno|all]" >&2
         exit 2
         ;;
 esac

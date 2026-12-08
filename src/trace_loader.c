@@ -15,6 +15,14 @@
 #include <unistd.h>
 
 #define MAX_TARGETS 32
+#define MAX_PROBES 16
+
+struct probe_spec {
+	char symbol[128];
+	size_t offset;
+	struct bpf_link *link;
+	char kprobe_line[512];
+};
 
 struct target_entry {
 	char label[64];
@@ -92,16 +100,19 @@ static int get_cgroup_id_from_path(const char *path, uint64_t *out_id)
 	return -1;
 }
 
-static int read_kprobe_list_match(const char *symbol, char *out, size_t out_sz)
+static int read_kprobe_list_match(const char *symbol, size_t offset, char *out, size_t out_sz)
 {
 	out[0] = '\0';
 	FILE *fp = fopen("/sys/kernel/debug/kprobes/list", "r");
 	if (!fp)
 		return -1;
 
+	char needle[192];
+	snprintf(needle, sizeof(needle), "%s+0x%zx", symbol, offset);
+
 	char line[512];
 	while (fgets(line, sizeof(line), fp)) {
-		if (strstr(line, symbol)) {
+		if (strstr(line, needle) || (offset == 0 && strstr(line, symbol))) {
 			size_t len = strlen(line);
 			while (len > 0 && (line[len - 1] == '\n' || line[len - 1] == '\r'))
 				line[--len] = '\0';
@@ -113,6 +124,26 @@ static int read_kprobe_list_match(const char *symbol, char *out, size_t out_sz)
 	return (out[0] != '\0') ? 0 : -1;
 }
 
+static int parse_probe_spec(const char *arg, struct probe_spec *ps)
+{
+	memset(ps, 0, sizeof(*ps));
+	const char *plus = strchr(arg, '+');
+	if (plus) {
+		size_t slen = (size_t)(plus - arg);
+		if (slen == 0 || slen >= sizeof(ps->symbol))
+			return -1;
+		memcpy(ps->symbol, arg, slen);
+		ps->symbol[slen] = '\0';
+		ps->offset = (size_t)strtoull(plus + 1, NULL, 0);
+	} else {
+		if (arg[0] == '\0' || strlen(arg) >= sizeof(ps->symbol))
+			return -1;
+		snprintf(ps->symbol, sizeof(ps->symbol), "%s", arg);
+		ps->offset = 0;
+	}
+	return 0;
+}
+
 static void usage(const char *prog)
 {
 	fprintf(stderr,
@@ -120,13 +151,14 @@ static void usage(const char *prog)
 		"  --bpf <obj>            Path to syscall_trace.bpf.o (default: ./syscall_trace.bpf.o)\n"
 		"  --symbol <sym>         Kernel symbol to probe (default: do_filp_open)\n"
 		"  --offset <off>         Hex or dec byte offset within symbol (default: 0)\n"
+		"  --probe <sym+off>      Multi-probe spec, e.g. do_filp_open+0x9a (repeatable, max %d)\n"
 		"  --pid <label:pid>      Target guest PID to resolve cgroup v2 ID (repeatable)\n"
 		"  --cgroup-id <lbl:id>   Explicit cgroup v2 ID (repeatable)\n"
 		"  --wait-opt-ms <ms>     Wait after attach for kprobe optimizer (default: 500)\n"
 		"  --ready-file <path>    Write readiness marker after attach+opt+zero\n"
 		"  --stop-file <path>     Poll until this file exists, then snapshot & exit\n"
 		"  --out-json <path>      Write JSON results to file\n",
-		prog);
+		prog, MAX_PROBES);
 }
 
 int main(int argc, char **argv)
@@ -143,10 +175,15 @@ int main(int argc, char **argv)
 	int num_targets = 0;
 	memset(targets, 0, sizeof(targets));
 
+	struct probe_spec probes[MAX_PROBES];
+	int num_probes = 0;
+	memset(probes, 0, sizeof(probes));
+
 	static const struct option long_opts[] = {
 		{"bpf", required_argument, NULL, 'b'},
 		{"symbol", required_argument, NULL, 's'},
 		{"offset", required_argument, NULL, 'o'},
+		{"probe", required_argument, NULL, 'P'},
 		{"pid", required_argument, NULL, 'p'},
 		{"cgroup-id", required_argument, NULL, 'c'},
 		{"wait-opt-ms", required_argument, NULL, 'w'},
@@ -158,7 +195,7 @@ int main(int argc, char **argv)
 	};
 
 	int opt;
-	while ((opt = getopt_long(argc, argv, "b:s:o:p:c:w:r:t:j:h", long_opts, NULL)) != -1) {
+	while ((opt = getopt_long(argc, argv, "b:s:o:P:p:c:w:r:t:j:h", long_opts, NULL)) != -1) {
 		switch (opt) {
 		case 'b':
 			bpf_path = optarg;
@@ -168,6 +205,17 @@ int main(int argc, char **argv)
 			break;
 		case 'o':
 			offset = (size_t)strtoull(optarg, NULL, 0);
+			break;
+		case 'P':
+			if (num_probes >= MAX_PROBES) {
+				fprintf(stderr, "too many probes (max %d)\n", MAX_PROBES);
+				return 2;
+			}
+			if (parse_probe_spec(optarg, &probes[num_probes]) != 0) {
+				fprintf(stderr, "invalid --probe spec: %s\n", optarg);
+				return 2;
+			}
+			num_probes++;
 			break;
 		case 'p': {
 			if (num_targets >= MAX_TARGETS) {
@@ -267,21 +315,30 @@ int main(int argc, char **argv)
 		return 1;
 	}
 
+	if (num_probes == 0) {
+		snprintf(probes[0].symbol, sizeof(probes[0].symbol), "%s", symbol);
+		probes[0].offset = offset;
+		num_probes = 1;
+	}
+
 	int cg_map_fd = bpf_map__fd(cg_map);
 	int st_map_fd = bpf_map__fd(st_map);
 
-	LIBBPF_OPTS(bpf_kprobe_opts, kopts,
-		.offset = offset,
-		.retprobe = false,
-	);
-
-	struct bpf_link *link = bpf_program__attach_kprobe_opts(prog, symbol, &kopts);
-	if (libbpf_get_error(link)) {
-		err = (int)libbpf_get_error(link);
-		fprintf(stderr, "attach_kprobe_opts(%s+0x%zx) failed: %d (%s)\n",
-			symbol, offset, err, strerror(-err));
-		bpf_object__close(obj);
-		return 1;
+	for (int p = 0; p < num_probes; p++) {
+		LIBBPF_OPTS(bpf_kprobe_opts, kopts,
+			.offset = probes[p].offset,
+			.retprobe = false,
+		);
+		probes[p].link = bpf_program__attach_kprobe_opts(prog, probes[p].symbol, &kopts);
+		if (libbpf_get_error(probes[p].link)) {
+			err = (int)libbpf_get_error(probes[p].link);
+			fprintf(stderr, "attach_kprobe_opts(%s+0x%zx) failed: %d (%s)\n",
+				probes[p].symbol, probes[p].offset, err, strerror(-err));
+			for (int k = 0; k < p; k++)
+				bpf_link__destroy(probes[k].link);
+			bpf_object__close(obj);
+			return 1;
+		}
 	}
 
 	/* Allow delayed kprobe optimizer workqueue (OPTIMIZE_DELAY + RCU) to finish */
@@ -293,7 +350,8 @@ int main(int argc, char **argv)
 	uint64_t *vals = calloc((size_t)nr_cpus, sizeof(uint64_t));
 	if (!zeros || !vals) {
 		fprintf(stderr, "calloc per-CPU arrays failed\n");
-		bpf_link__destroy(link);
+		for (int p = 0; p < num_probes; p++)
+			bpf_link__destroy(probes[p].link);
 		bpf_object__close(obj);
 		return 1;
 	}
@@ -307,22 +365,24 @@ int main(int argc, char **argv)
 				targets[i].cgroup_id, strerror(errno));
 			free(zeros);
 			free(vals);
-			bpf_link__destroy(link);
+			for (int p = 0; p < num_probes; p++)
+				bpf_link__destroy(probes[p].link);
 			bpf_object__close(obj);
 			return 1;
 		}
 	}
 
-	char kprobe_line[512];
-	read_kprobe_list_match(symbol, kprobe_line, sizeof(kprobe_line));
+	for (int p = 0; p < num_probes; p++)
+		read_kprobe_list_match(probes[p].symbol, probes[p].offset,
+				       probes[p].kprobe_line, sizeof(probes[p].kprobe_line));
 
 	if (ready_file) {
 		char tmp_path[512];
 		snprintf(tmp_path, sizeof(tmp_path), "%s.tmp.%d", ready_file, getpid());
 		FILE *rf = fopen(tmp_path, "w");
 		if (rf) {
-			fprintf(rf, "pid=%d\nsymbol=%s\noffset=0x%zx\nkprobe_list=%s\n",
-				getpid(), symbol, offset, kprobe_line);
+			fprintf(rf, "pid=%d\nnum_probes=%d\nsymbol=%s\noffset=0x%zx\nkprobe_list=%s\n",
+				getpid(), num_probes, probes[0].symbol, probes[0].offset, probes[0].kprobe_line);
 			fclose(rf);
 			rename(tmp_path, ready_file);
 		}
@@ -336,7 +396,9 @@ int main(int argc, char **argv)
 	}
 
 	/* Snapshot kprobe list while still attached */
-	read_kprobe_list_match(symbol, kprobe_line, sizeof(kprobe_line));
+	for (int p = 0; p < num_probes; p++)
+		read_kprobe_list_match(probes[p].symbol, probes[p].offset,
+				       probes[p].kprobe_line, sizeof(probes[p].kprobe_line));
 
 	/* Snapshot per-CPU counters and sum across all CPUs */
 	uint64_t total_all = 0;
@@ -362,7 +424,8 @@ int main(int argc, char **argv)
 	}
 
 	/* Detach before printing/writing final output */
-	bpf_link__destroy(link);
+	for (int p = 0; p < num_probes; p++)
+		bpf_link__destroy(probes[p].link);
 	bpf_object__close(obj);
 
 	FILE *out_fp = stdout;
@@ -379,12 +442,29 @@ int main(int argc, char **argv)
 		"{\n"
 		"  \"symbol\": \"%s\",\n"
 		"  \"offset\": \"0x%zx\",\n"
+		"  \"num_probes\": %d,\n"
 		"  \"nr_cpus\": %d,\n"
 		"  \"kprobe_list\": \"%s\",\n"
+		"  \"probes\": [\n",
+		probes[0].symbol, probes[0].offset, num_probes, nr_cpus, probes[0].kprobe_line);
+
+	for (int p = 0; p < num_probes; p++) {
+		fprintf(out_fp,
+			"    {\n"
+			"      \"symbol\": \"%s\",\n"
+			"      \"offset\": \"0x%zx\",\n"
+			"      \"kprobe_list\": \"%s\"\n"
+			"    }%s\n",
+			probes[p].symbol, probes[p].offset, probes[p].kprobe_line,
+			(p + 1 < num_probes) ? "," : "");
+	}
+
+	fprintf(out_fp,
+		"  ],\n"
 		"  \"global_total_hits\": %" PRIu64 ",\n"
 		"  \"global_matched_hits\": %" PRIu64 ",\n"
 		"  \"targets\": [\n",
-		symbol, offset, nr_cpus, kprobe_line, total_all, total_matched);
+		total_all, total_matched);
 
 	for (int i = 0; i < num_targets; i++) {
 		fprintf(out_fp,

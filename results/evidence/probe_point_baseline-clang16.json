@@ -1,0 +1,16 @@
+{
+  "symbol": "do_filp_open",
+  "callee": "path_openat",
+  "symbol_addr": "0xffffffff81382c60",
+  "probe_addr": "0xffffffff81382cfc",
+  "offset_dec": 156,
+  "offset_hex": "0x9c",
+  "probe_spec": "do_filp_open+0x9c",
+  "probe_bytes": "e8 af 00 00 00",
+  "probe_insn": "call   ffffffff81382db0 <path_openat>",
+  "prev_addr": "0xffffffff81382cf9",
+  "prev_bytes": "48 89 de",
+  "prev_insn": "mov    %rbx,%rsi",
+  "has_uno_nop5": false,
+  "mode": "baseline-clang16"
+}

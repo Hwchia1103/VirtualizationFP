@@ -1,14 +1,16 @@
 {
-  "mode": "uno",
   "symbol": "do_filp_open",
+  "callee": "path_openat",
   "symbol_addr": "0xffffffff814cbc50",
   "probe_addr": "0xffffffff814cbd00",
   "offset_dec": 176,
   "offset_hex": "0xb0",
+  "probe_spec": "do_filp_open+0xb0",
   "probe_bytes": "e8 fb 00 00 00",
-  "probe_insn": "callq\t0xffffffff814cbe00 <path_openat>",
+  "probe_insn": "call   ffffffff814cbe00 <path_openat>",
   "prev_addr": "0xffffffff814cbcfb",
   "prev_bytes": "0f 1f 44 00 08",
-  "prev_insn": "nopl\t0x8(%rax,%rax)",
-  "has_uno_nop5": true
+  "prev_insn": "nopl   0x8(%rax,%rax,1)",
+  "has_uno_nop5": true,
+  "mode": "uno"
 }

@@ -1,12 +1,44 @@
 # VirtualFP 專題進度紀錄
 
-- **最後更新時間**：2026-12-01 18:29 +08:00
+- **最後更新時間**：2026-12-08 15:25 +08:00
 - **工作區路徑**：`/home/chia/VirtualFP`（無額外 Git worktree）
-- **目前階段**：**全部階段完成並通過驗收**
-- **目前狀態**：**已完成交付**
-- **下一步**：可依 [DEMO.md](file:///home/chia/VirtualFP/DEMO.md) 進行 3–5 分鐘現場展示，或依 [README.md](file:///home/chia/VirtualFP/README.md) 重跑任一階段。
+- **目前階段**：**基礎 4 階段 ＋ 5 項 eBPF 延伸實驗與 10 張 Demo 圖表全部完成並通過驗收**
+- **目前狀態**：**已完成交付（含延伸對照實驗與完整視覺化）**
+- **下一步**：可同步更新 [DEMO.md](file:///home/chia/VirtualFP/DEMO.md) 與 [results/environment_and_conclusion.md](file:///home/chia/VirtualFP/results/environment_and_conclusion.md) 納入今日新數據，即可進行現場展示。
 
-## 最後執行指令與日誌
+---
+
+## 2026-12-08 延伸實驗與 Demo 視覺化進度
+
+### 1. 今日完成的核心實作與背景自動化流程
+- **同編譯器控制核心建置（`baseline-clang16`）**：擴充 [build_kernels.sh](file:///home/chia/VirtualFP/scripts/build_kernels.sh) 新增 `baseline-clang16` 模式，採用未修改官方 Ubuntu `clang-16.0.6` / `lld-16` 並維持 `CONFIG_CFI_CLANG=y`、`# CONFIG_KPROBES_NOP_OPT is not set`（避免觸發修改版 LLVM 的 `X86KprobeOpt` pass），耗時 10m56s 完成編譯並反組譯確認無 `0f 1f 44 00 08` NOP。
+- **eBPF 工具鏈擴充**：
+  - [trace_loader.c](file:///home/chia/VirtualFP/src/trace_loader.c)：新增可重複參數 `--probe <symbol+offset>`，支援同一支 `syscall_trace.bpf.o` 同時附掛多達 16 個 kprobe 並記錄每個掛點的 `/sys/kernel/debug/kprobes/list` 狀態。
+  - [syscall_bench.c](file:///home/chia/VirtualFP/src/syscall_bench.c)：擴充支援 7 種 syscall（`getpid`、`eventfd2`、`read`、`write`、`statx`、`openat`、`mmap_munmap`）。
+- **自動化腳本與分析工具**：新增 [analyze_kprobe_coverage.py](file:///home/chia/VirtualFP/scripts/analyze_kprobe_coverage.py)、[find_multiprobe_sites.py](file:///home/chia/VirtualFP/scripts/find_multiprobe_sites.py)、[run_extended_guest.sh](file:///home/chia/VirtualFP/scripts/run_extended_guest.sh)、[run_extended_pipeline.sh](file:///home/chia/VirtualFP/scripts/run_extended_pipeline.sh)，並擴充 [plot.py](file:///home/chia/VirtualFP/scripts/plot.py) 支援 10 張 Demo 圖表。
+- **背景執行與除錯**：透過 `tmux`（`virtualfp-exp`）脫離背景完成整套延伸流程；針對 Guest 內極簡 `devtmpfs` 缺少 `/dev/fd` 導致 `multiprobe` 腳本 `<(...)` 語法失敗的問題即時修正並補跑完成（60 輪全部 `OK`）。
+
+### 2. 今日實測關鍵數據與驗證結果
+1. **同編譯器版本對照組（`baseline-clang16`，10 輪 `C0/C1`）**：
+   - 程式碼體積：`baseline (clang-18)` `26.64 MB`、`baseline-clang16` `26.66 MB`（僅 `+0.1%`）、`uno` `31.06 MB`（`+16.6%`）。
+   - 未掛探針 `openat()` p50：`A0 (clang-18)` `4,474.5 ns`、`C0 (clang-16)` `4,326.5 ns`（`-148 ns`）、`B0 (Uno)` `5,101.5 ns`（`+775 ns` / `+17.9%`）。
+   - **結論**：完全排除編譯器版本差異，證實 Uno 的未掛探針靜態成本 100% 來自 5-byte NOP 造成的程式碼膨脹與 I-cache 壓力（[clang16_rounds.csv](file:///home/chia/VirtualFP/results/clang16_rounds.csv)、[static_cost_tradeoff.png](file:///home/chia/VirtualFP/results/static_cost_tradeoff.png)）。
+2. **全核心 Trapless 覆蓋率掃描（論文 Table 1 & Table 3 實測）**：
+   - Uno `.text` 實際插入 **838,082 個** `0f 1f 44 00 08`（兩顆 Baseline 皆為 `0`），全核心可最佳化覆蓋率由 **78.9% → 98.0%**；全核心 `callq` 救回 **99.4%**（`201,243 / 202,373`），VFS `openat()` 相關函式 `callq` 救回 **100.0%**（`122 / 122`）（[kprobe_coverage_summary.json](file:///home/chia/VirtualFP/results/kprobe_coverage_summary.json)、[kprobe_coverage.png](file:///home/chia/VirtualFP/results/kprobe_coverage.png)）。
+3. **多探針 eBPF 擴展實驗（`N = 0, 1, 3, 5` 掛點 × 5 輪 × 3 顆核心，共 60 輪）**：
+   - 沿 `openat()` 路徑驗證 5 個不可 boost `callq` 掛點；60 輪全數 `OK`、`bpf_hits = 50,000 / 150,000 / 250,000` 100% 精準；Baseline 與 `baseline-clang16` 皆 `opt=0/N`，Uno 皆 `opt=N/N`。
+   - `N=1, 3` 時 Uno 邊際增量（`+359 ns`, `+816 ns`）低於 Baseline（`+533/+364 ns`, `+1,043/+1,076 ns`）；`N=5` 時三顆核心每掛點斜率接近（`296–347 ns/probe`，Mann-Whitney U `p = 0.35`），原因為 `callq` 僅需單次模擬 trap 且真實 eBPF handler + `get_kprobe()` hash 查找主導每點耗時（[multiprobe_rounds.csv](file:///home/chia/VirtualFP/results/multiprobe_rounds.csv)、[multiprobe_scaling.png](file:///home/chia/VirtualFP/results/multiprobe_scaling.png)）。
+4. **多容器併發吞吐量（2 / 4 容器 × OFF/ON × 3 輪 × 3 顆核心，共 36 輪）**：
+   - 全數 `OK` 且各容器 cgroup v2 `bpf_hits` 100% 精準（100k / 200k）。4 容器開啟 eBPF 後，Baseline 吞吐量下降 `-9.7%`（clang-18）至 `-22.1%`（clang-16），Uno 僅下降 `-2.8%`，但因未掛探針靜態基準較低（`181.9k` vs `210.1k–239.0k ops/s`），絕對吞吐量仍略低（[throughput_rounds.csv](file:///home/chia/VirtualFP/results/throughput_rounds.csv)、[multicontainer_throughput.png](file:///home/chia/VirtualFP/results/multicontainer_throughput.png)）。
+5. **Mini-LEBench 7 種 Syscall 靜態開銷（未掛探針）**：
+   - 涵蓋 `getpid`、`eventfd2`、`read`、`write`、`statx`、`openat`、`mmap_munmap`；`baseline (clang-18)` 與 `baseline-clang16` 基準相近，Uno 跨 7 種 syscall 一致付出 `+10%` 至 `+23%`（平均 **+18.1%**）靜態成本（[mini_lebench_static.csv](file:///home/chia/VirtualFP/results/mini_lebench_static.csv)、[mini_lebench_static.png](file:///home/chia/VirtualFP/results/mini_lebench_static.png)）。
+6. **完整 10 張 Demo 圖表就緒**：新增 `microbench_comparison.png`、`compile_to_runtime_mechanism.png`、`kprobe_coverage.png`、`latency_distribution_and_rounds.png`、`static_cost_tradeoff.png`、`multiprobe_scaling.png`、`multicontainer_throughput.png`、`mini_lebench_static.png`（連同既有 `container_counts.png`、`syscall_latency.png` 共 10 張，全數經視覺檢查確認無文字重疊）。
+
+---
+
+## 2026-12-01 基礎四階段完成紀錄
+
+### 最後執行指令與日誌
 
 - 階段 0 外層建置：`uno-kprobe:latest`（日誌 `/home/chia/VirtualFP/uno-build.log`）
 - 階段 0 共用 Guest Rootfs：`/home/chia/VirtualFP/scripts/build_guest_rootfs.sh`（日誌 `/home/chia/VirtualFP/guest-rootfs-build.log`）

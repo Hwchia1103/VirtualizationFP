@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/eventfd.h>
+#include <sys/mman.h>
 #include <sys/stat.h>
 #include <sys/syscall.h>
 #include <sys/types.h>
@@ -19,6 +20,10 @@ enum bench_mode {
 	MODE_OPENAT = 0,
 	MODE_STATX,
 	MODE_EVENTFD2,
+	MODE_GETPID,
+	MODE_READ,
+	MODE_WRITE,
+	MODE_MMAP_MUNMAP,
 };
 
 static inline uint64_t ts_to_ns(const struct timespec *ts)
@@ -72,7 +77,7 @@ static int pin_cpu(int cpu)
 	return 0;
 }
 
-static int run_one(enum bench_mode mode, const char *path, uint64_t *lat_ns)
+static int run_one(enum bench_mode mode, const char *path, int rw_fd, uint64_t *lat_ns)
 {
 	struct timespec t0, t1;
 	long ret;
@@ -95,7 +100,7 @@ static int run_one(enum bench_mode mode, const char *path, uint64_t *lat_ns)
 		if (lat_ns)
 			*lat_ns = ts_to_ns(&t1) - ts_to_ns(&t0);
 		return (ret < 0) ? -1 : 0;
-	} else {
+	} else if (mode == MODE_EVENTFD2) {
 		clock_gettime(CLOCK_MONOTONIC, &t0);
 		ret = syscall(SYS_eventfd2, 0, EFD_CLOEXEC);
 		clock_gettime(CLOCK_MONOTONIC, &t1);
@@ -105,6 +110,37 @@ static int run_one(enum bench_mode mode, const char *path, uint64_t *lat_ns)
 			return -1;
 		close((int)ret);
 		return 0;
+	} else if (mode == MODE_GETPID) {
+		clock_gettime(CLOCK_MONOTONIC, &t0);
+		ret = syscall(SYS_getpid);
+		clock_gettime(CLOCK_MONOTONIC, &t1);
+		if (lat_ns)
+			*lat_ns = ts_to_ns(&t1) - ts_to_ns(&t0);
+		return (ret <= 0) ? -1 : 0;
+	} else if (mode == MODE_READ) {
+		char buf[64];
+		clock_gettime(CLOCK_MONOTONIC, &t0);
+		ssize_t n = pread(rw_fd, buf, sizeof(buf), 0);
+		clock_gettime(CLOCK_MONOTONIC, &t1);
+		if (lat_ns)
+			*lat_ns = ts_to_ns(&t1) - ts_to_ns(&t0);
+		return (n < 0) ? -1 : 0;
+	} else if (mode == MODE_WRITE) {
+		const char buf[64] = "virtualfp-bench-write-payload";
+		clock_gettime(CLOCK_MONOTONIC, &t0);
+		ssize_t n = pwrite(rw_fd, buf, 16, 0);
+		clock_gettime(CLOCK_MONOTONIC, &t1);
+		if (lat_ns)
+			*lat_ns = ts_to_ns(&t1) - ts_to_ns(&t0);
+		return (n < 0) ? -1 : 0;
+	} else {
+		clock_gettime(CLOCK_MONOTONIC, &t0);
+		void *p = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+		int u = (p != MAP_FAILED) ? munmap(p, 4096) : -1;
+		clock_gettime(CLOCK_MONOTONIC, &t1);
+		if (lat_ns)
+			*lat_ns = ts_to_ns(&t1) - ts_to_ns(&t0);
+		return (p == MAP_FAILED || u != 0) ? -1 : 0;
 	}
 }
 
@@ -112,7 +148,7 @@ static void usage(const char *prog)
 {
 	fprintf(stderr,
 		"Usage: %s [options]\n"
-		"  --syscall <openat|statx|eventfd2>  Target syscall (default: openat)\n"
+		"  --syscall <openat|statx|eventfd2|getpid|read|write|mmap_munmap>\n"
 		"  --path <file>                      Target file on tmpfs (default: /tmp/bench_target)\n"
 		"  --warmup <N>                       Warmup iterations (default: 2000)\n"
 		"  --iters <N>                        Measured iterations (default: 10000)\n"
@@ -171,6 +207,14 @@ int main(int argc, char **argv)
 				mode = MODE_STATX;
 			else if (strcmp(optarg, "eventfd2") == 0)
 				mode = MODE_EVENTFD2;
+			else if (strcmp(optarg, "getpid") == 0)
+				mode = MODE_GETPID;
+			else if (strcmp(optarg, "read") == 0)
+				mode = MODE_READ;
+			else if (strcmp(optarg, "write") == 0)
+				mode = MODE_WRITE;
+			else if (strcmp(optarg, "mmap_munmap") == 0)
+				mode = MODE_MMAP_MUNMAP;
 			else {
 				fprintf(stderr, "unsupported syscall: %s\n", optarg);
 				return 2;
@@ -219,9 +263,17 @@ int main(int argc, char **argv)
 	if (cpu >= 0 && pin_cpu(cpu) != 0)
 		return 1;
 
-	if (mode == MODE_OPENAT || mode == MODE_STATX) {
+	int rw_fd = -1;
+	if (mode == MODE_OPENAT || mode == MODE_STATX || mode == MODE_READ || mode == MODE_WRITE) {
 		if (ensure_target_file(path) != 0)
 			return 1;
+	}
+	if (mode == MODE_READ || mode == MODE_WRITE) {
+		rw_fd = open(path, O_RDWR);
+		if (rw_fd < 0) {
+			fprintf(stderr, "failed to open rw target %s: %s\n", path, strerror(errno));
+			return 1;
+		}
 	}
 
 	/*
@@ -263,7 +315,7 @@ int main(int argc, char **argv)
 
 	/* Warmup phase (excluded from measured counts and samples) */
 	for (uint64_t i = 0; i < warmup; i++) {
-		if (run_one(mode, path, NULL) != 0) {
+		if (run_one(mode, path, rw_fd, NULL) != 0) {
 			fprintf(stderr, "warmup iteration %" PRIu64 " failed: %s\n",
 				i, strerror(errno));
 			return 1;
@@ -305,13 +357,15 @@ int main(int argc, char **argv)
 	clock_gettime(CLOCK_MONOTONIC, &batch_t0);
 	for (uint64_t i = 0; i < iters; i++) {
 		uint64_t ns = 0;
-		if (run_one(mode, path, &ns) == 0)
+		if (run_one(mode, path, rw_fd, &ns) == 0)
 			ok_cnt++;
 		else
 			fail_cnt++;
 		latencies[i] = ns;
 	}
 	clock_gettime(CLOCK_MONOTONIC, &batch_t1);
+	if (rw_fd >= 0)
+		close(rw_fd);
 	uint64_t batch_ns = ts_to_ns(&batch_t1) - ts_to_ns(&batch_t0);
 
 	/*
