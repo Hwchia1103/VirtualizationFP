@@ -1,0 +1,29 @@
+{
+  "mode": "kprobe_cgroup_hash",
+  "symbol": "do_sys_openat2",
+  "offset": "0x8e",
+  "num_probes": 1,
+  "nr_cpus": 2,
+  "kprobe_list": "ffffffff8136ed3e  k  do_sys_openat2+0x8e    ",
+  "probes": [
+    {
+      "symbol": "do_sys_openat2",
+      "offset": "0x8e",
+      "kprobe_list": "ffffffff8136ed3e  k  do_sys_openat2+0x8e    "
+    }
+  ],
+  "global_total_hits": 50067,
+  "global_matched_hits": 50000,
+  "ringbuf_submitted": 0,
+  "ringbuf_dropped": 0,
+  "ringbuf_consumed": 0,
+  "targets": [
+    {
+      "label": "worker",
+      "pid": 9550,
+      "cgroup_path": "/sys/fs/cgroup/docker/c41ea8c9f75e3763fc1aff5609376c927c6740ecae4d2772910111ef76d2bb54",
+      "cgroup_id": 3147,
+      "bpf_hits": 50000
+    }
+  ]
+}

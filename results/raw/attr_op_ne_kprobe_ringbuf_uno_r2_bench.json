@@ -1,0 +1,17 @@
+{
+  "label": "attr_op_ne_kprobe_ringbuf_r2",
+  "syscall": "openat",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 1375249418,
+  "mean_ns": 26375.97,
+  "min_ns": 4547,
+  "p50_ns": 27702,
+  "p95_ns": 39766,
+  "p99_ns": 54869,
+  "max_ns": 5868715
+}

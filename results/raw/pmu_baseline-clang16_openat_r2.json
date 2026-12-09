@@ -1,0 +1,33 @@
+{
+  "cgroup_id": 3029,
+  "syscall_nr1": 257,
+  "syscall_nr2": -1,
+  "enabled_mask": "0x3f",
+  "calls": 20000,
+  "avg_kernel_ns": 187286.01,
+  "ipc": 1.4798,
+  "per_call": {
+    "cycles": 34654.4513,
+    "insns": 51283.1510,
+    "branches": 10116.2537,
+    "br_misses": 57.7293,
+    "l1i_misses": 1798.7404,
+    "itlb_misses": 28.4163
+  },
+  "totals": {
+    "cycles": 693089026,
+    "insns": 1025663019,
+    "branches": 202325075,
+    "br_misses": 1154587,
+    "l1i_misses": 35974808,
+    "itlb_misses": 568326
+  },
+  "read_errors": {
+    "cycles": 0,
+    "insns": 0,
+    "branches": 0,
+    "br_misses": 0,
+    "l1i_misses": 0,
+    "itlb_misses": 0
+  }
+}

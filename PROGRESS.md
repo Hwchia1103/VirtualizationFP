@@ -1,10 +1,49 @@
 # VirtualFP 專題進度紀錄
 
-- **最後更新時間**：2026-12-08 15:25 +08:00
+- **最後更新時間**：2026-12-09 16:58 +08:00
 - **工作區路徑**：`/home/chia/VirtualFP`（無額外 Git worktree）
-- **目前階段**：**基礎 4 階段 ＋ 5 項 eBPF 延伸實驗與 10 張 Demo 圖表全部完成並通過驗收**
-- **目前狀態**：**已完成交付（含延伸對照實驗與完整視覺化）**
-- **下一步**：可同步更新 [DEMO.md](file:///home/chia/VirtualFP/DEMO.md) 與 [results/environment_and_conclusion.md](file:///home/chia/VirtualFP/results/environment_and_conclusion.md) 納入今日新數據，即可進行現場展示。
+- **目前階段**：**全 4 大類 eBPF 深度延伸實驗（基礎 4 階段 ＋ 延伸 5 項 ＋ 盲點 3 項 ＋ 中段觀測 ＋ 執行期安全 ＋ 硬體 vPMU 診斷，共 17 張視覺化圖表）與 `src/` 5 模組重構全部完成**
+- **目前狀態**：**已完成交付**
+- **下一步**：可直接依據 [results/environment_and_conclusion.md](file:///home/chia/VirtualFP/results/environment_and_conclusion.md)、[src/README.md](file:///home/chia/VirtualFP/src/README.md) 與 17 張圖表進行展示或報告撰寫。
+
+---
+
+## 2026-12-09 (Part 3) 執行期安全（Mini-Tetragon ＋ `cgroup_bpf`）、Intel vPMU 診斷與 `src/` 模組化重構
+
+- **Item 3（容器執行期安全，80 輪擴展 ＋ 攻防示範全 `OK`）**：
+  - 跨 5 大安全域（`FILE_OPEN`、`FILE_IO`、`EXECVE`、`PRIVILEGE`、`ESCAPE`）附掛 20 條中段探針（Uno 全 `20/20 [OPTIMIZED]`），結合 `CONFIG_CGROUP_BPF=y` 的 `cgroup/connect4` 與 `cgroup_skb/egress`。
+  - Benign 容器 `5,504` 次規則靜默過濾（`0 alerts`）；Attacker 容器精準抓到 6 筆事件（`/etc/shadow`、`/bench/secret_key`、`bprm_execve`、`commit_creds`、`mount`/`unshare` 逃逸，且連線 port `9999` 遭 `cgroup/connect4` 主動 `-EPERM` 阻斷，`0 drops`）。
+  - 全開 20 條安全規則下：`read()` Uno 快 **-978 ns（-36.9%，`1,669` vs `2,647 ns`）**；`openat()` Uno 在 6/12/20 規則下**全面反超絕對延遲**（`6,244–6,578` vs `6,609–6,640 ns`）。
+- **Item 4（Intel Icelake 硬體 vPMU 靜態開銷診斷，30 輪全 `OK`，`mask=0x3f`）**：
+  - 以 `BPF_MAP_TYPE_PERF_EVENT_ARRAY` ＋ `bpf_perf_event_read_value()` 量測純 Ring-0 未掛探針 Syscall：Uno 跨 5 種 syscall 多退休 **+25.8%–35.1%** 核心指令（執行 5B NOP）、L1-Icache misses 暴增 **+18.3%–45.5%**、iTLB misses 上升至 **+40.0%**，Branch Misses 幾乎不變；雖因現代前端高寬度吞吐 NOP 使核心 IPC 反而升高（`+9%–24%`），I-cache/iTLB 壓力仍導致純核心 Cycles 上升 **+9.3%–15.4%**。
+- **`src/` 模組化重構**：依功能拆分為 `src/core_bench/`、`src/hook_spectrum/`、`src/midfunc_observe/`、`src/runtime_security/`、`src/pmu_diagnosis/` 共 5 個獨立子目錄，各附專屬 `Makefile` 與 `README.md`（並同步更新 [src/README.md](file:///home/chia/VirtualFP/src/README.md)、[Dockerfile.bench](file:///home/chia/VirtualFP/Dockerfile.bench) 與所有 `scripts/` 路徑）。
+- **新產出資料與圖表**：[runtime_sec_scaling.csv](file:///home/chia/VirtualFP/results/runtime_sec_scaling.csv)、[pmu_static_diagnosis.csv](file:///home/chia/VirtualFP/results/pmu_static_diagnosis.csv)、[secpmu_summary.json](file:///home/chia/VirtualFP/results/secpmu_summary.json)、[runtime_security_tetragon.png](file:///home/chia/VirtualFP/results/runtime_security_tetragon.png)、[pmu_static_cost_diagnosis.png](file:///home/chia/VirtualFP/results/pmu_static_cost_diagnosis.png)。
+
+---
+
+## 2026-12-09 (Part 2) 函式中段深度觀測、核心內直方圖與 Mini-Opensnoop RingBuf 串流
+
+- **新增元件與腳本**：
+  - [src/midfunc_common.h](file:///home/chia/VirtualFP/src/midfunc_common.h)、[src/midfunc_observe.bpf.c](file:///home/chia/VirtualFP/src/midfunc_observe.bpf.c)、[src/midfunc_loader.c](file:///home/chia/VirtualFP/src/midfunc_loader.c)、[src/open_workload.c](file:///home/chia/VirtualFP/src/open_workload.c)。
+  - [scripts/find_midfunc_sites.py](file:///home/chia/VirtualFP/scripts/find_midfunc_sites.py)、[scripts/run_midfunc_guest.sh](file:///home/chia/VirtualFP/scripts/run_midfunc_guest.sh)、[scripts/run_midfunc_pipeline.sh](file:///home/chia/VirtualFP/scripts/run_midfunc_pipeline.sh)、[scripts/plot_midfunc.py](file:///home/chia/VirtualFP/scripts/plot_midfunc.py)。
+- **關鍵實測結果（全數 `OK`、無鎖 `inflight` array 零 lockdep 警告）**：
+  1. **三容器併發 VFS 內部路徑深度觀測（Uno 三條中段掛點全 `[OPTIMIZED]`）**：Container A（`/bench/fast_target`, `O_RDONLY`）10,000/10,000 走 RCU fast-path（核心內直方圖 p50 `3,187 ns`）；Container B（`/bench/create_ref`, `O_CREAT|O_RDWR`）5,000/5,000 命中內聯 `open_last_lookups()` → `path_openat+0x250 [OPTIMIZED]` REF-walk 退化（p50 `12,575 ns`，慢 4×）；Container C（`/bench/missing_secret`）3,000/3,000 精準捕捉 `err_code=-2 (-ENOENT)`（p50 `6,588 ns`）；18,000 筆 RingBuf 事件 `0 drops`。
+  2. **核心內直方圖與 RingBuf 傳遞模式（50 輪全 `OK`）**：`midfunc_hist`（Baseline `+709 ns` / Uno `+737 ns`）幾乎與無法辨識 RCU/REF 的 `fentry+fexit`（`+840 / +717 ns`）同價；加入 128-byte Mini-Opensnoop RingBuf 搭配 `BPF_RB_NO_WAKEUP` 僅 `+822 / +954 ns`（`0 drops`），相較預設 `flag=0` 喚醒（`+23.6 / +23.7 µs`）將 RingBuf 開銷降低逾 **25×**。
+  3. **高頻 RingBuf 掉包率壓力掃描（30 輪 × 100k 事件，全 `OK`）**：`16 KB` 掉包 `86.9–89.7%` → `64 KB` 掉包 `49.3–59.1%` → **`256 KB` 起即達 `0.0%` 掉包**並穩定維持 `177k–227k events/s`。
+- **新產出資料與圖表**：[midfunc_obs_rounds.csv](file:///home/chia/VirtualFP/results/midfunc_obs_rounds.csv)、[ringbuf_drop_sweep.csv](file:///home/chia/VirtualFP/results/ringbuf_drop_sweep.csv)、[midfunc_summary.json](file:///home/chia/VirtualFP/results/midfunc_summary.json)、[midfunc_vfs_observability.png](file:///home/chia/VirtualFP/results/midfunc_vfs_observability.png)、[midfunc_hist_and_ringbuf.png](file:///home/chia/VirtualFP/results/midfunc_hist_and_ringbuf.png)。
+
+---
+
+## 2026-12-09 評測盲點補齊實驗（430 輪全部 OK ＋ 3 張新圖表）
+
+- **新增程式碼與自動化腳本**：
+  - [src/spectrum_common.h](file:///home/chia/VirtualFP/src/spectrum_common.h)、[src/ebpf_spectrum.bpf.c](file:///home/chia/VirtualFP/src/ebpf_spectrum.bpf.c)、[src/spectrum_loader.c](file:///home/chia/VirtualFP/src/spectrum_loader.c)（支援 8 種 eBPF 模式：`kprobe_empty`、`kprobe_array`、`kprobe_cgroup_hash`、`kprobe_ringbuf`、`tp_openat`、`raw_tp_openat`、`fentry`、`kprobe_multi`）。
+  - [scripts/find_nonemul_sites.py](file:///home/chia/VirtualFP/scripts/find_nonemul_sites.py)、[scripts/run_blindspot_guest.sh](file:///home/chia/VirtualFP/scripts/run_blindspot_guest.sh)、[scripts/run_blindspot_pipeline.sh](file:///home/chia/VirtualFP/scripts/run_blindspot_pipeline.sh)、[scripts/plot_blindspots.py](file:///home/chia/VirtualFP/scripts/plot_blindspots.py)。
+- **關鍵實測結果（同編譯器 `baseline-clang16` vs. `uno`，430 輪全數 `OK`、200 萬筆 RingBuf 0 drops）**：
+  1. **極短 Syscall ＋ 不可模擬（雙次 `#BP+#DB`）多探針反超**：`getpid`（`N=1`: 633 vs 455 ns, `-28.1%`; `N=2`: 1,074 vs 692 ns, `-35.6%`）、`read`（`N=1`: 845 vs 668 ns, `-20.9%`; `N=5`: 2,618 vs 1,629 ns, `-37.8%`）、`openat`（`N=5`: 6,314 vs 6,118 ns，**正式交叉反超 `N* ≈ 4.33`**）。斜率穩定呈現 Baseline `+446–494 ns/probe` vs. Uno `+239–306 ns/probe`（1.61–1.87×）。
+  2. **完整 eBPF Hook 光譜**：在 `read` 上，Baseline 入口 hook 為 `+165–198 ns`、中段 `callq` 為 `+312 ns`、中段不可模擬躍升至 `+469 ns`；而 Uno 中段（`+236–238 ns`）與入口 `kprobe [FTRACE]`（`+247 ns`）／`kprobe.multi`（`+240 ns`）幾乎無異，僅距 `fentry`（`+215 ns`）約 23 ns。
+  3. **漸進式 Handler 開銷歸因**：在 `read` 上，`empty` 隔離出純探針觸發成本為 Baseline 雙次 trap **`+421 ns`**、單次 `callq` **`+269 ns`** vs. Uno **`+117–119 ns`**（**3.5× / 2.3×**）；`array` 幾乎零成本（`+1–7 ns`）；`cgroup_hash` 加 `+27–115 ns`；`ringbuf` 於高頻 `read` 加 `+96–238 ns`，但於 5 µs 間隔的 `openat` 觸發跨 vCPU epoll IPI 暴增至 `+22.8–27.4 µs`。
+- **新產出資料與圖表**：[nonemul_scaling_rounds.csv](file:///home/chia/VirtualFP/results/nonemul_scaling_rounds.csv)、[hook_spectrum_rounds.csv](file:///home/chia/VirtualFP/results/hook_spectrum_rounds.csv)、[handler_attribution_rounds.csv](file:///home/chia/VirtualFP/results/handler_attribution_rounds.csv)、[blindspot_summary.json](file:///home/chia/VirtualFP/results/blindspot_summary.json)、[nonemul_short_syscall_scaling.png](file:///home/chia/VirtualFP/results/nonemul_short_syscall_scaling.png)、[ebpf_hook_spectrum.png](file:///home/chia/VirtualFP/results/ebpf_hook_spectrum.png)、[ebpf_handler_attribution.png](file:///home/chia/VirtualFP/results/ebpf_handler_attribution.png)。
 
 ---
 

@@ -168,7 +168,142 @@
 
 ---
 
-## 7. 完整 10 張視覺化圖表索引
+## 7. 評測盲點補齊：極短 Syscall 雙次陷阱、完整 Hook 光譜與 Handler 開銷歸因（2026-12-09）
+
+為徹底拆解 Kprobe 與 Uno-kprobe 在真實 eBPF 容器場景下的差距，新增 [ebpf_spectrum.bpf.c](file:///home/chia/VirtualFP/src/ebpf_spectrum.bpf.c)、[spectrum_loader.c](file:///home/chia/VirtualFP/src/spectrum_loader.c)、[find_nonemul_sites.py](file:///home/chia/VirtualFP/scripts/find_nonemul_sites.py) 與 [run_blindspot_guest.sh](file:///home/chia/VirtualFP/scripts/run_blindspot_guest.sh)，於同編譯器控制組（`baseline-clang16` vs. `uno`）執行 **430 輪**容器量測（每輪 50,000 次、固定 CPU 1、`spectrum_loader` 固定 CPU 0 避免 RingBuf consumer 搶佔 CPU 1）。全部 430 輪皆 `status=OK`、`fail_calls=0`、`bpf_hits` 100% 精準，且累計 2,000,000 筆 RingBuf 事件 `drop=0`。
+
+### 7.1 極短 Syscall 與不可模擬（雙次陷阱 `#BP + #DB`）多探針擴展與反超交叉點
+
+不同於第 6.3 節選用的 `callq`（`0xe8`，Linux `int3_emulate_call()` 僅需**單次** trap），本節依 `arch/x86/kernel/kprobes/core.c` 挑選出**既不可 boost 又不可模擬**（Grp2/Grp3 指令 `0xc1`/`0xf6`/`0xf7`，Baseline 必須承受 `#BP` + 硬體 single-step `#DB` **雙次陷阱**，Uno 全數 `opt=N/N [OPTIMIZED]`）之 1× 必經掛點：
+- `getpid()`：`__task_pid_nr_ns` 內 2 條 `shl $0x4`（`0xc1`）
+- `read / pread64()`：`__x64_sys_pread64`（2 條 `testb`/`test` `0xf6`）、`vfs_read`（`testb` `0xf6`）、`shmem_file_read_iter`（2 條 `sar $0xc` `0xc1`）
+- `openat()`：`do_sys_openat2`（`testb` `0xf6`）、`build_open_flags`（`test` `0xf7`、`shr` `0xc1`）、`alloc_fd`（`shr` `0xc1`、`testl` `0xf7`）
+
+| Syscall（未掛探針靜態基準） | 核心 | `N=0` p50 | `N=1` p50 | `N=2` / `N=3` p50 | `N=5` p50 | 每掛點斜率（ns/probe） | 絕對延遲反超交叉點 `N*` |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **`getpid()`** | `baseline-clang16`（雙次 trap） | 182 ns | 633 ns | `N=2`: 1,074 ns | — | **+446 ns/probe** | **`N* ≈ 0.15`**（`N=1` 即反超 **-28.1%**，`N=2` **-35.6%**） |
+| **`getpid()`** | `uno`（NOP-opt） | 213 ns | **455 ns** | `N=2`: **692 ns** | — | **+239 ns/probe**（1.86×） | |
+| **`read / pread64()`** | `baseline-clang16`（雙次 trap） | 371 ns | 845 ns | `N=3`: 1,737 ns | 2,618 ns | **+448 ns/probe** | **`N* ≈ 0.28`**（`N=1` 即反超 **-20.9%**，`N=5` **-37.8%**） |
+| **`read / pread64()`** | `uno`（NOP-opt） | 429 ns | **668 ns** | `N=3`: **1,130 ns** | **1,629 ns** | **+239 ns/probe**（1.87×） | |
+| **`openat()`** | `baseline-clang16`（雙次 trap） | 3,803 ns | 4,383 ns | `N=3`: 5,273 ns | 6,314 ns | **+494 ns/probe** | **`N* ≈ 4.33`**（`N=5` 反超 Baseline **-196 ns**！） |
+| **`openat()`** | `uno`（NOP-opt） | 4,617 ns | 4,810 ns | `N=3`: 5,451 ns | **6,118 ns** | **+306 ns/probe**（1.61×） | |
+
+- **核心發現**：指令是否可模擬是決定 Uno 端到端收益的分水嶺。在不可模擬雙次陷阱指令上，Uno 每掛點邊際開銷穩定較 Baseline 低 **~200 ns/probe**（`1.61–1.87×`）；短 syscall 在單一掛點（`N=1`）即可直接彌補靜態 NOP 稅並反超絕對延遲，即便高靜態稅的 `openat()`（`+814 ns`）亦於 `N=5` 正式交叉反超。
+- 原始資料：`results/nonemul_scaling_rounds.csv`、`results/blindspot_summary.json`、`results/evidence/nonemul_sites_*.json`；圖表：`results/nonemul_short_syscall_scaling.png`。
+
+### 7.2 同任務、不同 eBPF Hook 完整效能光譜（Δp50 over Unprobed OFF）
+
+使用完全相同的容器 cgroup v2 `PERCPU_HASH` 計數邏輯，並排量測函式入口／靜態 Hook 與函式中段 Kprobe（5 輪中位數，單位：ns）：
+
+| Hook 類型 | 掛載位置／底層機制 | `read` Baseline Δp50 | `read` Uno Δp50 | `openat` Baseline Δp50 | `openat` Uno Δp50 |
+|---|---|---:|---:|---:|---:|
+| `raw_tp/sys_enter` | 靜態 raw tracepoint（過濾 `__NR_openat`） | — | — | +83 | +292 |
+| `tp/syscalls/sys_enter_openat` | 靜態 tracepoint | — | — | +294 | +437 |
+| `fentry` | 函式入口（BTF BPF trampoline） | **+177** | +215 | +295 | +585 |
+| `kprobe+0x0` | 函式入口（`CONFIG_KPROBES_ON_FTRACE` `[FTRACE]`） | **+198** | +247 | +350 | +438 |
+| `kprobe.multi` | 函式入口（`CONFIG_FPROBE`） | **+165** | +240 | +320 | +482 |
+| `kprobe` 中段 `callq` | 函式中段（Baseline 單次 trap vs. Uno NOP-opt） | **+312** | **+236** | +285 | +328 |
+| `kprobe` 中段 `non-emul` | 函式中段（Baseline 雙次 trap vs. Uno NOP-opt） | **+469** | **+238** | **+557** | **+411** |
+
+- **回答「為什麼不用 `fentry` 就好？」**：在高信噪比 `read` 實驗中，Baseline 一旦從函式入口（`+165–198 ns`）走入函式中段，不可模擬掛點開銷驟升至 **`+469 ns`**（+2.4× 斷崖）；而 **Uno-kprobe 讓函式中段任意指令（`+236–238 ns`）與函式入口 `kprobe [FTRACE]`（`+247 ns`）／`kprobe.multi`（`+240 ns`）幾乎無異**，與 BTF `fentry`（`+215 ns`）僅差 ~23 ns，卻換取了全核心 98% 指令級中段觀測能力。
+- 原始資料：`results/hook_spectrum_rounds.csv`；圖表：`results/ebpf_hook_spectrum.png`。
+
+### 7.3 漸進式 eBPF Handler 開銷歸因（`read` 高信噪比拆解與 `openat` RingBuf 現象）
+
+在單一掛點上依序堆疊四階 eBPF handler（Δp50 over OFF，單位：ns）：
+
+| Handler 階層 | `read` Base 2-trap | `read` Base 1-trap (`callq`) | `read` Uno 2-trap | `read` Uno 1-trap (`callq`) | 歸因判讀 |
+|---|---:|---:|---:|---:|---|
+| **1. `empty`（`return 0;`）** | **+421 ns** | **+269 ns** | **+119 ns** | **+117 ns** | **純探針觸發 + `get_kprobe()` + `bpf_prog_run`**：Uno 僅 117–119 ns（較雙次 trap 快 **3.5×**、較單次 trap 快 **2.3×**） |
+| **2. `array`（`PERCPU_ARRAY++`）** | +423 ns（`+2`） | +276 ns（`+7`） | +120 ns（`+1`） | +118 ns（`+1`） | Per-CPU array 計數幾乎零成本（**+1–7 ns**） |
+| **3. `cgroup_hash`（`cgid` + `PERCPU_HASH`）** | +463 ns（`+40`） | +303 ns（`+27`） | +235 ns（`+115`） | +231 ns（`+113`） | `bpf_get_current_cgroup_id()` + hash lookup 新增 **+27–115 ns** |
+| **4. `ringbuf`（`pt_regs` + `ktime` + RingBuf）** | +579 ns（`+116`） | +399 ns（`+96`） | +467 ns（`+232`） | +469 ns（`+238`） | `read` 高頻連續到達使 consumer 保持甦醒，事件序列化與提交僅增 **+96–238 ns**（0 drops） |
+
+- **`openat()` RingBuf 跨 vCPU 喚醒教訓**：在 `openat()` 上，Tiers 1–3 呈現完全一致的階層（`empty`: Base 2-trap `+436 ns` vs. Uno `+251–297 ns`；`cgroup_hash`: Base 2-trap `+645 ns` vs. Uno `+268–386 ns`）；但 Tier 4 `ringbuf` 因每次事件間隔約 5 µs、CPU 0 `ring_buffer__poll()` 在事件間隙進入 `epoll_wait` 休眠，導致預設 `bpf_ringbuf_submit(ev, 0)` 每次都觸發跨 vCPU `irq_work_queue()` IPI 喚醒，開銷暴增至 **`+22.8–27.4 µs`**（0 drops），將探針底層節省的數百 ns 稀釋逾百倍——凸顯生產環境 eBPF 工具必須搭配批次喚醒（`BPF_RB_NO_WAKEUP`）才能釋放 Uno-kprobe 效益。
+- 原始資料：`results/handler_attribution_rounds.csv`；圖表：`results/ebpf_handler_attribution.png`。
+
+---
+
+## 8. 函式中段深度觀測、核心內直方圖與 Mini-Opensnoop RingBuf 串流（2026-12-09）
+
+為展示 Uno-kprobe 無法被 `fentry`/`fexit` 或 tracepoint 取代的獨特定位——**函式中段任意指令（含內聯函式內部呼叫點）的低開銷深度觀測**——新增 [midfunc_common.h](file:///home/chia/VirtualFP/src/midfunc_common.h)、[midfunc_observe.bpf.c](file:///home/chia/VirtualFP/src/midfunc_observe.bpf.c)、[midfunc_loader.c](file:///home/chia/VirtualFP/src/midfunc_loader.c)、[open_workload.c](file:///home/chia/VirtualFP/src/open_workload.c) 與自動化管線 [run_midfunc_guest.sh](file:///home/chia/VirtualFP/scripts/run_midfunc_guest.sh)。採用無鎖 `BPF_MAP_TYPE_ARRAY`（`pid & 4095`）紀錄 in-flight 狀態以消除 `#BP` 中斷上下文 lockdep 鎖衝突，並於同編譯器控制組（`baseline-clang16` vs. `uno`）完成三大驗證與量測（全數 `status=OK`）。
+
+### 8.1 三容器併發 VFS 內部路徑深度觀測（RCU Fast-Path vs. 內聯 `open_last_lookups` REF-Walk vs. `-ENOENT`）
+
+在 `do_filp_open()` 第一次 `call path_openat`（`baseline-clang16`: `+0x9c`、`uno`: `+0xb0 [OPTIMIZED]`）透過 `PT_REGS_PARM1(ctx)`（`&nd`，`+0xc8` 偏移取得 `struct filename *`）與 `PT_REGS_PARM2(ctx)`（`struct open_flags *`）即時解析檔名與 flags；同時在**已被編譯器內聯進 `path_openat()` 的 `open_last_lookups()` 內**掛載 `call try_to_unlazy`（`baseline-clang16`: `path_openat+0x189`、`uno`: `path_openat+0x250 [OPTIMIZED]`）偵測中途 RCU→REF-walk 退化，並於 `kretprobe/do_filp_open` 檢查 `IS_ERR` 與寫入每容器 24-bucket `log2` 延遲直方圖：
+
+| 容器（cgroup v2） | 解析檔名（核心中段讀取） | 解析 `open_flag` | 總開啟數 | RCU Fast-Path | Mid-Walk REF-Walk | 錯誤返回（`err_code`） | 核心內直方圖 p50（主峰區間） |
+|---|---|---:|---:|---:|---:|---:|---|
+| **Container A (`rcu_fast`)** | `/bench/fast_target` | `32768` (`O_RDONLY`) | 10,000 | **10,000 (100%)** | 0 | 0 (`0`) | **3,187 ns**（89.9% 落於 `[2µs, 4µs)`） |
+| **Container B (`ref_fallback`)** | `/bench/create_ref` | `32834` (`O_CREAT\|O_RDWR`) | 5,000 | 0 | **5,000 (100%)** | 0 (`0`) | **12,575 ns**（93.5% 落於 `[8µs, 16µs)`，慢 4×） |
+| **Container C (`err_enoent`)** | `/bench/missing_secret` | `32768` (`O_RDONLY`) | 3,000 | 3,000（快取負 dentry） | 0 | **3,000 (`-2 / ENOENT`)** | **6,588 ns**（82.2% 落於 `[4µs, 8µs)`） |
+
+- **為何 `fentry`/`fexit` 做不到**：`open_last_lookups()` 已被編譯器內聯進 `path_openat()`，無獨立函式入口可掛；而 `fentry/try_to_unlazy` 會把所有正常 RCU 開檔結尾的 `complete_walk()` 也混入，唯有掛在 `path_openat+0x250`（Uno `[OPTIMIZED]`）的函式中段探針才能 100% 精準區分三種 VFS 內部路徑，同時以 Mini-Opensnoop RingBuf 無漏收（`18,000 / 18,000`，`0 drops`）串流回使用者空間。
+- 原始資料：`results/evidence/midfunc_branch_demo_{baseline-clang16,uno}.json`；圖表：`results/midfunc_vfs_observability.png`。
+
+### 8.2 核心內直方圖與 Mini-Opensnoop RingBuf 延遲／Drop-Rate 評估
+
+1. **單容器延遲對照（5 輪 × 30,000 次 `openat()`，50 輪全數 `OK`、Δp50 over OFF）**：
+   - `fentry + fexit` 核心內直方圖（無法辨識 RCU/REF）：Baseline **`+840 ns`** vs. Uno **`+717 ns`**。
+   - `midfunc_hist`（3 條中段分支探針＋`kretprobe`＋檔名/flags 解析＋核心內 `log2` 直方圖，不開 RingBuf）：Baseline **`+709 ns`** vs. Uno **`+737 ns`**（完整 VFS 內部觀測幾乎與 `fentry+fexit` 同價）。
+   - `midfunc_rb_batched`（加開 128-byte Mini-Opensnoop RingBuf，`BPF_RB_NO_WAKEUP` + 1 ms 批次消費，4 MB）：Baseline **`+822 ns`** vs. Uno **`+954 ns`**（僅增 ~113–217 ns，**`0 drops`**）。
+   - `midfunc_rb_wakeup`（預設 `flag=0` 喚醒）：Baseline **`+23.6 µs`** vs. Uno **`+23.7 µs`**（`0 drops`）——直接驗證 **`BPF_RB_NO_WAKEUP` 將 RingBuf 延遲衝擊壓低逾 25×**。
+2. **高頻雙容器 RingBuf 緩衝區壓力掃描（2 容器 × 50,000 = 100,000 筆 128-byte 事件，5 ms 批次輪詢，30 輪全數 `OK`）**：
+   - `16 KB`：Baseline 掉包 **89.7%**（`227.7k ev/s`）、Uno **86.9%**（`175.9k ev/s`）
+   - `64 KB`：Baseline 掉包 **59.1%**、Uno **49.3%**
+   - **`256 KB` / `1 MB` / `4 MB`**：兩核心皆達 **0.0% 掉包**，穩定支撐 **177k–227k events/s** 完整 128-byte 容器開檔事件串流。
+- 原始資料：`results/midfunc_obs_rounds.csv`、`results/ringbuf_drop_sweep.csv`、`results/midfunc_summary.json`；圖表：`results/midfunc_hist_and_ringbuf.png`。
+
+---
+
+## 9. 容器執行期安全代理（Mini-Tetragon 20 規則 ＋ `cgroup_bpf` 主動阻斷）（2026-12-09）
+
+為驗證真實容器安全代理（多條中段規則＋主動管控）場景下 Uno-kprobe 的效益，新增 `src/runtime_security/`（[sec_common.h](file:///home/chia/VirtualFP/src/runtime_security/sec_common.h)、[runtime_sec.bpf.c](file:///home/chia/VirtualFP/src/runtime_security/runtime_sec.bpf.c)、[sec_loader.c](file:///home/chia/VirtualFP/src/runtime_security/sec_loader.c)、[sec_attacker.c](file:///home/chia/VirtualFP/src/runtime_security/sec_attacker.c)）與 [find_security_sites.py](file:///home/chia/VirtualFP/scripts/find_security_sites.py)、[run_secpmu_guest.sh](file:///home/chia/VirtualFP/scripts/run_secpmu_guest.sh)，跨 **5 大安全域（`FILE_OPEN`、`FILE_IO`、`EXECVE`、`PRIVILEGE`、`ESCAPE`）** 選定 20 條函式中段探針（Uno 全部 `opt=20/20 [OPTIMIZED]`，Baseline 全部 `opt=0/20`），並啟用 `CONFIG_CGROUP_BPF=y` 的 `SEC("cgroup/connect4")` 與 `SEC("cgroup_skb/egress")` 進行容器級網路主動攔截與封包稽核。
+
+### 9.1 雙容器實戰攻防與主動阻斷驗證（Benign vs. Attacker）
+- **Benign 容器（`cgroup_id=79`，未設封鎖）**：500 次正常 `openat`+`pread` 觸發 `5,504` 次規則檢查全於核心內靜默過濾（**`0 alerts`**），UDP 連線至 `127.0.0.1:8888` 與 `9999` 皆成功（`net_egress_pkts=2`、`88 B`）。
+- **Attacker 容器（`cgroup_id=138`，`cgroup/connect4` 封鎖 port `9999`）**：精準觸發並透過 RingBuf 回收全部 **6 筆安全事件（`0 drops`）**：
+  - `SENSITIVE_FILE_OPEN` × 2（`/etc/shadow`、`/bench/secret_key`）
+  - `PROCESS_EXECVE` × 1（`bprm_execve` 中段）
+  - `CRED_COMMIT_PRIV` × 1（`commit_creds` 中段）
+  - `CONTAINER_ESCAPE` × 1（`path_mount`/`ksys_unshare` 中段）
+  - `CGROUP_CONNECT4_BLOCK` × 1（連線 `:8888` 放行，連線 **`:9999` 被 `cgroup/connect4` 主動回傳 `0` → `-EPERM` (`errno=1`) 攔截**，封包未流出 egress）。
+  - *註：若於核心另啟 `CONFIG_BPF_LSM=y` 並於開機參數加入 `lsm=...,bpf`，同一份 `sec_policies` cgroup map 可無縫延伸至 `SEC("lsm/file_open")` 實作檔案讀取主動阻斷。*
+
+### 9.2 Mini-Tetragon 多規則擴展效能（`0 / 6 / 12 / 20` 規則，80 輪全數 `OK`、`0` 誤報）
+
+| 良性工作負載 | 核心 | `0` 規則 | `6` 規則 | `12` 規則 | `20` 規則（全開） | 全開 20 規則對比 |
+|---|---|---:|---:|---:|---:|---|
+| **`read()`** | `baseline-clang16` (`opt=0/N`) | 369 ns | 364 ns | 2,636 ns | 2,647 ns | Uno 快 **-978 ns（-36.9%）** |
+| **`read()`** | `uno` (`opt=N/N [OPTIMIZED]`) | 437 ns | 428 ns | **1,690 ns** | **1,669 ns** | |
+| **`openat()`** | `baseline-clang16` (`opt=0/N`) | 3,866 ns | 6,640 ns | 6,609 ns | 6,632 ns | Uno 在 6/12/20 規則**全面領先絕對延遲**（`-54` 至 `-365 ns`） |
+| **`openat()`** | `uno` (`opt=N/N [OPTIMIZED]`) | 4,476 ns | **6,511 ns** | **6,244 ns** | **6,578 ns** | |
+
+- 原始資料：`results/runtime_sec_scaling.csv`、`results/evidence/sec_demo_{baseline-clang16,uno}.json`；圖表：`results/runtime_security_tetragon.png`。
+
+---
+
+## 10. eBPF + Intel Icelake 硬體 vPMU 靜態成本微架構診斷（2026-12-09）
+
+利用本機 QEMU/KVM Guest 內建之 Intel Icelake vPMU（8 通用＋3 固定計數器，`enabled_mask=0x3f` 全 6 組硬體計數器開啟、`exclude_user=1, exclude_hv=1` 鎖定純 Ring-0 核心執行），透過 `src/pmu_diagnosis/`（[pmu_diag.bpf.c](file:///home/chia/VirtualFP/src/pmu_diagnosis/pmu_diag.bpf.c) + [pmu_loader.c](file:///home/chia/VirtualFP/src/pmu_diagnosis/pmu_loader.c)）以 `BPF_MAP_TYPE_PERF_EVENT_ARRAY` ＋ `bpf_perf_event_read_value()` 在 `raw_tp/sys_enter` 與 `raw_tp/sys_exit` 精準量測未掛探針之 5 種 Syscall 微架構指標（3 輪 × 20,000 次，30 輪全數 `OK`）：
+
+| Syscall（未掛探針） | 退休核心指令數（Base → Uno） | L1-Icache Misses（Base → Uno） | iTLB Misses（Base → Uno） | Branch Misses 變化 | 核心 IPC（Base → Uno） | 核心 Cycles 增幅 |
+|---|---:|---:|---:|---:|---:|---:|
+| **`getpid`** | 5,602 → 7,570（**+35.1%**） | 765.5 → 937.2（**+22.4%**） | 4.10 → 5.03（**+22.6%**） | +2.8% | 0.73 → 0.90 | **+9.3%** |
+| **`read`** | 7,823 → 10,205（**+30.4%**） | 899.3 → 1,131.8（**+25.8%**） | 5.51 → 7.71（**+40.0%**） | +5.1% | 0.82 → 0.98 | **+11.2%** |
+| **`statx`** | 25,480 → 32,231（**+26.5%**） | 1,503.0 → 1,778.7（**+18.3%**） | 19.14 → 19.22（+0.4%） | -8.8% | 1.17 → 1.44 | +1.4% |
+| **`openat`** | 50,287 → 63,956（**+27.2%**） | 1,798.7 → 2,294.3（**+27.6%**） | 28.82 → 30.24（**+4.9%**） | -1.3% | 1.48 → 1.68 | **+13.7%** |
+| **`mmap+munmap`** | 166,849 → 209,976（**+25.8%**） | 2,354.0 → 3,424.9（**+45.5%**） | 39.50 → 50.55（**+28.0%**） | -1.4% | 1.97 → 2.14 | **+15.4%** |
+
+- **微架構歸因結論**：
+  1. **直接證實 5-byte NOP 額外執行量**：Uno 跨 5 種 Syscall 穩定多退休 **+25.8% 至 +35.1%** 的核心指令（`openat` 每次多執行 `13,669` 條、`mmap+munmap` 多執行 `43,127` 條），而 Branch Misses 幾乎不變（`-8.8%` 至 `+5.1%`），排除分支預測退化。
+  2. **直接證實程式碼膨脹造成 I-Cache / iTLB 壓力**：`.text` 膨脹 `+16.6%`（熱函式達 `+50%`）導致 L1-Icache misses 全面上升 **+18.3% 至 +45.5%**、iTLB misses 上升至 **+40.0%**。
+  3. **高 IPC 下的淨週期代價**：Intel Icelake 前端能以較高 IPC（`+9%–24%`）快速吞吐 5B NOP，使總週期增幅低於指令數增幅，但 L1-Icache/iTLB miss 與前端取指頻寬壓力仍造成 **+9.3% 至 +15.4%** 的純核心週期開銷，與 Mini-LEBench 的端到端 `+18.1%` 靜態成本高度吻合。
+- 原始資料：`results/pmu_static_diagnosis.csv`、`results/secpmu_summary.json`；圖表：`results/pmu_static_cost_diagnosis.png`。
+
+---
+
+## 11. 完整 17 張視覺化圖表索引
 
 1. `results/microbench_comparison.png` — 階段 1 空 handler 微基準（QEMU/KVM `15.4×` vs. 論文實體機 `10.2×`）
 2. `results/compile_to_runtime_mechanism.png` — Compile-time LLVM MIR Pass → Runtime eBPF Attach 與 GDB 活體改寫流程
@@ -177,6 +312,13 @@
 5. `results/syscall_latency.png` — 階段 4 單掛點 A0/A1/B0/B1 延遲與追蹤增量總覽
 6. `results/latency_distribution_and_rounds.png` — 200 萬筆樣本 eCDF 與逐輪配對雜訊檢定（`p = 0.94`）
 7. `results/static_cost_tradeoff.png` — 三方程式碼膨脹與靜態成本拆解（`clang-18` vs. `clang-16` vs. `Uno`）
-8. `results/multiprobe_scaling.png` — 0 / 1 / 3 / 5 掛點 eBPF 延遲擴展曲線與每掛點斜率
+8. `results/multiprobe_scaling.png` — 0 / 1 / 3 / 5 掛點 eBPF 延遲擴展曲線（`callq` 單次模擬 trap）
 9. `results/multicontainer_throughput.png` — 2 / 4 容器併發吞吐量與追蹤降幅比較
 10. `results/mini_lebench_static.png` — 7 種 syscall 未掛探針靜態開銷（Mini-LEBench）
+11. `results/nonemul_short_syscall_scaling.png` — 極短 syscall（`getpid`、`read`）與 `openat` 不可模擬雙次陷阱多探針擴展及反超交叉點
+12. `results/ebpf_hook_spectrum.png` — 完整 eBPF Hook 效能光譜（`raw_tp` / `tp` / `fentry` / `kprobe+0` / `kprobe.multi` / 中段 `callq` & `non-emul`）
+13. `results/ebpf_handler_attribution.png` — 漸進式 eBPF Handler 開銷歸因（`empty` → `array` → `cgroup_hash` → `ringbuf`）
+14. `results/midfunc_vfs_observability.png` — 三容器併發 VFS 中段路徑分流（RCU Fast-Path / 內聯 `open_last_lookups` REF-Walk / `-ENOENT`）與核心內 `log2` 延遲直方圖
+15. `results/midfunc_hist_and_ringbuf.png` — 核心內直方圖與 Mini-Opensnoop RingBuf 延遲（`BPF_RB_NO_WAKEUP` vs. 預設喚醒）及 16 KB–4 MB 高頻掉包率曲線
+16. `results/runtime_security_tetragon.png` — Mini-Tetragon 20 條中段安全規則擴展曲線與 `cgroup/connect4` 主動阻斷攻防矩陣
+17. `results/pmu_static_cost_diagnosis.png` — Intel Icelake 硬體 vPMU 微架構診斷（退休 5B NOP 指令數、L1-Icache Misses 與核心 IPC）

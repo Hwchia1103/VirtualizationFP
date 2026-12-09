@@ -1,0 +1,17 @@
+{
+  "label": "pmu_getpid_r3",
+  "syscall": "getpid",
+  "path": "/bench/pmu_target",
+  "cpu": 1,
+  "warmup": 1000,
+  "total_calls": 20000,
+  "ok_calls": 20000,
+  "fail_calls": 0,
+  "batch_ns": 3562312944,
+  "mean_ns": 178043.93,
+  "min_ns": 164568,
+  "p50_ns": 169698,
+  "p95_ns": 209920,
+  "p99_ns": 262476,
+  "max_ns": 1599341
+}

@@ -1,0 +1,48 @@
+{
+  "mode": "midfunc",
+  "rb_mode": "wakeup",
+  "rb_kb": 4096,
+  "poll_ms": 1,
+  "kprobes": {
+    "rcu_fast": "ffffffff814cbd00  k  do_filp_open+0xb0    [OPTIMIZED]",
+    "ref_fallback": "ffffffff814cc050  k  path_openat+0x250    [OPTIMIZED]",
+    "estale_retry": "ffffffff814cbdd3  k  do_filp_open+0x183    [OPTIMIZED]"
+  },
+  "global": {
+    "rcu_hits": 30273,
+    "ref_hits": 3,
+    "estale_hits": 0,
+    "matched_opens": 30000,
+    "rb_submitted": 30000,
+    "rb_dropped": 0,
+    "rb_consumed": 30000,
+    "rb_drop_pct": 0.0000
+  },
+  "targets": [
+    {
+      "label": "worker",
+      "pid": 2338,
+      "cgroup_id": 787,
+      "total_opens": 30000,
+      "rcu_fast_opens": 30000,
+      "ref_fallback_opens": 0,
+      "estale_retry_opens": 0,
+      "error_opens": 0,
+      "kernel_mean_ns": 3985.94,
+      "kernel_min_ns": 2748,
+      "kernel_max_ns": 1579314,
+      "kernel_hist_p50_ns": 3230.4,
+      "kernel_hist_p95_ns": 6923.1,
+      "last_open_flag": 32768,
+      "last_err_code": 0,
+      "last_filename": "/bench/fast_target",
+      "hist_slots": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25980, 3651, 186, 140, 17, 19, 3, 2, 1, 1, 0, 0, 0]
+    }
+  ],
+  "sample_events": [
+    {"cgroup_id": 787, "pid": 2338, "comm": "open_workload", "filename": "/bench/fast_target", "open_flag": 32768, "path_mode": "RCU_FAST", "err_code": 0, "latency_ns": 8104},
+    {"cgroup_id": 787, "pid": 2338, "comm": "open_workload", "filename": "/bench/fast_target", "open_flag": 32768, "path_mode": "RCU_FAST", "err_code": 0, "latency_ns": 3509},
+    {"cgroup_id": 787, "pid": 2338, "comm": "open_workload", "filename": "/bench/fast_target", "open_flag": 32768, "path_mode": "RCU_FAST", "err_code": 0, "latency_ns": 3414},
+    {"cgroup_id": 787, "pid": 2338, "comm": "open_workload", "filename": "/bench/fast_target", "open_flag": 32768, "path_mode": "RCU_FAST", "err_code": 0, "latency_ns": 4185}
+  ]
+}

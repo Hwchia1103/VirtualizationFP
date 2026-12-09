@@ -1,0 +1,17 @@
+{
+  "label": "sp_op_fentry_r3",
+  "syscall": "openat",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 388830578,
+  "mean_ns": 6696.83,
+  "min_ns": 4300,
+  "p50_ns": 5016,
+  "p95_ns": 8335,
+  "p99_ns": 16333,
+  "max_ns": 9742999
+}

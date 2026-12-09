@@ -1,0 +1,44 @@
+{
+  "mode": "midfunc",
+  "rb_mode": "none",
+  "rb_kb": 4096,
+  "poll_ms": 1,
+  "kprobes": {
+    "rcu_fast": "ffffffff814cbd00  k  do_filp_open+0xb0    [OPTIMIZED]",
+    "ref_fallback": "ffffffff814cc050  k  path_openat+0x250    [OPTIMIZED]",
+    "estale_retry": "ffffffff814cbdd3  k  do_filp_open+0x183    [OPTIMIZED]"
+  },
+  "global": {
+    "rcu_hits": 30097,
+    "ref_hits": 3,
+    "estale_hits": 0,
+    "matched_opens": 30000,
+    "rb_submitted": 0,
+    "rb_dropped": 0,
+    "rb_consumed": 0,
+    "rb_drop_pct": 0.0000
+  },
+  "targets": [
+    {
+      "label": "worker",
+      "pid": 2864,
+      "cgroup_id": 964,
+      "total_opens": 30000,
+      "rcu_fast_opens": 30000,
+      "ref_fallback_opens": 0,
+      "estale_retry_opens": 0,
+      "error_opens": 0,
+      "kernel_mean_ns": 4032.63,
+      "kernel_min_ns": 2720,
+      "kernel_max_ns": 12099160,
+      "kernel_hist_p50_ns": 3150.4,
+      "kernel_hist_p95_ns": 5487.7,
+      "last_open_flag": 32768,
+      "last_err_code": 0,
+      "last_filename": "/bench/fast_target",
+      "hist_slots": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 27867, 1863, 122, 118, 16, 2, 3, 4, 2, 0, 2, 0, 1]
+    }
+  ],
+  "sample_events": [
+  ]
+}

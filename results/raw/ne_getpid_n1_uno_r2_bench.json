@@ -1,0 +1,17 @@
+{
+  "label": "ne_getpid_n1_r2",
+  "syscall": "getpid",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 25086530,
+  "mean_ns": 480.67,
+  "min_ns": 431,
+  "p50_ns": 453,
+  "p95_ns": 481,
+  "p99_ns": 765,
+  "max_ns": 44135
+}

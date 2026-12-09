@@ -1,24 +1,16 @@
-CC ?= clang
+CC ?= gcc
 BPF_CLANG ?= clang
 CFLAGS ?= -O2 -Wall -Wextra
 LDFLAGS_BPF ?= -lbpf -lelf -lz
 
-.PHONY: all clean bench bpf loader
+MODULES := core_bench hook_spectrum midfunc_observe runtime_security pmu_diagnosis
 
-all: syscall_bench syscall_trace.bpf.o trace_loader
+.PHONY: all clean $(MODULES)
 
-bench: syscall_bench
-bpf: syscall_trace.bpf.o
-loader: trace_loader
+all: $(MODULES)
 
-syscall_bench: syscall_bench.c
-	$(CC) $(CFLAGS) -static -o $@ $<
-
-syscall_trace.bpf.o: syscall_trace.bpf.c
-	$(BPF_CLANG) -O2 -g -target bpf -D__TARGET_ARCH_x86 -I/usr/include/x86_64-linux-gnu -c $< -o $@
-
-trace_loader: trace_loader.c
-	$(CC) $(CFLAGS) -o $@ $< $(LDFLAGS_BPF)
+$(MODULES):
+	$(MAKE) -C $@ CC=$(CC) BPF_CLANG=$(BPF_CLANG) CFLAGS="$(CFLAGS)" LDFLAGS_BPF="$(LDFLAGS_BPF)"
 
 clean:
-	rm -f syscall_bench syscall_trace.bpf.o trace_loader
+	for m in $(MODULES); do $(MAKE) -C $$m clean; done

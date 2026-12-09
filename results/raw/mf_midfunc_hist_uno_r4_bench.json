@@ -1,0 +1,12 @@
+{
+  "label": "midfunc_hist_r4",
+  "mode": "rcu",
+  "path": "/bench/fast_target",
+  "total_calls": 30000,
+  "ok_calls": 30000,
+  "fail_calls": 0,
+  "batch_ns": 235782055,
+  "mean_ns": 6892.55,
+  "p50_ns": 5446,
+  "p95_ns": 8179
+}

@@ -1,0 +1,17 @@
+{
+  "label": "ne_openat_n1_r5",
+  "syscall": "openat",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 380599651,
+  "mean_ns": 6418.81,
+  "min_ns": 4366,
+  "p50_ns": 5008,
+  "p95_ns": 7791,
+  "p99_ns": 17708,
+  "max_ns": 12106997
+}

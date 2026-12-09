@@ -1,0 +1,17 @@
+{
+  "label": "sp_rd_kprobe_mid_callq_r5",
+  "syscall": "read",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 38326990,
+  "mean_ns": 737.15,
+  "min_ns": 654,
+  "p50_ns": 691,
+  "p95_ns": 832,
+  "p99_ns": 1147,
+  "max_ns": 47439
+}

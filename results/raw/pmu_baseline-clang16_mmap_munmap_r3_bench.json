@@ -1,0 +1,17 @@
+{
+  "label": "pmu_mmap_munmap_r3",
+  "syscall": "mmap_munmap",
+  "path": "/bench/pmu_target",
+  "cpu": 1,
+  "warmup": 1000,
+  "total_calls": 20000,
+  "ok_calls": 20000,
+  "fail_calls": 0,
+  "batch_ns": 8148936027,
+  "mean_ns": 407348.36,
+  "min_ns": 358803,
+  "p50_ns": 397017,
+  "p95_ns": 452411,
+  "p99_ns": 580607,
+  "max_ns": 3307298
+}

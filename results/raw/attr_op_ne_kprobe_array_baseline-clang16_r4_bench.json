@@ -1,0 +1,17 @@
+{
+  "label": "attr_op_ne_kprobe_array_r4",
+  "syscall": "openat",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 344166786,
+  "mean_ns": 6014.23,
+  "min_ns": 3889,
+  "p50_ns": 4439,
+  "p95_ns": 6835,
+  "p99_ns": 15637,
+  "max_ns": 10264474
+}

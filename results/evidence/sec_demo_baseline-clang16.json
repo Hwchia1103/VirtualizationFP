@@ -1,0 +1,20 @@
+{
+  "num_rules": 20,
+  "opt_rules": 0,
+  "cgroup_net_attached": true,
+  "alerts_emitted": 6,
+  "alerts_dropped": 0,
+  "alerts_consumed": 6,
+  "targets": [
+    {"label": "benign", "pid": 340, "cgroup_id": 79, "total_rule_hits": 5504, "open_inspected": 500, "sensitive_file_alerts": 0, "exec_alerts": 0, "priv_alerts": 0, "escape_alerts": 0, "net_connect_allowed": 2, "net_connect_blocked": 0, "net_egress_pkts": 2, "net_egress_bytes": 88},
+    {"label": "attacker", "pid": 393, "cgroup_id": 138, "total_rule_hits": 113, "open_inspected": 19, "sensitive_file_alerts": 2, "exec_alerts": 1, "priv_alerts": 1, "escape_alerts": 1, "net_connect_allowed": 1, "net_connect_blocked": 1, "net_egress_pkts": 1, "net_egress_bytes": 44}
+  ],
+  "sample_alerts": [
+    {"cgroup_id": 138, "pid": 393, "rule": "SENSITIVE_FILE_OPEN", "action": "ALERT", "comm": "sec_attacker", "detail": "/etc/shadow"},
+    {"cgroup_id": 138, "pid": 393, "rule": "SENSITIVE_FILE_OPEN", "action": "ALERT", "comm": "sec_attacker", "detail": "/bench/secret_key"},
+    {"cgroup_id": 138, "pid": 545, "rule": "PROCESS_EXECVE", "action": "ALERT", "comm": "sec_attacker", "detail": "bprm_execve_midfunc"},
+    {"cgroup_id": 138, "pid": 545, "rule": "CRED_COMMIT_PRIV", "action": "ALERT", "comm": "true", "detail": "commit_creds_midfunc"},
+    {"cgroup_id": 138, "pid": 393, "rule": "CONTAINER_ESCAPE", "action": "ALERT", "comm": "sec_attacker", "detail": "escape_mount_unshare_ptrace"},
+    {"cgroup_id": 138, "pid": 393, "rule": "CGROUP_CONNECT4_BLOCK", "action": "BLOCKED", "comm": "sec_attacker", "detail": "cgroup_connect4_blocked"}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "label": "pmu_read_r2",
+  "syscall": "read",
+  "path": "/bench/pmu_target",
+  "cpu": 1,
+  "warmup": 1000,
+  "total_calls": 20000,
+  "ok_calls": 20000,
+  "fail_calls": 0,
+  "batch_ns": 3598591123,
+  "mean_ns": 179857.31,
+  "min_ns": 164694,
+  "p50_ns": 173140,
+  "p95_ns": 209566,
+  "p99_ns": 260873,
+  "max_ns": 494846
+}

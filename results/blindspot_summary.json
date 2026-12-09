@@ -1,0 +1,1015 @@
+{
+  "nonemul_scaling": {
+    "all_ok": true,
+    "total_rows": 110,
+    "syscalls": {
+      "getpid": {
+        "baseline-clang16": {
+          "0": {
+            "n": 5,
+            "median": 182.0,
+            "q25": 181.0,
+            "q75": 182.0,
+            "iqr": 1.0,
+            "min": 179.0,
+            "max": 186.0,
+            "mean": 182.0
+          },
+          "1": {
+            "n": 5,
+            "median": 633.0,
+            "q25": 631.0,
+            "q75": 637.0,
+            "iqr": 6.0,
+            "min": 625.0,
+            "max": 641.0,
+            "mean": 633.4
+          },
+          "2": {
+            "n": 5,
+            "median": 1074.0,
+            "q25": 1053.0,
+            "q75": 1077.0,
+            "iqr": 24.0,
+            "min": 1052.0,
+            "max": 1095.0,
+            "mean": 1070.2
+          },
+          "slope_ns_per_probe": 445.99999999999994
+        },
+        "uno": {
+          "0": {
+            "n": 5,
+            "median": 213.0,
+            "q25": 210.0,
+            "q75": 218.0,
+            "iqr": 8.0,
+            "min": 204.0,
+            "max": 225.0,
+            "mean": 214.0
+          },
+          "1": {
+            "n": 5,
+            "median": 455.0,
+            "q25": 453.0,
+            "q75": 458.0,
+            "iqr": 5.0,
+            "min": 453.0,
+            "max": 458.0,
+            "mean": 455.4
+          },
+          "2": {
+            "n": 5,
+            "median": 692.0,
+            "q25": 689.0,
+            "q75": 694.0,
+            "iqr": 5.0,
+            "min": 688.0,
+            "max": 702.0,
+            "mean": 693.0
+          },
+          "slope_ns_per_probe": 239.49999999999994
+        },
+        "breakeven_probes": 0.15012106537530268
+      },
+      "read": {
+        "baseline-clang16": {
+          "0": {
+            "n": 5,
+            "median": 371.0,
+            "q25": 365.0,
+            "q75": 372.0,
+            "iqr": 7.0,
+            "min": 355.0,
+            "max": 399.0,
+            "mean": 372.4
+          },
+          "1": {
+            "n": 5,
+            "median": 845.0,
+            "q25": 842.0,
+            "q75": 853.0,
+            "iqr": 11.0,
+            "min": 834.0,
+            "max": 919.0,
+            "mean": 858.6
+          },
+          "3": {
+            "n": 5,
+            "median": 1737.0,
+            "q25": 1730.0,
+            "q75": 1782.0,
+            "iqr": 52.0,
+            "min": 1722.0,
+            "max": 1808.0,
+            "mean": 1755.8
+          },
+          "5": {
+            "n": 5,
+            "median": 2618.0,
+            "q25": 2590.0,
+            "q75": 2652.0,
+            "iqr": 62.0,
+            "min": 2579.0,
+            "max": 2755.0,
+            "mean": 2638.8
+          },
+          "slope_ns_per_probe": 448.22033898305074
+        },
+        "uno": {
+          "0": {
+            "n": 5,
+            "median": 429.0,
+            "q25": 428.0,
+            "q75": 439.0,
+            "iqr": 11.0,
+            "min": 427.0,
+            "max": 455.0,
+            "mean": 435.6
+          },
+          "1": {
+            "n": 5,
+            "median": 668.0,
+            "q25": 668.0,
+            "q75": 669.0,
+            "iqr": 1.0,
+            "min": 664.0,
+            "max": 675.0,
+            "mean": 668.8
+          },
+          "3": {
+            "n": 5,
+            "median": 1130.0,
+            "q25": 1122.0,
+            "q75": 1132.0,
+            "iqr": 10.0,
+            "min": 1117.0,
+            "max": 1180.0,
+            "mean": 1136.2
+          },
+          "5": {
+            "n": 5,
+            "median": 1629.0,
+            "q25": 1593.0,
+            "q75": 1651.0,
+            "iqr": 58.0,
+            "min": 1550.0,
+            "max": 1663.0,
+            "mean": 1617.2
+          },
+          "slope_ns_per_probe": 239.11864406779665
+        },
+        "breakeven_probes": 0.27737699602820803
+      },
+      "openat": {
+        "baseline-clang16": {
+          "0": {
+            "n": 5,
+            "median": 3803.0,
+            "q25": 3792.0,
+            "q75": 3901.0,
+            "iqr": 109.0,
+            "min": 3735.0,
+            "max": 4055.0,
+            "mean": 3857.2
+          },
+          "1": {
+            "n": 5,
+            "median": 4383.0,
+            "q25": 4254.0,
+            "q75": 4400.0,
+            "iqr": 146.0,
+            "min": 4200.0,
+            "max": 4577.0,
+            "mean": 4362.8
+          },
+          "3": {
+            "n": 5,
+            "median": 5273.0,
+            "q25": 5201.0,
+            "q75": 5431.0,
+            "iqr": 230.0,
+            "min": 5143.0,
+            "max": 5486.0,
+            "mean": 5306.8
+          },
+          "5": {
+            "n": 5,
+            "median": 6314.0,
+            "q25": 6208.0,
+            "q75": 6351.0,
+            "iqr": 143.0,
+            "min": 6116.0,
+            "max": 6359.0,
+            "mean": 6269.6
+          },
+          "slope_ns_per_probe": 493.7457627118646
+        },
+        "uno": {
+          "0": {
+            "n": 5,
+            "median": 4617.0,
+            "q25": 4486.0,
+            "q75": 4665.0,
+            "iqr": 179.0,
+            "min": 4415.0,
+            "max": 4701.0,
+            "mean": 4576.8
+          },
+          "1": {
+            "n": 5,
+            "median": 4810.0,
+            "q25": 4721.0,
+            "q75": 4938.0,
+            "iqr": 217.0,
+            "min": 4706.0,
+            "max": 5008.0,
+            "mean": 4836.6
+          },
+          "3": {
+            "n": 5,
+            "median": 5451.0,
+            "q25": 5249.0,
+            "q75": 5454.0,
+            "iqr": 205.0,
+            "min": 5188.0,
+            "max": 5599.0,
+            "mean": 5388.2
+          },
+          "5": {
+            "n": 5,
+            "median": 6118.0,
+            "q25": 6051.0,
+            "q75": 6157.0,
+            "iqr": 106.0,
+            "min": 5871.0,
+            "max": 6468.0,
+            "mean": 6133.0
+          },
+          "slope_ns_per_probe": 305.89830508474574
+        },
+        "breakeven_probes": 4.333303257240814
+      }
+    }
+  },
+  "hook_spectrum": {
+    "all_ok": true,
+    "total_rows": 140,
+    "syscalls": {
+      "read": {
+        "baseline-clang16": {
+          "off": {
+            "n": 5,
+            "median": 379.0,
+            "q25": 368.0,
+            "q75": 397.0,
+            "iqr": 29.0,
+            "min": 368.0,
+            "max": 399.0,
+            "mean": 382.2
+          },
+          "hooks": {
+            "fentry": {
+              "n": 5,
+              "median": 556.0,
+              "q25": 556.0,
+              "q75": 558.0,
+              "iqr": 2.0,
+              "min": 528.0,
+              "max": 559.0,
+              "mean": 551.4,
+              "delta_over_off_ns": 177.0
+            },
+            "kprobe_entry": {
+              "n": 5,
+              "median": 577.0,
+              "q25": 576.0,
+              "q75": 590.0,
+              "iqr": 14.0,
+              "min": 574.0,
+              "max": 594.0,
+              "mean": 582.2,
+              "delta_over_off_ns": 198.0
+            },
+            "kprobe_multi": {
+              "n": 5,
+              "median": 544.0,
+              "q25": 538.0,
+              "q75": 576.0,
+              "iqr": 38.0,
+              "min": 533.0,
+              "max": 586.0,
+              "mean": 555.4,
+              "delta_over_off_ns": 165.0
+            },
+            "kprobe_mid_callq": {
+              "n": 5,
+              "median": 691.0,
+              "q25": 691.0,
+              "q75": 692.0,
+              "iqr": 1.0,
+              "min": 681.0,
+              "max": 693.0,
+              "mean": 689.6,
+              "delta_over_off_ns": 312.0
+            },
+            "kprobe_mid_nonemul": {
+              "n": 5,
+              "median": 848.0,
+              "q25": 838.0,
+              "q75": 852.0,
+              "iqr": 14.0,
+              "min": 837.0,
+              "max": 888.0,
+              "mean": 852.6,
+              "delta_over_off_ns": 469.0
+            }
+          }
+        },
+        "uno": {
+          "off": {
+            "n": 5,
+            "median": 433.0,
+            "q25": 427.0,
+            "q75": 440.0,
+            "iqr": 13.0,
+            "min": 426.0,
+            "max": 456.0,
+            "mean": 436.4
+          },
+          "hooks": {
+            "fentry": {
+              "n": 5,
+              "median": 648.0,
+              "q25": 617.0,
+              "q75": 664.0,
+              "iqr": 47.0,
+              "min": 610.0,
+              "max": 674.0,
+              "mean": 642.6,
+              "delta_over_off_ns": 215.0
+            },
+            "kprobe_entry": {
+              "n": 5,
+              "median": 680.0,
+              "q25": 674.0,
+              "q75": 686.0,
+              "iqr": 12.0,
+              "min": 671.0,
+              "max": 711.0,
+              "mean": 684.4,
+              "delta_over_off_ns": 247.0
+            },
+            "kprobe_multi": {
+              "n": 5,
+              "median": 673.0,
+              "q25": 644.0,
+              "q75": 675.0,
+              "iqr": 31.0,
+              "min": 639.0,
+              "max": 706.0,
+              "mean": 667.4,
+              "delta_over_off_ns": 240.0
+            },
+            "kprobe_mid_callq": {
+              "n": 5,
+              "median": 669.0,
+              "q25": 662.0,
+              "q75": 671.0,
+              "iqr": 9.0,
+              "min": 658.0,
+              "max": 674.0,
+              "mean": 666.8,
+              "delta_over_off_ns": 236.0
+            },
+            "kprobe_mid_nonemul": {
+              "n": 5,
+              "median": 671.0,
+              "q25": 666.0,
+              "q75": 673.0,
+              "iqr": 7.0,
+              "min": 661.0,
+              "max": 675.0,
+              "mean": 669.2,
+              "delta_over_off_ns": 238.0
+            }
+          }
+        }
+      },
+      "openat": {
+        "baseline-clang16": {
+          "off": {
+            "n": 5,
+            "median": 3909.0,
+            "q25": 3783.0,
+            "q75": 3939.0,
+            "iqr": 156.0,
+            "min": 3744.0,
+            "max": 4506.0,
+            "mean": 3976.2
+          },
+          "hooks": {
+            "raw_tp_openat": {
+              "n": 5,
+              "median": 3992.0,
+              "q25": 3955.0,
+              "q75": 4221.0,
+              "iqr": 266.0,
+              "min": 3951.0,
+              "max": 4491.0,
+              "mean": 4122.0,
+              "delta_over_off_ns": 83.0
+            },
+            "tp_openat": {
+              "n": 5,
+              "median": 4203.0,
+              "q25": 4131.0,
+              "q75": 4373.0,
+              "iqr": 242.0,
+              "min": 4005.0,
+              "max": 4675.0,
+              "mean": 4277.4,
+              "delta_over_off_ns": 294.0
+            },
+            "fentry": {
+              "n": 5,
+              "median": 4204.0,
+              "q25": 4202.0,
+              "q75": 4218.0,
+              "iqr": 16.0,
+              "min": 3985.0,
+              "max": 4445.0,
+              "mean": 4210.8,
+              "delta_over_off_ns": 295.0
+            },
+            "kprobe_entry": {
+              "n": 5,
+              "median": 4259.0,
+              "q25": 4075.0,
+              "q75": 4344.0,
+              "iqr": 269.0,
+              "min": 4015.0,
+              "max": 4549.0,
+              "mean": 4248.4,
+              "delta_over_off_ns": 350.0
+            },
+            "kprobe_multi": {
+              "n": 5,
+              "median": 4229.0,
+              "q25": 4095.0,
+              "q75": 4272.0,
+              "iqr": 177.0,
+              "min": 3954.0,
+              "max": 4359.0,
+              "mean": 4181.8,
+              "delta_over_off_ns": 320.0
+            },
+            "kprobe_mid_callq": {
+              "n": 5,
+              "median": 4194.0,
+              "q25": 4167.0,
+              "q75": 4254.0,
+              "iqr": 87.0,
+              "min": 4148.0,
+              "max": 4306.0,
+              "mean": 4213.8,
+              "delta_over_off_ns": 285.0
+            },
+            "kprobe_mid_nonemul": {
+              "n": 5,
+              "median": 4466.0,
+              "q25": 4460.0,
+              "q75": 4497.0,
+              "iqr": 37.0,
+              "min": 4250.0,
+              "max": 4524.0,
+              "mean": 4439.4,
+              "delta_over_off_ns": 557.0
+            }
+          }
+        },
+        "uno": {
+          "off": {
+            "n": 5,
+            "median": 4431.0,
+            "q25": 4428.0,
+            "q75": 4622.0,
+            "iqr": 194.0,
+            "min": 4417.0,
+            "max": 4645.0,
+            "mean": 4508.6
+          },
+          "hooks": {
+            "raw_tp_openat": {
+              "n": 5,
+              "median": 4723.0,
+              "q25": 4659.0,
+              "q75": 4934.0,
+              "iqr": 275.0,
+              "min": 4625.0,
+              "max": 5012.0,
+              "mean": 4790.6,
+              "delta_over_off_ns": 292.0
+            },
+            "tp_openat": {
+              "n": 5,
+              "median": 4868.0,
+              "q25": 4751.0,
+              "q75": 4966.0,
+              "iqr": 215.0,
+              "min": 4721.0,
+              "max": 5008.0,
+              "mean": 4862.8,
+              "delta_over_off_ns": 437.0
+            },
+            "fentry": {
+              "n": 5,
+              "median": 5016.0,
+              "q25": 4901.0,
+              "q75": 5078.0,
+              "iqr": 177.0,
+              "min": 4667.0,
+              "max": 5087.0,
+              "mean": 4949.8,
+              "delta_over_off_ns": 585.0
+            },
+            "kprobe_entry": {
+              "n": 5,
+              "median": 4869.0,
+              "q25": 4749.0,
+              "q75": 5042.0,
+              "iqr": 293.0,
+              "min": 4732.0,
+              "max": 5267.0,
+              "mean": 4931.8,
+              "delta_over_off_ns": 438.0
+            },
+            "kprobe_multi": {
+              "n": 5,
+              "median": 4913.0,
+              "q25": 4779.0,
+              "q75": 4916.0,
+              "iqr": 137.0,
+              "min": 4717.0,
+              "max": 4987.0,
+              "mean": 4862.4,
+              "delta_over_off_ns": 482.0
+            },
+            "kprobe_mid_callq": {
+              "n": 5,
+              "median": 4759.0,
+              "q25": 4734.0,
+              "q75": 4763.0,
+              "iqr": 29.0,
+              "min": 4711.0,
+              "max": 4828.0,
+              "mean": 4759.0,
+              "delta_over_off_ns": 328.0
+            },
+            "kprobe_mid_nonemul": {
+              "n": 5,
+              "median": 4842.0,
+              "q25": 4736.0,
+              "q75": 4951.0,
+              "iqr": 215.0,
+              "min": 4682.0,
+              "max": 4969.0,
+              "mean": 4836.0,
+              "delta_over_off_ns": 411.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "handler_attribution": {
+    "all_ok": true,
+    "total_rows": 180,
+    "cases": {
+      "read": {
+        "off_median_ns": {
+          "baseline-clang16": 382.0,
+          "uno": 434.0
+        },
+        "series": {
+          "baseline-clang16_nonemul": {
+            "kprobe_empty": {
+              "n": 5,
+              "median": 803.0,
+              "q25": 794.0,
+              "q75": 809.0,
+              "iqr": 15.0,
+              "min": 790.0,
+              "max": 828.0,
+              "mean": 804.8,
+              "delta_over_off_ns": 421.0
+            },
+            "kprobe_array": {
+              "n": 5,
+              "median": 805.0,
+              "q25": 803.0,
+              "q75": 805.0,
+              "iqr": 2.0,
+              "min": 801.0,
+              "max": 816.0,
+              "mean": 806.0,
+              "delta_over_off_ns": 423.0
+            },
+            "kprobe_cgroup_hash": {
+              "n": 5,
+              "median": 845.0,
+              "q25": 841.0,
+              "q75": 846.0,
+              "iqr": 5.0,
+              "min": 839.0,
+              "max": 854.0,
+              "mean": 845.0,
+              "delta_over_off_ns": 463.0
+            },
+            "kprobe_ringbuf": {
+              "n": 5,
+              "median": 961.0,
+              "q25": 958.0,
+              "q75": 1043.0,
+              "iqr": 85.0,
+              "min": 955.0,
+              "max": 1447.0,
+              "mean": 1072.8,
+              "delta_over_off_ns": 579.0
+            },
+            "ringbuf_totals": {
+              "sub": 250000,
+              "drop": 0,
+              "cons": 250000
+            }
+          },
+          "baseline-clang16_callq": {
+            "kprobe_empty": {
+              "n": 5,
+              "median": 651.0,
+              "q25": 646.0,
+              "q75": 652.0,
+              "iqr": 6.0,
+              "min": 642.0,
+              "max": 666.0,
+              "mean": 651.4,
+              "delta_over_off_ns": 269.0
+            },
+            "kprobe_array": {
+              "n": 5,
+              "median": 658.0,
+              "q25": 650.0,
+              "q75": 659.0,
+              "iqr": 9.0,
+              "min": 641.0,
+              "max": 666.0,
+              "mean": 654.8,
+              "delta_over_off_ns": 276.0
+            },
+            "kprobe_cgroup_hash": {
+              "n": 5,
+              "median": 685.0,
+              "q25": 682.0,
+              "q75": 700.0,
+              "iqr": 18.0,
+              "min": 679.0,
+              "max": 708.0,
+              "mean": 690.8,
+              "delta_over_off_ns": 303.0
+            },
+            "kprobe_ringbuf": {
+              "n": 5,
+              "median": 781.0,
+              "q25": 780.0,
+              "q75": 784.0,
+              "iqr": 4.0,
+              "min": 780.0,
+              "max": 859.0,
+              "mean": 796.8,
+              "delta_over_off_ns": 399.0
+            },
+            "ringbuf_totals": {
+              "sub": 250000,
+              "drop": 0,
+              "cons": 250000
+            }
+          },
+          "uno_nonemul": {
+            "kprobe_empty": {
+              "n": 5,
+              "median": 553.0,
+              "q25": 553.0,
+              "q75": 553.0,
+              "iqr": 0.0,
+              "min": 543.0,
+              "max": 557.0,
+              "mean": 551.8,
+              "delta_over_off_ns": 119.0
+            },
+            "kprobe_array": {
+              "n": 5,
+              "median": 554.0,
+              "q25": 552.0,
+              "q75": 558.0,
+              "iqr": 6.0,
+              "min": 547.0,
+              "max": 584.0,
+              "mean": 559.0,
+              "delta_over_off_ns": 120.0
+            },
+            "kprobe_cgroup_hash": {
+              "n": 5,
+              "median": 669.0,
+              "q25": 663.0,
+              "q75": 674.0,
+              "iqr": 11.0,
+              "min": 658.0,
+              "max": 733.0,
+              "mean": 679.4,
+              "delta_over_off_ns": 235.0
+            },
+            "kprobe_ringbuf": {
+              "n": 5,
+              "median": 901.0,
+              "q25": 897.0,
+              "q75": 990.0,
+              "iqr": 93.0,
+              "min": 891.0,
+              "max": 1548.0,
+              "mean": 1045.4,
+              "delta_over_off_ns": 467.0
+            },
+            "ringbuf_totals": {
+              "sub": 250000,
+              "drop": 0,
+              "cons": 250000
+            }
+          },
+          "uno_callq": {
+            "kprobe_empty": {
+              "n": 5,
+              "median": 551.0,
+              "q25": 549.0,
+              "q75": 553.0,
+              "iqr": 4.0,
+              "min": 544.0,
+              "max": 553.0,
+              "mean": 550.0,
+              "delta_over_off_ns": 117.0
+            },
+            "kprobe_array": {
+              "n": 5,
+              "median": 552.0,
+              "q25": 546.0,
+              "q75": 555.0,
+              "iqr": 9.0,
+              "min": 543.0,
+              "max": 571.0,
+              "mean": 553.4,
+              "delta_over_off_ns": 118.0
+            },
+            "kprobe_cgroup_hash": {
+              "n": 5,
+              "median": 665.0,
+              "q25": 663.0,
+              "q75": 710.0,
+              "iqr": 47.0,
+              "min": 662.0,
+              "max": 767.0,
+              "mean": 693.4,
+              "delta_over_off_ns": 231.0
+            },
+            "kprobe_ringbuf": {
+              "n": 5,
+              "median": 903.0,
+              "q25": 899.0,
+              "q75": 1374.0,
+              "iqr": 475.0,
+              "min": 895.0,
+              "max": 1464.0,
+              "mean": 1107.0,
+              "delta_over_off_ns": 469.0
+            },
+            "ringbuf_totals": {
+              "sub": 250000,
+              "drop": 0,
+              "cons": 250000
+            }
+          }
+        }
+      },
+      "openat": {
+        "off_median_ns": {
+          "baseline-clang16": 3749.0,
+          "uno": 4511.0
+        },
+        "series": {
+          "baseline-clang16_nonemul": {
+            "kprobe_empty": {
+              "n": 5,
+              "median": 4185.0,
+              "q25": 4170.0,
+              "q75": 4188.0,
+              "iqr": 18.0,
+              "min": 4169.0,
+              "max": 4413.0,
+              "mean": 4225.0,
+              "delta_over_off_ns": 436.0
+            },
+            "kprobe_array": {
+              "n": 5,
+              "median": 4218.0,
+              "q25": 4176.0,
+              "q75": 4338.0,
+              "iqr": 162.0,
+              "min": 4164.0,
+              "max": 4439.0,
+              "mean": 4267.0,
+              "delta_over_off_ns": 469.0
+            },
+            "kprobe_cgroup_hash": {
+              "n": 5,
+              "median": 4394.0,
+              "q25": 4263.0,
+              "q75": 4464.0,
+              "iqr": 201.0,
+              "min": 4185.0,
+              "max": 4789.0,
+              "mean": 4419.0,
+              "delta_over_off_ns": 645.0
+            },
+            "kprobe_ringbuf": {
+              "n": 5,
+              "median": 31149.0,
+              "q25": 31139.0,
+              "q75": 31288.0,
+              "iqr": 149.0,
+              "min": 30756.0,
+              "max": 31473.0,
+              "mean": 31161.0,
+              "delta_over_off_ns": 27400.0
+            },
+            "ringbuf_totals": {
+              "sub": 250000,
+              "drop": 0,
+              "cons": 250000
+            }
+          },
+          "baseline-clang16_callq": {
+            "kprobe_empty": {
+              "n": 5,
+              "median": 4133.0,
+              "q25": 3993.0,
+              "q75": 4153.0,
+              "iqr": 160.0,
+              "min": 3988.0,
+              "max": 4187.0,
+              "mean": 4090.8,
+              "delta_over_off_ns": 384.0
+            },
+            "kprobe_array": {
+              "n": 5,
+              "median": 4167.0,
+              "q25": 4091.0,
+              "q75": 4175.0,
+              "iqr": 84.0,
+              "min": 3993.0,
+              "max": 4256.0,
+              "mean": 4136.4,
+              "delta_over_off_ns": 418.0
+            },
+            "kprobe_cgroup_hash": {
+              "n": 5,
+              "median": 4275.0,
+              "q25": 4077.0,
+              "q75": 4368.0,
+              "iqr": 291.0,
+              "min": 4047.0,
+              "max": 4538.0,
+              "mean": 4261.0,
+              "delta_over_off_ns": 526.0
+            },
+            "kprobe_ringbuf": {
+              "n": 5,
+              "median": 31069.0,
+              "q25": 30517.0,
+              "q75": 31270.0,
+              "iqr": 753.0,
+              "min": 30187.0,
+              "max": 32253.0,
+              "mean": 31059.2,
+              "delta_over_off_ns": 27320.0
+            },
+            "ringbuf_totals": {
+              "sub": 250000,
+              "drop": 0,
+              "cons": 250000
+            }
+          },
+          "uno_nonemul": {
+            "kprobe_empty": {
+              "n": 5,
+              "median": 4762.0,
+              "q25": 4650.0,
+              "q75": 4915.0,
+              "iqr": 265.0,
+              "min": 4559.0,
+              "max": 4947.0,
+              "mean": 4766.6,
+              "delta_over_off_ns": 251.0
+            },
+            "kprobe_array": {
+              "n": 5,
+              "median": 4815.0,
+              "q25": 4782.0,
+              "q75": 4878.0,
+              "iqr": 96.0,
+              "min": 4610.0,
+              "max": 4935.0,
+              "mean": 4804.0,
+              "delta_over_off_ns": 304.0
+            },
+            "kprobe_cgroup_hash": {
+              "n": 5,
+              "median": 4897.0,
+              "q25": 4876.0,
+              "q75": 5014.0,
+              "iqr": 138.0,
+              "min": 4734.0,
+              "max": 5015.0,
+              "mean": 4907.2,
+              "delta_over_off_ns": 386.0
+            },
+            "kprobe_ringbuf": {
+              "n": 5,
+              "median": 27321.0,
+              "q25": 27199.0,
+              "q75": 27625.0,
+              "iqr": 426.0,
+              "min": 27189.0,
+              "max": 27702.0,
+              "mean": 27407.2,
+              "delta_over_off_ns": 22810.0
+            },
+            "ringbuf_totals": {
+              "sub": 250000,
+              "drop": 0,
+              "cons": 250000
+            }
+          },
+          "uno_callq": {
+            "kprobe_empty": {
+              "n": 5,
+              "median": 4808.0,
+              "q25": 4591.0,
+              "q75": 4854.0,
+              "iqr": 263.0,
+              "min": 4591.0,
+              "max": 4892.0,
+              "mean": 4747.2,
+              "delta_over_off_ns": 297.0
+            },
+            "kprobe_array": {
+              "n": 5,
+              "median": 4805.0,
+              "q25": 4762.0,
+              "q75": 4810.0,
+              "iqr": 48.0,
+              "min": 4599.0,
+              "max": 4818.0,
+              "mean": 4758.8,
+              "delta_over_off_ns": 294.0
+            },
+            "kprobe_cgroup_hash": {
+              "n": 5,
+              "median": 4779.0,
+              "q25": 4756.0,
+              "q75": 4973.0,
+              "iqr": 217.0,
+              "min": 4721.0,
+              "max": 4979.0,
+              "mean": 4841.6,
+              "delta_over_off_ns": 268.0
+            },
+            "kprobe_ringbuf": {
+              "n": 5,
+              "median": 27861.0,
+              "q25": 27708.0,
+              "q75": 27912.0,
+              "iqr": 204.0,
+              "min": 27635.0,
+              "max": 28540.0,
+              "mean": 27931.2,
+              "delta_over_off_ns": 23350.0
+            },
+            "ringbuf_totals": {
+              "sub": 250000,
+              "drop": 0,
+              "cons": 250000
+            }
+          }
+        }
+      }
+    }
+  }
+}

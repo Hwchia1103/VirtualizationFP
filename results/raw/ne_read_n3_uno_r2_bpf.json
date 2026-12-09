@@ -1,0 +1,39 @@
+{
+  "mode": "kprobe_cgroup_hash",
+  "symbol": "__x64_sys_pread64",
+  "offset": "0x68",
+  "num_probes": 3,
+  "nr_cpus": 2,
+  "kprobe_list": "ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]",
+  "probes": [
+    {
+      "symbol": "__x64_sys_pread64",
+      "offset": "0x68",
+      "kprobe_list": "ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]"
+    },
+    {
+      "symbol": "__x64_sys_pread64",
+      "offset": "0x97",
+      "kprobe_list": "ffffffff814b3ff7  k  __x64_sys_pread64+0x97    [OPTIMIZED]"
+    },
+    {
+      "symbol": "vfs_read",
+      "offset": "0x12d",
+      "kprobe_list": "ffffffff814b2d4d  k  vfs_read+0x12d    [OPTIMIZED]"
+    }
+  ],
+  "global_total_hits": 150070,
+  "global_matched_hits": 150000,
+  "ringbuf_submitted": 0,
+  "ringbuf_dropped": 0,
+  "ringbuf_consumed": 0,
+  "targets": [
+    {
+      "label": "worker",
+      "pid": 3093,
+      "cgroup_path": "/sys/fs/cgroup/docker/cb608ca97887be4bec5e4a19d00011aa0ef9b6f98401cc1fa59ea6778c2141f4",
+      "cgroup_id": 1023,
+      "bpf_hits": 150000
+    }
+  ]
+}

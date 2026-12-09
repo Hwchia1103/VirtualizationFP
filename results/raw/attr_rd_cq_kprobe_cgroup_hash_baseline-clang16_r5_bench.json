@@ -1,0 +1,17 @@
+{
+  "label": "attr_rd_cq_kprobe_cgroup_hash_r5",
+  "syscall": "read",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 37150571,
+  "mean_ns": 716.17,
+  "min_ns": 651,
+  "p50_ns": 682,
+  "p95_ns": 718,
+  "p99_ns": 871,
+  "max_ns": 45502
+}

@@ -1,0 +1,17 @@
+{
+  "label": "ss_openat_n20_r3",
+  "syscall": "openat",
+  "path": "/bench/app_data",
+  "cpu": 1,
+  "warmup": 1000,
+  "total_calls": 30000,
+  "ok_calls": 30000,
+  "fail_calls": 0,
+  "batch_ns": 280747198,
+  "mean_ns": 8538.12,
+  "min_ns": 6144,
+  "p50_ns": 6632,
+  "p95_ns": 9694,
+  "p99_ns": 25098,
+  "max_ns": 10475077
+}

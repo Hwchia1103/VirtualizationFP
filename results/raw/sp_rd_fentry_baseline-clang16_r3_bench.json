@@ -1,0 +1,17 @@
+{
+  "label": "sp_rd_fentry_r3",
+  "syscall": "read",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 30571085,
+  "mean_ns": 590.24,
+  "min_ns": 503,
+  "p50_ns": 556,
+  "p95_ns": 605,
+  "p99_ns": 631,
+  "max_ns": 128994
+}

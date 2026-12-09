@@ -1,0 +1,29 @@
+{
+  "mode": "tp_openat",
+  "symbol": "tp:syscalls/sys_enter_openat",
+  "offset": "0x0",
+  "num_probes": 1,
+  "nr_cpus": 2,
+  "kprobe_list": "",
+  "probes": [
+    {
+      "symbol": "tp:syscalls/sys_enter_openat",
+      "offset": "0x0",
+      "kprobe_list": ""
+    }
+  ],
+  "global_total_hits": 2013,
+  "global_matched_hits": 2000,
+  "ringbuf_submitted": 0,
+  "ringbuf_dropped": 0,
+  "ringbuf_consumed": 0,
+  "targets": [
+    {
+      "label": "worker",
+      "pid": 1054,
+      "cgroup_path": "/sys/fs/cgroup/docker/b5a47c1a7ef7971720085fc8bf0a9dede91ebbb5984ae1647dc5fd9ec70ecc6c",
+      "cgroup_id": 315,
+      "bpf_hits": 2000
+    }
+  ]
+}

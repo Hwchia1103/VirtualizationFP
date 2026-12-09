@@ -1,0 +1,29 @@
+{
+  "mode": "raw_tp_openat",
+  "symbol": "raw_tp:sys_enter",
+  "offset": "0x0",
+  "num_probes": 1,
+  "nr_cpus": 2,
+  "kprobe_list": "",
+  "probes": [
+    {
+      "symbol": "raw_tp:sys_enter",
+      "offset": "0x0",
+      "kprobe_list": ""
+    }
+  ],
+  "global_total_hits": 50067,
+  "global_matched_hits": 50000,
+  "ringbuf_submitted": 0,
+  "ringbuf_dropped": 0,
+  "ringbuf_consumed": 0,
+  "targets": [
+    {
+      "label": "worker",
+      "pid": 19769,
+      "cgroup_path": "/sys/fs/cgroup/docker/350065eba6126d81624be73e2ea31cb45a86bac71f1782d2f40892d71160a7e8",
+      "cgroup_id": 6687,
+      "bpf_hits": 50000
+    }
+  ]
+}

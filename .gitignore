@@ -4,8 +4,14 @@
 # Generated kernel, guest, and benchmark build outputs.
 /build/
 /guest/
-/src/syscall_bench
-/src/trace_loader
+/src/core_bench/syscall_bench
+/src/core_bench/trace_loader
+/src/hook_spectrum/spectrum_loader
+/src/midfunc_observe/midfunc_loader
+/src/midfunc_observe/open_workload
+/src/runtime_security/sec_loader
+/src/runtime_security/sec_attacker
+/src/pmu_diagnosis/pmu_loader
 *.o
 
 # Local build logs. Experiment evidence under results/ is tracked.

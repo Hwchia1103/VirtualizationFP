@@ -1,0 +1,17 @@
+{
+  "label": "smk_getpid2_r1",
+  "syscall": "getpid",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 500,
+  "total_calls": 2000,
+  "ok_calls": 2000,
+  "fail_calls": 0,
+  "batch_ns": 2302215,
+  "mean_ns": 1123.88,
+  "min_ns": 1060,
+  "p50_ns": 1075,
+  "p95_ns": 1118,
+  "p99_ns": 1188,
+  "max_ns": 42862
+}

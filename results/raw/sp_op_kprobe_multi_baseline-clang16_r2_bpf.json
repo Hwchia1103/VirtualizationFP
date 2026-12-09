@@ -1,0 +1,29 @@
+{
+  "mode": "kprobe_multi",
+  "symbol": "do_filp_open",
+  "offset": "0x0",
+  "num_probes": 1,
+  "nr_cpus": 2,
+  "kprobe_list": "",
+  "probes": [
+    {
+      "symbol": "do_filp_open",
+      "offset": "0x0",
+      "kprobe_list": ""
+    }
+  ],
+  "global_total_hits": 50127,
+  "global_matched_hits": 50000,
+  "ringbuf_submitted": 0,
+  "ringbuf_dropped": 0,
+  "ringbuf_consumed": 0,
+  "targets": [
+    {
+      "label": "worker",
+      "pid": 13393,
+      "cgroup_path": "/sys/fs/cgroup/docker/2ad7ffb3878e95231819e0d790674c6f64b0fd40997d7da14ad3331b1497e963",
+      "cgroup_id": 4445,
+      "bpf_hits": 50000
+    }
+  ]
+}

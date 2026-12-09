@@ -1,0 +1,17 @@
+{
+  "label": "sp_rd_kprobe_mid_nonemul_r3",
+  "syscall": "read",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 35995672,
+  "mean_ns": 694.64,
+  "min_ns": 635,
+  "p50_ns": 661,
+  "p95_ns": 721,
+  "p99_ns": 734,
+  "max_ns": 147106
+}

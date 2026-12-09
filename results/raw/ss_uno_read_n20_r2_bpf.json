@@ -1,0 +1,13 @@
+{
+  "num_rules": 20,
+  "opt_rules": 20,
+  "cgroup_net_attached": false,
+  "alerts_emitted": 0,
+  "alerts_dropped": 0,
+  "alerts_consumed": 0,
+  "targets": [
+    {"label": "worker", "pid": 3642, "cgroup_id": 1082, "total_rule_hits": 150000, "open_inspected": 0, "sensitive_file_alerts": 0, "exec_alerts": 0, "priv_alerts": 0, "escape_alerts": 0, "net_connect_allowed": 0, "net_connect_blocked": 0, "net_egress_pkts": 0, "net_egress_bytes": 0}
+  ],
+  "sample_alerts": [
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "mode": "fentry",
+  "symbol": "fentry:do_filp_open",
+  "offset": "0x0",
+  "num_probes": 1,
+  "nr_cpus": 2,
+  "kprobe_list": "",
+  "probes": [
+    {
+      "symbol": "fentry:do_filp_open",
+      "offset": "0x0",
+      "kprobe_list": ""
+    }
+  ],
+  "global_total_hits": 50128,
+  "global_matched_hits": 50000,
+  "ringbuf_submitted": 0,
+  "ringbuf_dropped": 0,
+  "ringbuf_consumed": 0,
+  "targets": [
+    {
+      "label": "worker",
+      "pid": 17725,
+      "cgroup_path": "/sys/fs/cgroup/docker/4b54e6285af50a3014f2621b9666a53f991ede14a7090c04f89be0985d2c13c6",
+      "cgroup_id": 5979,
+      "bpf_hits": 50000
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "label": "midfunc_rb_wakeup_r5",
+  "mode": "rcu",
+  "path": "/bench/fast_target",
+  "total_calls": 30000,
+  "ok_calls": 30000,
+  "fail_calls": 0,
+  "batch_ns": 840276990,
+  "mean_ns": 26918.92,
+  "p50_ns": 27963,
+  "p95_ns": 39222
+}

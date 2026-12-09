@@ -1,0 +1,17 @@
+{
+  "label": "sp_op_raw_tp_openat_r4",
+  "syscall": "openat",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 315367644,
+  "mean_ns": 5382.72,
+  "min_ns": 3597,
+  "p50_ns": 3955,
+  "p95_ns": 6270,
+  "p99_ns": 16809,
+  "max_ns": 10780568
+}

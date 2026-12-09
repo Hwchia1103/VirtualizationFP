@@ -1,0 +1,65 @@
+{
+  "mode": "midfunc",
+  "rb_mode": "batched",
+  "rb_kb": 64,
+  "poll_ms": 5,
+  "kprobes": {
+    "rcu_fast": "ffffffff81382cfc  k  do_filp_open+0x9c    ",
+    "ref_fallback": "ffffffff81382f39  k  path_openat+0x189    ",
+    "estale_retry": "ffffffff81382d8c  k  do_filp_open+0x12c    "
+  },
+  "global": {
+    "rcu_hits": 100151,
+    "ref_hits": 3,
+    "estale_hits": 0,
+    "matched_opens": 100000,
+    "rb_submitted": 43810,
+    "rb_dropped": 56190,
+    "rb_consumed": 43810,
+    "rb_drop_pct": 56.1900
+  },
+  "targets": [
+    {
+      "label": "dr1",
+      "pid": 8573,
+      "cgroup_id": 3029,
+      "total_opens": 50000,
+      "rcu_fast_opens": 50000,
+      "ref_fallback_opens": 0,
+      "estale_retry_opens": 0,
+      "error_opens": 0,
+      "kernel_mean_ns": 4462.03,
+      "kernel_min_ns": 2347,
+      "kernel_max_ns": 2581845,
+      "kernel_hist_p50_ns": 3288.9,
+      "kernel_hist_p95_ns": 7245.5,
+      "last_open_flag": 32768,
+      "last_err_code": 0,
+      "last_filename": "/bench/fast1",
+      "hist_slots": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 41261, 8114, 276, 142, 56, 7, 24, 115, 2, 2, 1, 0, 0]
+    },
+    {
+      "label": "dr2",
+      "pid": 8627,
+      "cgroup_id": 3088,
+      "total_opens": 50000,
+      "rcu_fast_opens": 50000,
+      "ref_fallback_opens": 0,
+      "estale_retry_opens": 0,
+      "error_opens": 0,
+      "kernel_mean_ns": 4442.50,
+      "kernel_min_ns": 2370,
+      "kernel_max_ns": 1415886,
+      "kernel_hist_p50_ns": 3272.8,
+      "kernel_hist_p95_ns": 7193.7,
+      "last_open_flag": 32768,
+      "last_err_code": 0,
+      "last_filename": "/bench/fast2",
+      "hist_slots": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 41803, 7533, 288, 164, 53, 10, 16, 130, 2, 1, 0, 0, 0]
+    }
+  ],
+  "sample_events": [
+    {"cgroup_id": 3088, "pid": 8627, "comm": "open_workload", "filename": "/bench/fast2", "open_flag": 32768, "path_mode": "RCU_FAST", "err_code": 0, "latency_ns": 18871},
+    {"cgroup_id": 3029, "pid": 8573, "comm": "open_workload", "filename": "/bench/fast1", "open_flag": 32768, "path_mode": "RCU_FAST", "err_code": 0, "latency_ns": 6592}
+  ]
+}

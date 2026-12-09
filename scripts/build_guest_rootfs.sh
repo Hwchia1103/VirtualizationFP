@@ -18,8 +18,8 @@ docker run --rm \
         apt-get update -qq
         apt-get install -y -qq --no-install-recommends clang llvm gcc libc6-dev libbpf-dev libelf-dev zlib1g-dev linux-libc-dev make file
         make clean
-        make CC=gcc BPF_CLANG=clang all
-        file syscall_bench syscall_trace.bpf.o trace_loader
+        make CC=gcc BPF_CLANG=clang core_bench
+        file core_bench/syscall_bench core_bench/syscall_trace.bpf.o core_bench/trace_loader
     '
 
 echo "=== 2. Building virtualfp-bench:latest Docker image and exporting tar ==="
@@ -51,7 +51,7 @@ docker run --rm \
         tar -xf /work/guest/rootfs.tar -C "$STAGE"
 
         mkdir -p "$STAGE/work" "$STAGE/opt/virtualfp" "$STAGE/sys/fs/cgroup" "$STAGE/sys/fs/bpf" "$STAGE/var/lib/docker" "$STAGE/run"
-        cp /work/src/syscall_bench /work/src/syscall_trace.bpf.o /work/src/trace_loader "$STAGE/opt/virtualfp/"
+        cp /work/src/core_bench/syscall_bench /work/src/core_bench/syscall_trace.bpf.o /work/src/core_bench/trace_loader "$STAGE/opt/virtualfp/"
 
         cat > "$STAGE/sbin/virtualfp-init" << '\''INIT_EOF'\''
 #!/bin/bash

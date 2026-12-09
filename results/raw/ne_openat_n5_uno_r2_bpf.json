@@ -1,0 +1,49 @@
+{
+  "mode": "kprobe_cgroup_hash",
+  "symbol": "do_sys_openat2",
+  "offset": "0xca",
+  "num_probes": 5,
+  "nr_cpus": 2,
+  "kprobe_list": "ffffffff814b0a5a  k  do_sys_openat2+0xca    [OPTIMIZED]",
+  "probes": [
+    {
+      "symbol": "do_sys_openat2",
+      "offset": "0xca",
+      "kprobe_list": "ffffffff814b0a5a  k  do_sys_openat2+0xca    [OPTIMIZED]"
+    },
+    {
+      "symbol": "build_open_flags",
+      "offset": "0x57",
+      "kprobe_list": "ffffffff814b0347  k  build_open_flags+0x57    [OPTIMIZED]"
+    },
+    {
+      "symbol": "build_open_flags",
+      "offset": "0x17b",
+      "kprobe_list": "ffffffff814b046b  k  build_open_flags+0x17b    [OPTIMIZED]"
+    },
+    {
+      "symbol": "alloc_fd",
+      "offset": "0x1f4",
+      "kprobe_list": "ffffffff814f1904  k  alloc_fd+0x1f4    [OPTIMIZED]"
+    },
+    {
+      "symbol": "alloc_fd",
+      "offset": "0x21d",
+      "kprobe_list": "ffffffff814f192d  k  alloc_fd+0x21d    [OPTIMIZED]"
+    }
+  ],
+  "global_total_hits": 250879,
+  "global_matched_hits": 250000,
+  "ringbuf_submitted": 0,
+  "ringbuf_dropped": 0,
+  "ringbuf_consumed": 0,
+  "targets": [
+    {
+      "label": "worker",
+      "pid": 4045,
+      "cgroup_path": "/sys/fs/cgroup/docker/7f0f16256ccd7f2c08325687c2520459a29eab245ee006cab6d798525c23058c",
+      "cgroup_id": 1318,
+      "bpf_hits": 250000
+    }
+  ]
+}

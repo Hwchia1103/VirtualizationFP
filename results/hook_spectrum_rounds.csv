@@ -1,0 +1,141 @@
+kernel,syscall,hook,round,iters,ok_calls,fail_calls,bpf_hits,opt_probes,mean_ns,p50_ns,p95_ns,kprobe_info,status
+baseline-clang16,openat,off,1,50000,50000,0,0,0,8138.94,4506,9995,,OK
+baseline-clang16,openat,raw_tp_openat,1,50000,50000,0,50000,0,6322.26,4491,7434,,OK
+baseline-clang16,openat,tp_openat,1,50000,50000,0,50000,0,6473.45,4675,7617,,OK
+baseline-clang16,openat,fentry,1,50000,50000,0,50000,0,6102.22,4445,7127,,OK
+baseline-clang16,openat,kprobe_entry,1,50000,50000,0,50000,0,6386.33,4549,7494,ffffffff81382c60  k  do_filp_open+0x0    [FTRACE],OK
+baseline-clang16,openat,kprobe_multi,1,50000,50000,0,50000,0,5867.71,4359,6844,,OK
+baseline-clang16,openat,kprobe_mid_callq,1,50000,50000,0,50000,0,5464.84,4194,6340,ffffffff81382cfc  k  do_filp_open+0x9c    ,OK
+baseline-clang16,openat,kprobe_mid_nonemul,1,50000,50000,0,50000,0,5713.71,4250,6524,ffffffff8136ed3e  k  do_sys_openat2+0x8e    ,OK
+baseline-clang16,read,off,1,50000,50000,0,0,0,417.35,399,417,,OK
+baseline-clang16,read,fentry,1,50000,50000,0,50000,0,580.67,558,608,,OK
+baseline-clang16,read,kprobe_entry,1,50000,50000,0,50000,0,608.80,590,628,ffffffff813713d0  k  __x64_sys_pread64+0x0    [FTRACE],OK
+baseline-clang16,read,kprobe_multi,1,50000,50000,0,50000,0,576.20,544,595,,OK
+baseline-clang16,read,kprobe_mid_callq,1,50000,50000,0,50000,0,722.23,691,727,ffffffff81371437  k  __x64_sys_pread64+0x67    ,OK
+baseline-clang16,read,kprobe_mid_nonemul,1,50000,50000,0,50000,0,873.33,837,871,ffffffff81371424  k  __x64_sys_pread64+0x54    ,OK
+baseline-clang16,openat,off,2,50000,50000,0,0,0,5192.72,3939,6519,,OK
+baseline-clang16,openat,raw_tp_openat,2,50000,50000,0,50000,0,5223.65,3951,6165,,OK
+baseline-clang16,openat,tp_openat,2,50000,50000,0,50000,0,5689.45,4373,6752,,OK
+baseline-clang16,openat,fentry,2,50000,50000,0,50000,0,5276.31,3985,6230,,OK
+baseline-clang16,openat,kprobe_entry,2,50000,50000,0,50000,0,5762.48,4344,6635,ffffffff81382c60  k  do_filp_open+0x0    [FTRACE],OK
+baseline-clang16,openat,kprobe_multi,2,50000,50000,0,50000,0,5578.20,4229,6507,,OK
+baseline-clang16,openat,kprobe_mid_callq,2,50000,50000,0,50000,0,5614.38,4254,6462,ffffffff81382cfc  k  do_filp_open+0x9c    ,OK
+baseline-clang16,openat,kprobe_mid_nonemul,2,50000,50000,0,50000,0,5701.12,4524,6717,ffffffff8136ed3e  k  do_sys_openat2+0x8e    ,OK
+baseline-clang16,read,off,2,50000,50000,0,0,0,384.75,368,395,,OK
+baseline-clang16,read,fentry,2,50000,50000,0,50000,0,576.73,556,603,,OK
+baseline-clang16,read,kprobe_entry,2,50000,50000,0,50000,0,605.13,577,617,ffffffff813713d0  k  __x64_sys_pread64+0x0    [FTRACE],OK
+baseline-clang16,read,kprobe_multi,2,50000,50000,0,50000,0,593.37,576,621,,OK
+baseline-clang16,read,kprobe_mid_callq,2,50000,50000,0,50000,0,716.18,692,729,ffffffff81371437  k  __x64_sys_pread64+0x67    ,OK
+baseline-clang16,read,kprobe_mid_nonemul,2,50000,50000,0,50000,0,873.76,838,904,ffffffff81371424  k  __x64_sys_pread64+0x54    ,OK
+baseline-clang16,openat,off,3,50000,50000,0,0,0,5295.79,3909,6104,,OK
+baseline-clang16,openat,raw_tp_openat,3,50000,50000,0,50000,0,5483.97,3992,6387,,OK
+baseline-clang16,openat,tp_openat,3,50000,50000,0,50000,0,5508.96,4203,6342,,OK
+baseline-clang16,openat,fentry,3,50000,50000,0,50000,0,5567.33,4218,6492,,OK
+baseline-clang16,openat,kprobe_entry,3,50000,50000,0,50000,0,5292.12,4015,6287,ffffffff81382c60  k  do_filp_open+0x0    [FTRACE],OK
+baseline-clang16,openat,kprobe_multi,3,50000,50000,0,50000,0,5664.06,4272,6564,,OK
+baseline-clang16,openat,kprobe_mid_callq,3,50000,50000,0,50000,0,5716.60,4148,6519,ffffffff81382cfc  k  do_filp_open+0x9c    ,OK
+baseline-clang16,openat,kprobe_mid_nonemul,3,50000,50000,0,50000,0,5736.87,4497,6884,ffffffff8136ed3e  k  do_sys_openat2+0x8e    ,OK
+baseline-clang16,read,off,3,50000,50000,0,0,0,383.93,368,381,,OK
+baseline-clang16,read,fentry,3,50000,50000,0,50000,0,590.24,556,605,,OK
+baseline-clang16,read,kprobe_entry,3,50000,50000,0,50000,0,602.49,576,617,ffffffff813713d0  k  __x64_sys_pread64+0x0    [FTRACE],OK
+baseline-clang16,read,kprobe_multi,3,50000,50000,0,50000,0,610.89,586,644,,OK
+baseline-clang16,read,kprobe_mid_callq,3,50000,50000,0,50000,0,724.37,693,736,ffffffff81371437  k  __x64_sys_pread64+0x67    ,OK
+baseline-clang16,read,kprobe_mid_nonemul,3,50000,50000,0,50000,0,934.01,852,907,ffffffff81371424  k  __x64_sys_pread64+0x54    ,OK
+baseline-clang16,openat,off,4,50000,50000,0,0,0,4889.36,3744,6053,,OK
+baseline-clang16,openat,raw_tp_openat,4,50000,50000,0,50000,0,5382.72,3955,6270,,OK
+baseline-clang16,openat,tp_openat,4,50000,50000,0,50000,0,5423.83,4005,6322,,OK
+baseline-clang16,openat,fentry,4,50000,50000,0,50000,0,5446.54,4204,6494,,OK
+baseline-clang16,openat,kprobe_entry,4,50000,50000,0,50000,0,5527.19,4259,6484,ffffffff81382c60  k  do_filp_open+0x0    [FTRACE],OK
+baseline-clang16,openat,kprobe_multi,4,50000,50000,0,50000,0,5452.68,3954,6354,,OK
+baseline-clang16,openat,kprobe_mid_callq,4,50000,50000,0,50000,0,5678.97,4306,6662,ffffffff81382cfc  k  do_filp_open+0x9c    ,OK
+baseline-clang16,openat,kprobe_mid_nonemul,4,50000,50000,0,50000,0,5797.56,4460,6915,ffffffff8136ed3e  k  do_sys_openat2+0x8e    ,OK
+baseline-clang16,read,off,4,50000,50000,0,0,0,479.02,397,701,,OK
+baseline-clang16,read,fentry,4,50000,50000,0,50000,0,580.63,559,610,,OK
+baseline-clang16,read,kprobe_entry,4,50000,50000,0,50000,0,603.60,574,619,ffffffff813713d0  k  __x64_sys_pread64+0x0    [FTRACE],OK
+baseline-clang16,read,kprobe_multi,4,50000,50000,0,50000,0,559.48,538,581,,OK
+baseline-clang16,read,kprobe_mid_callq,4,50000,50000,0,50000,0,713.68,681,719,ffffffff81371437  k  __x64_sys_pread64+0x67    ,OK
+baseline-clang16,read,kprobe_mid_nonemul,4,50000,50000,0,50000,0,964.07,888,947,ffffffff81371424  k  __x64_sys_pread64+0x54    ,OK
+baseline-clang16,openat,off,5,50000,50000,0,0,0,5203.20,3783,6066,,OK
+baseline-clang16,openat,raw_tp_openat,5,50000,50000,0,50000,0,5877.79,4221,6566,,OK
+baseline-clang16,openat,tp_openat,5,50000,50000,0,50000,0,5206.48,4131,6183,,OK
+baseline-clang16,openat,fentry,5,50000,50000,0,50000,0,5626.36,4202,6474,,OK
+baseline-clang16,openat,kprobe_entry,5,50000,50000,0,50000,0,5570.07,4075,6491,ffffffff81382c60  k  do_filp_open+0x0    [FTRACE],OK
+baseline-clang16,openat,kprobe_multi,5,50000,50000,0,50000,0,5451.43,4095,6354,,OK
+baseline-clang16,openat,kprobe_mid_callq,5,50000,50000,0,50000,0,5611.85,4167,6561,ffffffff81382cfc  k  do_filp_open+0x9c    ,OK
+baseline-clang16,openat,kprobe_mid_nonemul,5,50000,50000,0,50000,0,5674.48,4466,6674,ffffffff8136ed3e  k  do_sys_openat2+0x8e    ,OK
+baseline-clang16,read,off,5,50000,50000,0,0,0,398.42,379,402,,OK
+baseline-clang16,read,fentry,5,50000,50000,0,50000,0,561.19,528,569,,OK
+baseline-clang16,read,kprobe_entry,5,50000,50000,0,50000,0,617.35,594,629,ffffffff813713d0  k  __x64_sys_pread64+0x0    [FTRACE],OK
+baseline-clang16,read,kprobe_multi,5,50000,50000,0,50000,0,559.61,533,575,,OK
+baseline-clang16,read,kprobe_mid_callq,5,50000,50000,0,50000,0,737.15,691,832,ffffffff81371437  k  __x64_sys_pread64+0x67    ,OK
+baseline-clang16,read,kprobe_mid_nonemul,5,50000,50000,0,50000,0,881.01,848,882,ffffffff81371424  k  __x64_sys_pread64+0x54    ,OK
+uno,openat,off,1,50000,50000,0,0,0,5898.48,4417,7024,,OK
+uno,openat,raw_tp_openat,1,50000,50000,0,50000,0,6498.20,4934,8007,,OK
+uno,openat,tp_openat,1,50000,50000,0,50000,0,6633.19,5008,7663,,OK
+uno,openat,fentry,1,50000,50000,0,50000,0,6915.78,5087,8128,,OK
+uno,openat,kprobe_entry,1,50000,50000,0,50000,0,35930.42,5267,52985,ffffffff814cbc50  k  do_filp_open+0x0    [FTRACE],OK
+uno,openat,kprobe_multi,1,50000,50000,0,50000,0,6446.93,4779,7659,,OK
+uno,openat,kprobe_mid_callq,1,50000,50000,0,50000,1,6332.65,4763,7178,ffffffff814cbd00  k  do_filp_open+0xb0    [OPTIMIZED],OK
+uno,openat,kprobe_mid_nonemul,1,50000,50000,0,50000,1,5849.22,4682,7138,ffffffff814b0a5a  k  do_sys_openat2+0xca    [OPTIMIZED],OK
+uno,read,off,1,50000,50000,0,0,0,450.04,426,438,,OK
+uno,read,fentry,1,50000,50000,0,50000,0,825.55,674,1177,,OK
+uno,read,kprobe_entry,1,50000,50000,0,50000,0,697.19,674,715,ffffffff814b3f60  k  __x64_sys_pread64+0x0    [FTRACE],OK
+uno,read,kprobe_multi,1,50000,50000,0,50000,0,694.73,675,714,,OK
+uno,read,kprobe_mid_callq,1,50000,50000,0,50000,1,694.09,662,703,ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED],OK
+uno,read,kprobe_mid_nonemul,1,50000,50000,0,50000,1,724.33,675,726,ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED],OK
+uno,openat,off,2,50000,50000,0,0,0,5780.54,4431,7002,,OK
+uno,openat,raw_tp_openat,2,50000,50000,0,50000,0,6140.20,4659,7369,,OK
+uno,openat,tp_openat,2,50000,50000,0,50000,0,6154.59,4751,7325,,OK
+uno,openat,fentry,2,50000,50000,0,50000,0,6505.15,5078,7942,,OK
+uno,openat,kprobe_entry,2,50000,50000,0,50000,0,6768.11,5042,7814,ffffffff814cbc50  k  do_filp_open+0x0    [FTRACE],OK
+uno,openat,kprobe_multi,2,50000,50000,0,50000,0,6533.98,4913,7546,,OK
+uno,openat,kprobe_mid_callq,2,50000,50000,0,50000,1,6213.00,4734,7427,ffffffff814cbd00  k  do_filp_open+0xb0    [OPTIMIZED],OK
+uno,openat,kprobe_mid_nonemul,2,50000,50000,0,50000,1,6371.67,4969,7512,ffffffff814b0a5a  k  do_sys_openat2+0xca    [OPTIMIZED],OK
+uno,read,off,2,50000,50000,0,0,0,467.76,433,441,,OK
+uno,read,fentry,2,50000,50000,0,50000,0,682.38,648,718,,OK
+uno,read,kprobe_entry,2,50000,50000,0,50000,0,719.37,686,749,ffffffff814b3f60  k  __x64_sys_pread64+0x0    [FTRACE],OK
+uno,read,kprobe_multi,2,50000,50000,0,50000,0,780.57,706,1194,,OK
+uno,read,kprobe_mid_callq,2,50000,50000,0,50000,1,706.54,669,710,ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED],OK
+uno,read,kprobe_mid_nonemul,2,50000,50000,0,50000,1,692.18,666,695,ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED],OK
+uno,openat,off,3,50000,50000,0,0,0,6449.43,4622,7350,,OK
+uno,openat,raw_tp_openat,3,50000,50000,0,50000,0,6061.15,5012,7776,,OK
+uno,openat,tp_openat,3,50000,50000,0,50000,0,6503.92,4868,7362,,OK
+uno,openat,fentry,3,50000,50000,0,50000,0,6696.83,5016,8335,,OK
+uno,openat,kprobe_entry,3,50000,50000,0,50000,0,6238.95,4732,7326,ffffffff814cbc50  k  do_filp_open+0x0    [FTRACE],OK
+uno,openat,kprobe_multi,3,50000,50000,0,50000,0,6612.74,4987,7650,,OK
+uno,openat,kprobe_mid_callq,3,50000,50000,0,50000,1,6502.06,4759,7601,ffffffff814cbd00  k  do_filp_open+0xb0    [OPTIMIZED],OK
+uno,openat,kprobe_mid_nonemul,3,50000,50000,0,50000,1,6442.98,4736,7393,ffffffff814b0a5a  k  do_sys_openat2+0xca    [OPTIMIZED],OK
+uno,read,off,3,50000,50000,0,0,0,450.62,427,449,,OK
+uno,read,fentry,3,50000,50000,0,50000,0,636.13,610,650,,OK
+uno,read,kprobe_entry,3,50000,50000,0,50000,0,712.75,680,733,ffffffff814b3f60  k  __x64_sys_pread64+0x0    [FTRACE],OK
+uno,read,kprobe_multi,3,50000,50000,0,50000,0,680.52,639,677,,OK
+uno,read,kprobe_mid_callq,3,50000,50000,0,50000,1,682.76,658,692,ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED],OK
+uno,read,kprobe_mid_nonemul,3,50000,50000,0,50000,1,694.64,661,721,ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED],OK
+uno,openat,off,4,50000,50000,0,0,0,6166.04,4428,6971,,OK
+uno,openat,raw_tp_openat,4,50000,50000,0,50000,0,5855.19,4625,7251,,OK
+uno,openat,tp_openat,4,50000,50000,0,50000,0,6530.77,4966,7619,,OK
+uno,openat,fentry,4,50000,50000,0,50000,0,6156.61,4667,7205,,OK
+uno,openat,kprobe_entry,4,50000,50000,0,50000,0,6618.56,4869,8040,ffffffff814cbc50  k  do_filp_open+0x0    [FTRACE],OK
+uno,openat,kprobe_multi,4,50000,50000,0,50000,0,6488.39,4717,7552,,OK
+uno,openat,kprobe_mid_callq,4,50000,50000,0,50000,1,6270.14,4828,7552,ffffffff814cbd00  k  do_filp_open+0xb0    [OPTIMIZED],OK
+uno,openat,kprobe_mid_nonemul,4,50000,50000,0,50000,1,6300.85,4842,7349,ffffffff814b0a5a  k  do_sys_openat2+0xca    [OPTIMIZED],OK
+uno,read,off,4,50000,50000,0,0,0,454.32,440,460,,OK
+uno,read,fentry,4,50000,50000,0,50000,0,688.29,664,702,,OK
+uno,read,kprobe_entry,4,50000,50000,0,50000,0,821.22,711,1254,ffffffff814b3f60  k  __x64_sys_pread64+0x0    [FTRACE],OK
+uno,read,kprobe_multi,4,50000,50000,0,50000,0,671.79,644,695,,OK
+uno,read,kprobe_mid_callq,4,50000,50000,0,50000,1,712.52,674,729,ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED],OK
+uno,read,kprobe_mid_nonemul,4,50000,50000,0,50000,1,701.68,671,727,ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED],OK
+uno,openat,off,5,50000,50000,0,0,0,6330.22,4645,7264,,OK
+uno,openat,raw_tp_openat,5,50000,50000,0,50000,0,6126.69,4723,7378,,OK
+uno,openat,tp_openat,5,50000,50000,0,50000,0,6219.27,4721,7466,,OK
+uno,openat,fentry,5,50000,50000,0,50000,0,6306.88,4901,7567,,OK
+uno,openat,kprobe_entry,5,50000,50000,0,50000,0,6332.27,4749,7392,ffffffff814cbc50  k  do_filp_open+0x0    [FTRACE],OK
+uno,openat,kprobe_multi,5,50000,50000,0,50000,0,5955.82,4916,7667,,OK
+uno,openat,kprobe_mid_callq,5,50000,50000,0,50000,1,5899.68,4711,7109,ffffffff814cbd00  k  do_filp_open+0xb0    [OPTIMIZED],OK
+uno,openat,kprobe_mid_nonemul,5,50000,50000,0,50000,1,6243.12,4951,7529,ffffffff814b0a5a  k  do_sys_openat2+0xca    [OPTIMIZED],OK
+uno,read,off,5,50000,50000,0,0,0,476.34,456,472,,OK
+uno,read,fentry,5,50000,50000,0,50000,0,655.24,617,645,,OK
+uno,read,kprobe_entry,5,50000,50000,0,50000,0,700.10,671,722,ffffffff814b3f60  k  __x64_sys_pread64+0x0    [FTRACE],OK
+uno,read,kprobe_multi,5,50000,50000,0,50000,0,697.91,673,718,,OK
+uno,read,kprobe_mid_callq,5,50000,50000,0,50000,1,699.85,671,724,ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED],OK
+uno,read,kprobe_mid_nonemul,5,50000,50000,0,50000,1,699.61,673,720,ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED],OK
