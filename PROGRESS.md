@@ -24,7 +24,7 @@
 ## 2026-12-09 (Part 2) 函式中段深度觀測、核心內直方圖與 Mini-Opensnoop RingBuf 串流
 
 - **新增元件與腳本**：
-  - [src/midfunc_common.h](file:///home/chia/VirtualFP/src/midfunc_common.h)、[src/midfunc_observe.bpf.c](file:///home/chia/VirtualFP/src/midfunc_observe.bpf.c)、[src/midfunc_loader.c](file:///home/chia/VirtualFP/src/midfunc_loader.c)、[src/open_workload.c](file:///home/chia/VirtualFP/src/open_workload.c)。
+  - [src/midfunc_observe/midfunc_common.h](file:///home/chia/VirtualFP/src/midfunc_observe/midfunc_common.h)、[src/midfunc_observe/midfunc_observe.bpf.c](file:///home/chia/VirtualFP/src/midfunc_observe/midfunc_observe.bpf.c)、[src/midfunc_observe/midfunc_loader.c](file:///home/chia/VirtualFP/src/midfunc_observe/midfunc_loader.c)、[src/midfunc_observe/open_workload.c](file:///home/chia/VirtualFP/src/midfunc_observe/open_workload.c)。
   - [scripts/find_midfunc_sites.py](file:///home/chia/VirtualFP/scripts/find_midfunc_sites.py)、[scripts/run_midfunc_guest.sh](file:///home/chia/VirtualFP/scripts/run_midfunc_guest.sh)、[scripts/run_midfunc_pipeline.sh](file:///home/chia/VirtualFP/scripts/run_midfunc_pipeline.sh)、[scripts/plot_midfunc.py](file:///home/chia/VirtualFP/scripts/plot_midfunc.py)。
 - **關鍵實測結果（全數 `OK`、無鎖 `inflight` array 零 lockdep 警告）**：
   1. **三容器併發 VFS 內部路徑深度觀測（Uno 三條中段掛點全 `[OPTIMIZED]`）**：Container A（`/bench/fast_target`, `O_RDONLY`）10,000/10,000 走 RCU fast-path（核心內直方圖 p50 `3,187 ns`）；Container B（`/bench/create_ref`, `O_CREAT|O_RDWR`）5,000/5,000 命中內聯 `open_last_lookups()` → `path_openat+0x250 [OPTIMIZED]` REF-walk 退化（p50 `12,575 ns`，慢 4×）；Container C（`/bench/missing_secret`）3,000/3,000 精準捕捉 `err_code=-2 (-ENOENT)`（p50 `6,588 ns`）；18,000 筆 RingBuf 事件 `0 drops`。
@@ -37,7 +37,7 @@
 ## 2026-12-09 評測盲點補齊實驗（430 輪全部 OK ＋ 3 張新圖表）
 
 - **新增程式碼與自動化腳本**：
-  - [src/spectrum_common.h](file:///home/chia/VirtualFP/src/spectrum_common.h)、[src/ebpf_spectrum.bpf.c](file:///home/chia/VirtualFP/src/ebpf_spectrum.bpf.c)、[src/spectrum_loader.c](file:///home/chia/VirtualFP/src/spectrum_loader.c)（支援 8 種 eBPF 模式：`kprobe_empty`、`kprobe_array`、`kprobe_cgroup_hash`、`kprobe_ringbuf`、`tp_openat`、`raw_tp_openat`、`fentry`、`kprobe_multi`）。
+  - [src/hook_spectrum/spectrum_common.h](file:///home/chia/VirtualFP/src/hook_spectrum/spectrum_common.h)、[src/hook_spectrum/ebpf_spectrum.bpf.c](file:///home/chia/VirtualFP/src/hook_spectrum/ebpf_spectrum.bpf.c)、[src/hook_spectrum/spectrum_loader.c](file:///home/chia/VirtualFP/src/hook_spectrum/spectrum_loader.c)（支援 8 種 eBPF 模式：`kprobe_empty`、`kprobe_array`、`kprobe_cgroup_hash`、`kprobe_ringbuf`、`tp_openat`、`raw_tp_openat`、`fentry`、`kprobe_multi`）。
   - [scripts/find_nonemul_sites.py](file:///home/chia/VirtualFP/scripts/find_nonemul_sites.py)、[scripts/run_blindspot_guest.sh](file:///home/chia/VirtualFP/scripts/run_blindspot_guest.sh)、[scripts/run_blindspot_pipeline.sh](file:///home/chia/VirtualFP/scripts/run_blindspot_pipeline.sh)、[scripts/plot_blindspots.py](file:///home/chia/VirtualFP/scripts/plot_blindspots.py)。
 - **關鍵實測結果（同編譯器 `baseline-clang16` vs. `uno`，430 輪全數 `OK`、200 萬筆 RingBuf 0 drops）**：
   1. **極短 Syscall ＋ 不可模擬（雙次 `#BP+#DB`）多探針反超**：`getpid`（`N=1`: 633 vs 455 ns, `-28.1%`; `N=2`: 1,074 vs 692 ns, `-35.6%`）、`read`（`N=1`: 845 vs 668 ns, `-20.9%`; `N=5`: 2,618 vs 1,629 ns, `-37.8%`）、`openat`（`N=5`: 6,314 vs 6,118 ns，**正式交叉反超 `N* ≈ 4.33`**）。斜率穩定呈現 Baseline `+446–494 ns/probe` vs. Uno `+239–306 ns/probe`（1.61–1.87×）。
@@ -52,8 +52,8 @@
 ### 1. 今日完成的核心實作與背景自動化流程
 - **同編譯器控制核心建置（`baseline-clang16`）**：擴充 [build_kernels.sh](file:///home/chia/VirtualFP/scripts/build_kernels.sh) 新增 `baseline-clang16` 模式，採用未修改官方 Ubuntu `clang-16.0.6` / `lld-16` 並維持 `CONFIG_CFI_CLANG=y`、`# CONFIG_KPROBES_NOP_OPT is not set`（避免觸發修改版 LLVM 的 `X86KprobeOpt` pass），耗時 10m56s 完成編譯並反組譯確認無 `0f 1f 44 00 08` NOP。
 - **eBPF 工具鏈擴充**：
-  - [trace_loader.c](file:///home/chia/VirtualFP/src/trace_loader.c)：新增可重複參數 `--probe <symbol+offset>`，支援同一支 `syscall_trace.bpf.o` 同時附掛多達 16 個 kprobe 並記錄每個掛點的 `/sys/kernel/debug/kprobes/list` 狀態。
-  - [syscall_bench.c](file:///home/chia/VirtualFP/src/syscall_bench.c)：擴充支援 7 種 syscall（`getpid`、`eventfd2`、`read`、`write`、`statx`、`openat`、`mmap_munmap`）。
+  - [trace_loader.c](file:///home/chia/VirtualFP/src/core_bench/trace_loader.c)：新增可重複參數 `--probe <symbol+offset>`，支援同一支 `syscall_trace.bpf.o` 同時附掛多達 16 個 kprobe 並記錄每個掛點的 `/sys/kernel/debug/kprobes/list` 狀態。
+  - [syscall_bench.c](file:///home/chia/VirtualFP/src/core_bench/syscall_bench.c)：擴充支援 7 種 syscall（`getpid`、`eventfd2`、`read`、`write`、`statx`、`openat`、`mmap_munmap`）。
 - **自動化腳本與分析工具**：新增 [analyze_kprobe_coverage.py](file:///home/chia/VirtualFP/scripts/analyze_kprobe_coverage.py)、[find_multiprobe_sites.py](file:///home/chia/VirtualFP/scripts/find_multiprobe_sites.py)、[run_extended_guest.sh](file:///home/chia/VirtualFP/scripts/run_extended_guest.sh)、[run_extended_pipeline.sh](file:///home/chia/VirtualFP/scripts/run_extended_pipeline.sh)，並擴充 [plot.py](file:///home/chia/VirtualFP/scripts/plot.py) 支援 10 張 Demo 圖表。
 - **背景執行與除錯**：透過 `tmux`（`virtualfp-exp`）脫離背景完成整套延伸流程；針對 Guest 內極簡 `devtmpfs` 缺少 `/dev/fd` 導致 `multiprobe` 腳本 `<(...)` 語法失敗的問題即時修正並補跑完成（60 輪全部 `OK`）。
 

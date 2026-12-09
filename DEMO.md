@@ -1,6 +1,6 @@
-# 4–5 分鐘現場 Demo 流程（含 10 張視覺化圖表串講）
+# 4–5 分鐘現場 Demo 流程（含 17 張視覺化圖表串講與 Q&A 備援）
 
-本流程對應 [spec.md](spec.md) 第 6 節與 2026-12-08 延伸實驗結果。建議事先保留 `results/` 中的完整量測數據與 **10 張圖表**，主簡報串講 **6 張核心主圖**並現場重跑一次容器 A/B 計數驗證，其餘 **4 張進階圖表**留作評審 Q&A 即時切換展示。
+本流程對應 [spec.md](spec.md) 第 6 節與 2026-12-08 / 12-09 全系列實驗結果。建議事先保留 `results/` 中的完整量測數據與 **17 張圖表**（各圖表的測量指標與功能解析詳見 [results/environment_and_conclusion.md](results/environment_and_conclusion.md) 第 12 節），主簡報串講核心主圖並現場重跑一次容器 A/B 計數驗證，其餘進階圖表留作評審 Q&A 即時切換展示。
 
 ---
 
@@ -45,3 +45,8 @@
 | 「多容器高併發下的吞吐量與計數準確性如何？」 | [multicontainer_throughput.png](results/multicontainer_throughput.png) | 2 / 4 容器併發共 36 輪全 `OK`，各容器 `bpf_hits` 100% 精準；4 容器開啟 eBPF 後 Baseline 吞吐量降 `-9.7%` 至 `-22.1%`，Uno 僅降 **`-2.8%`**（動態衝擊較小），但絕對吞吐量受限於靜態基準。 |
 | 「靜態 NOP 成本是不是只有 `openat()` 才有？」 | [mini_lebench_static.png](results/mini_lebench_static.png) | 跨 7 種 syscall（`getpid`、`eventfd2`、`read`、`write`、`statx`、`openat`、`mmap_munmap`）未掛探針測試：`clang-18` 與 `clang-16` 幾乎重合，Uno 一致增加 **+10.4% 至 +23.3%**（平均 **+18.1%**，呼應論文 LEBench 約 +10%）。 |
 | 「怎麼證明不是 Linux 一般 `0xe9` jump-opt？」 | [gdb_runtime_baseline.txt](results/evidence/gdb_runtime_baseline.txt) & [gdb_runtime_uno.txt](results/evidence/gdb_runtime_uno.txt) | 活體 GDB 記憶體直接讀出 Baseline `0xcc (int3)`、Uno 前置 `-5B` 改寫為 `e8 10 90 bb ff`（`call kprobe_nop_tramp`）且原 `+0B` 指令 `e8 fb 00 00 00` 保持原樣。 |
+| 「到底什麼情境下 Uno 端到端真的會反超 Baseline？」 | [nonemul_short_syscall_scaling.png](results/nonemul_short_syscall_scaling.png) | 不可模擬雙次陷阱指令（`0xc1`/`0xf6`/`0xf7`）上，Uno 每點快 ~200 ns（`1.61–1.87×`）：`getpid`（`-28.1%`）與 `read`（`-20.9%`～`-37.8%`）於 `N=1` 即絕對反超，`openat` 於 `N=5`（`N* ≈ 4.33`）交叉反超。 |
+| 「Linux 已經有 `fentry` / tracepoint，為何還需要 Uno-kprobe？」 | [ebpf_hook_spectrum.png](results/ebpf_hook_spectrum.png) & [midfunc_vfs_observability.png](results/midfunc_vfs_observability.png) | `fentry` 僅限函式入口；Baseline 進入函式中段不可模擬點會暴漲至 `+469 ns`，Uno 將中段指令壓平至 `+236–238 ns`（距 `fentry` 僅 ~23 ns），並可在內聯函式 `open_last_lookups()` 精準區分 RCU fast-path / REF-walk / `-ENOENT`。 |
+| 「單次掛點 ~300 ns 的成本到底花在哪？RingBuf 怎麼調校？」 | [ebpf_handler_attribution.png](results/ebpf_handler_attribution.png) & [midfunc_hist_and_ringbuf.png](results/midfunc_hist_and_ringbuf.png) | 純 `empty` 隔離出 Uno `+117 ns` vs. Baseline `+421 ns`（3.5×）；`BPF_RB_NO_WAKEUP` 將 RingBuf 跨 vCPU 喚醒開銷從 `+23.6 µs` 壓低逾 25× 至 `+822–954 ns`，緩衝區 `≥ 256 KB` 即 0% 掉包。 |
+| 「多規則容器安全代理實際部署表現如何？」 | [runtime_security_tetragon.png](results/runtime_security_tetragon.png) | Mini-Tetragon 20 條中段規則（Uno `20/20 [OPTIMIZED]`）＋ `cgroup/connect4` 主動 `-EPERM` 攔截 port 9999，Benign 0 誤報、Attacker 6/6 全捕獲；全開 20 規則下 Uno 使 `read` 快 `-36.9%`、`openat` 全面領先。 |
+| 「怎麼從硬體層面證明靜態成本來自 5-byte NOP？」 | [pmu_static_cost_diagnosis.png](results/pmu_static_cost_diagnosis.png) | Intel Icelake 硬體 vPMU（純 Ring-0）實測 Uno 多退休 `+25.8%–35.1%` 核心指令、L1-Icache misses 增 `+18.3%–45.5%`、iTLB misses 增至 `+40.0%`，支撐核心 Cycles `+9.3%–15.4%` 的微架構歸因。 |
