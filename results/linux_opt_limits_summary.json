@@ -1,0 +1,158 @@
+{
+  "kernels": {
+    "baseline-clang16": {
+      "mode": "baseline-clang16",
+      "ex_table_entries": 1176,
+      "counts": {
+        "total_probeable": 2853694,
+        "uno_nop5_total": 0,
+        "vanilla_jump_optimized": 1466828,
+        "vanilla_boost_only": 571886,
+        "vanilla_non_boostable": 814980,
+        "nb_rip_changing": 692379,
+        "nb_ex_table": 1118,
+        "nb_prefix_override": 8311,
+        "nb_grp2345_adhoc": 107800,
+        "nb_three_byte_or_2b": 5372,
+        "nb_other": 0,
+        "jopt_fail_space_bb_jump_target": 59246,
+        "jopt_fail_space_next_nonboost": 479319,
+        "jopt_fail_func_indirect_jmp": 16572,
+        "jopt_fail_func_ex_table": 16086,
+        "jopt_fail_entry_text": 663,
+        "uno_trapless_total": 1466828,
+        "uno_rescued_non_boostable": 0,
+        "uno_rescued_boost_only_nop_before": 0
+      },
+      "percentages": {
+        "vanilla_jump_optimized_pct": 51.4,
+        "vanilla_boost_only_pct": 20.04,
+        "vanilla_boost_only_space_pct": 18.87,
+        "vanilla_boost_only_indirect_jmp_pct": 0.58,
+        "vanilla_boost_only_ex_table_pct": 0.56,
+        "vanilla_non_boostable_pct": 28.56,
+        "vanilla_unoptimized_total_pct": 48.6,
+        "uno_trapless_pct": 51.4
+      },
+      "top_blocking_next_mnems": [
+        [
+          "je",
+          122120
+        ],
+        [
+          "call",
+          102683
+        ],
+        [
+          "jne",
+          59966
+        ],
+        [
+          "cs",
+          56510
+        ],
+        [
+          "jmp",
+          42475
+        ],
+        [
+          "shr",
+          11766
+        ],
+        [
+          "shl",
+          9764
+        ],
+        [
+          "jb",
+          8173
+        ],
+        [
+          "jae",
+          7911
+        ],
+        [
+          "ja",
+          6921
+        ]
+      ]
+    },
+    "uno": {
+      "mode": "uno",
+      "ex_table_entries": 1176,
+      "counts": {
+        "total_probeable": 2891153,
+        "uno_nop5_total": 838025,
+        "vanilla_jump_optimized": 1976030,
+        "vanilla_boost_only": 100095,
+        "vanilla_non_boostable": 815028,
+        "nb_rip_changing": 692433,
+        "nb_ex_table": 1120,
+        "nb_prefix_override": 8311,
+        "nb_grp2345_adhoc": 107792,
+        "nb_three_byte_or_2b": 5372,
+        "nb_other": 0,
+        "jopt_fail_space_bb_jump_target": 43326,
+        "jopt_fail_space_next_nonboost": 11983,
+        "jopt_fail_func_indirect_jmp": 21656,
+        "jopt_fail_func_ex_table": 22467,
+        "jopt_fail_entry_text": 663,
+        "uno_trapless_total": 2771733,
+        "uno_rescued_non_boostable": 751641,
+        "uno_rescued_boost_only_nop_before": 44062
+      },
+      "percentages": {
+        "vanilla_jump_optimized_pct": 68.35,
+        "vanilla_boost_only_pct": 3.46,
+        "vanilla_boost_only_space_pct": 1.91,
+        "vanilla_boost_only_indirect_jmp_pct": 0.75,
+        "vanilla_boost_only_ex_table_pct": 0.78,
+        "vanilla_non_boostable_pct": 28.19,
+        "vanilla_unoptimized_total_pct": 31.65,
+        "uno_trapless_pct": 95.87
+      },
+      "top_blocking_next_mnems": [
+        [
+          "je",
+          8225
+        ],
+        [
+          "incl",
+          1059
+        ],
+        [
+          "call",
+          886
+        ],
+        [
+          "lock",
+          554
+        ],
+        [
+          "wrmsr",
+          396
+        ],
+        [
+          "decl",
+          160
+        ],
+        [
+          "cpuid",
+          144
+        ],
+        [
+          "jmp",
+          62
+        ],
+        [
+          "rdmsr",
+          58
+        ],
+        [
+          "shr",
+          37
+        ]
+      ]
+    }
+  }
+}

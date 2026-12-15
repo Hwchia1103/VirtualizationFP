@@ -3,9 +3,9 @@
 本專案在 x86-64 QEMU/KVM 環境下，對原版 Linux Kprobe 與 USENIX ATC '24 Uno-kprobe（`CONFIG_KPROBES_NOP_OPT`）進行完整實作、機制驗證與端到端容器追蹤成本量測。
 
 - 實驗規格與選定依據：[spec.md](spec.md)
-- 完整環境、掛點證據、數據結論與 17 張圖表指標解析：[results/environment_and_conclusion.md](results/environment_and_conclusion.md)
+- 完整環境、掛點證據、數據結論與 18 張圖表指標解析：[results/environment_and_conclusion.md](results/environment_and_conclusion.md)
 - eBPF 5 大功能模組原始碼總覽：[src/README.md](src/README.md)
-- 現場 Demo 流程（含 17 張圖表串講與 Q&A）：[DEMO.md](DEMO.md)
+- 現場 Demo 流程（含 18 張圖表串講與 Q&A）：[DEMO.md](DEMO.md)
 - 建置與執行歷程紀錄：[PROGRESS.md](PROGRESS.md)
 
 ## 實測結果一覽（全部來自本機實際執行輸出）
@@ -48,6 +48,9 @@
     - 跨 5 大安全域 20 條中段規則（Uno `20/20 [OPTIMIZED]`）結合 `cgroup/connect4` 主動封鎖 port `9999`（`-EPERM`）；Benign 容器 `0` 誤報、Attacker 6/6 事件全數捕獲（`0 drops`）；全開 20 規則下 Uno 使 `read` 快 **`-36.9%`** 且 `openat` 全面領先。
 13. **eBPF + Intel Icelake 硬體 vPMU 微架構診斷（30 輪全 `OK`，`mask=0x3f`）**：
     - 純 Ring-0 硬體計數器證實未掛探針時 Uno 多退休 **+25.8%–35.1%** 核心指令（執行 5B NOP）、L1-Icache misses 暴增 **+18.3%–45.5%**、iTLB misses 上升至 **+40.0%**，核心 IPC 升高（`+9%–24%`）但淨核心週期仍增加 **+9.3%–15.4%**。
+14. **研究動機實測 — Linux 現有 Boosting 與 Jump-Optimization 限制量化（110 輪全 `OK`，`__x64_sys_pread64()` 內 5 種狀態）**：
+    - 全核心 `.text`（`2.85M` 真實函式指令，依 `can_boost()`／`can_optimize()`／`__ex_table` 精確判定）：原版 Linux 僅 **51.40%** 可免 trap（**20.04%** 為 Boost-Only，其中 `18.87%` 因 `<5B` 空間／基本塊邊界／後續不可 boost 無法寫入 `0xe9 jmp`；**28.56%** 為 Non-Boostable）；Uno 將總 trapless 覆蓋率推升至 **95.87%**（含連鎖解鎖 `+17.0%` 原生 Jump-Opt）。
+    - 同函式 `__x64_sys_pread64()` 實機量測（空 handler Δp50）：Baseline 呈現 `Jump-Opt (+101 ns, 1.0×)` → `Boost-Only <5B 跨基本塊/撞 js (+232–244 ns, 2.3–2.4×)` → `Non-Boostable callq (+283 ns, 2.8×)` → `No-Opt Grp3 0xf6 (+437 ns, 4.3×)` 階梯斷崖；Uno 使全部 5 狀態皆 `[OPTIMIZED]` 且壓平於 **`+114–123 ns`**（圖 18：[linux_opt_limitations_motivation.png](results/linux_opt_limitations_motivation.png)）。
 
 ---
 
@@ -175,4 +178,9 @@ cat ~/VirtualFP/results/pipeline_status.txt
 
 # 階段 8：Mini-Tetragon 20 規則＋cgroup/connect4 主動阻斷與 Intel vPMU 診斷（110 輪 → 圖 16–17）
 ~/VirtualFP/scripts/run_secpmu_pipeline.sh
+
+# 研究動機實測：Linux Boosting 與 Jump-Optimization 限制量化（全核心靜態掃描＋110 輪實機 → 圖 18）
+python3 ~/VirtualFP/scripts/analyze_linux_opt_limits.py ~/VirtualFP
+~/VirtualFP/scripts/run_linux_opt_pipeline.sh run
+~/VirtualFP/scripts/run_linux_opt_pipeline.sh plot
 ```

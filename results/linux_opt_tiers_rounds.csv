@@ -1,0 +1,111 @@
+kernel,state,handler,probe_spec,round,iters,ok_calls,fail_calls,bpf_hits,opt_count,p50_ns,p95_ns,mean_ns,status,kprobe_list
+baseline-clang16,off,off,-,1,50000,50000,0,0,0,417,440,430.97,OK,
+baseline-clang16,jump_opt,kprobe_empty,__x64_sys_pread64+0x1e,1,50000,50000,0,0,1,469,515,499.37,OK,ffffffff813713ee  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+baseline-clang16,jump_opt,kprobe_cgroup_hash,__x64_sys_pread64+0x1e,1,50000,50000,0,50000,1,573,617,608.82,OK,ffffffff813713ee  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+baseline-clang16,boost_only_bb_jump,kprobe_empty,__x64_sys_pread64+0x6c,1,50000,50000,0,0,0,602,637,634.91,OK,ffffffff8137143c  k  __x64_sys_pread64+0x6c    
+baseline-clang16,boost_only_bb_jump,kprobe_cgroup_hash,__x64_sys_pread64+0x6c,1,50000,50000,0,50000,0,666,692,690.88,OK,ffffffff8137143c  k  __x64_sys_pread64+0x6c    
+baseline-clang16,boost_only_next_nb,kprobe_empty,__x64_sys_pread64+0x37,1,50000,50000,0,0,0,594,627,623.89,OK,ffffffff81371407  k  __x64_sys_pread64+0x37    
+baseline-clang16,boost_only_next_nb,kprobe_cgroup_hash,__x64_sys_pread64+0x37,1,50000,50000,0,50000,0,668,700,696.89,OK,ffffffff81371407  k  __x64_sys_pread64+0x37    
+baseline-clang16,nonboost_emul,kprobe_empty,__x64_sys_pread64+0x67,1,50000,50000,0,0,0,651,683,681.65,OK,ffffffff81371437  k  __x64_sys_pread64+0x67    
+baseline-clang16,nonboost_emul,kprobe_cgroup_hash,__x64_sys_pread64+0x67,1,50000,50000,0,50000,0,684,725,720.21,OK,ffffffff81371437  k  __x64_sys_pread64+0x67    
+baseline-clang16,no_opt_double_trap,kprobe_empty,__x64_sys_pread64+0x54,1,50000,50000,0,0,0,798,847,843.17,OK,ffffffff81371424  k  __x64_sys_pread64+0x54    
+baseline-clang16,no_opt_double_trap,kprobe_cgroup_hash,__x64_sys_pread64+0x54,1,50000,50000,0,50000,0,858,1169,1010.78,OK,ffffffff81371424  k  __x64_sys_pread64+0x54    
+baseline-clang16,off,off,-,2,50000,50000,0,0,0,368,379,383.11,OK,
+baseline-clang16,jump_opt,kprobe_empty,__x64_sys_pread64+0x1e,2,50000,50000,0,0,1,463,505,488.54,OK,ffffffff813713ee  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+baseline-clang16,jump_opt,kprobe_cgroup_hash,__x64_sys_pread64+0x1e,2,50000,50000,0,50000,1,566,618,602.37,OK,ffffffff813713ee  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+baseline-clang16,boost_only_bb_jump,kprobe_empty,__x64_sys_pread64+0x6c,2,50000,50000,0,0,0,612,638,634.69,OK,ffffffff8137143c  k  __x64_sys_pread64+0x6c    
+baseline-clang16,boost_only_bb_jump,kprobe_cgroup_hash,__x64_sys_pread64+0x6c,2,50000,50000,0,50000,0,642,685,675.98,OK,ffffffff8137143c  k  __x64_sys_pread64+0x6c    
+baseline-clang16,boost_only_next_nb,kprobe_empty,__x64_sys_pread64+0x37,2,50000,50000,0,0,0,627,662,674.34,OK,ffffffff81371407  k  __x64_sys_pread64+0x37    
+baseline-clang16,boost_only_next_nb,kprobe_cgroup_hash,__x64_sys_pread64+0x37,2,50000,50000,0,50000,0,651,692,688.05,OK,ffffffff81371407  k  __x64_sys_pread64+0x37    
+baseline-clang16,nonboost_emul,kprobe_empty,__x64_sys_pread64+0x67,2,50000,50000,0,0,0,636,668,662.87,OK,ffffffff81371437  k  __x64_sys_pread64+0x67    
+baseline-clang16,nonboost_emul,kprobe_cgroup_hash,__x64_sys_pread64+0x67,2,50000,50000,0,50000,0,667,713,700.72,OK,ffffffff81371437  k  __x64_sys_pread64+0x67    
+baseline-clang16,no_opt_double_trap,kprobe_empty,__x64_sys_pread64+0x54,2,50000,50000,0,0,0,806,843,841.62,OK,ffffffff81371424  k  __x64_sys_pread64+0x54    
+baseline-clang16,no_opt_double_trap,kprobe_cgroup_hash,__x64_sys_pread64+0x54,2,50000,50000,0,50000,0,839,1013,910.39,OK,ffffffff81371424  k  __x64_sys_pread64+0x54    
+baseline-clang16,off,off,-,3,50000,50000,0,0,0,362,376,385.96,OK,
+baseline-clang16,jump_opt,kprobe_empty,__x64_sys_pread64+0x1e,3,50000,50000,0,0,1,464,511,486.58,OK,ffffffff813713ee  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+baseline-clang16,jump_opt,kprobe_cgroup_hash,__x64_sys_pread64+0x1e,3,50000,50000,0,50000,1,572,916,627.63,OK,ffffffff813713ee  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+baseline-clang16,boost_only_bb_jump,kprobe_empty,__x64_sys_pread64+0x6c,3,50000,50000,0,0,0,625,652,649.60,OK,ffffffff8137143c  k  __x64_sys_pread64+0x6c    
+baseline-clang16,boost_only_bb_jump,kprobe_cgroup_hash,__x64_sys_pread64+0x6c,3,50000,50000,0,50000,0,650,684,676.00,OK,ffffffff8137143c  k  __x64_sys_pread64+0x6c    
+baseline-clang16,boost_only_next_nb,kprobe_empty,__x64_sys_pread64+0x37,3,50000,50000,0,0,0,599,644,635.26,OK,ffffffff81371407  k  __x64_sys_pread64+0x37    
+baseline-clang16,boost_only_next_nb,kprobe_cgroup_hash,__x64_sys_pread64+0x37,3,50000,50000,0,50000,0,648,691,694.16,OK,ffffffff81371407  k  __x64_sys_pread64+0x37    
+baseline-clang16,nonboost_emul,kprobe_empty,__x64_sys_pread64+0x67,3,50000,50000,0,0,0,642,670,669.04,OK,ffffffff81371437  k  __x64_sys_pread64+0x67    
+baseline-clang16,nonboost_emul,kprobe_cgroup_hash,__x64_sys_pread64+0x67,3,50000,50000,0,50000,0,727,971,831.26,OK,ffffffff81371437  k  __x64_sys_pread64+0x67    
+baseline-clang16,no_opt_double_trap,kprobe_empty,__x64_sys_pread64+0x54,3,50000,50000,0,0,0,802,844,834.54,OK,ffffffff81371424  k  __x64_sys_pread64+0x54    
+baseline-clang16,no_opt_double_trap,kprobe_cgroup_hash,__x64_sys_pread64+0x54,3,50000,50000,0,50000,0,838,873,874.21,OK,ffffffff81371424  k  __x64_sys_pread64+0x54    
+baseline-clang16,off,off,-,4,50000,50000,0,0,0,372,671,437.64,OK,
+baseline-clang16,jump_opt,kprobe_empty,__x64_sys_pread64+0x1e,4,50000,50000,0,0,1,472,508,499.01,OK,ffffffff813713ee  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+baseline-clang16,jump_opt,kprobe_cgroup_hash,__x64_sys_pread64+0x1e,4,50000,50000,0,50000,1,561,605,587.73,OK,ffffffff813713ee  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+baseline-clang16,boost_only_bb_jump,kprobe_empty,__x64_sys_pread64+0x6c,4,50000,50000,0,0,0,618,647,643.65,OK,ffffffff8137143c  k  __x64_sys_pread64+0x6c    
+baseline-clang16,boost_only_bb_jump,kprobe_cgroup_hash,__x64_sys_pread64+0x6c,4,50000,50000,0,50000,0,650,687,683.97,OK,ffffffff8137143c  k  __x64_sys_pread64+0x6c    
+baseline-clang16,boost_only_next_nb,kprobe_empty,__x64_sys_pread64+0x37,4,50000,50000,0,0,0,600,639,634.99,OK,ffffffff81371407  k  __x64_sys_pread64+0x37    
+baseline-clang16,boost_only_next_nb,kprobe_cgroup_hash,__x64_sys_pread64+0x37,4,50000,50000,0,50000,0,648,693,684.72,OK,ffffffff81371407  k  __x64_sys_pread64+0x37    
+baseline-clang16,nonboost_emul,kprobe_empty,__x64_sys_pread64+0x67,4,50000,50000,0,0,0,655,695,693.54,OK,ffffffff81371437  k  __x64_sys_pread64+0x67    
+baseline-clang16,nonboost_emul,kprobe_cgroup_hash,__x64_sys_pread64+0x67,4,50000,50000,0,50000,0,692,730,723.97,OK,ffffffff81371437  k  __x64_sys_pread64+0x67    
+baseline-clang16,no_opt_double_trap,kprobe_empty,__x64_sys_pread64+0x54,4,50000,50000,0,0,0,806,832,832.84,OK,ffffffff81371424  k  __x64_sys_pread64+0x54    
+baseline-clang16,no_opt_double_trap,kprobe_cgroup_hash,__x64_sys_pread64+0x54,4,50000,50000,0,50000,0,840,870,873.55,OK,ffffffff81371424  k  __x64_sys_pread64+0x54    
+baseline-clang16,off,off,-,5,50000,50000,0,0,0,366,376,380.34,OK,
+baseline-clang16,jump_opt,kprobe_empty,__x64_sys_pread64+0x1e,5,50000,50000,0,0,1,503,547,532.44,OK,ffffffff813713ee  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+baseline-clang16,jump_opt,kprobe_cgroup_hash,__x64_sys_pread64+0x1e,5,50000,50000,0,50000,1,575,618,600.57,OK,ffffffff813713ee  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+baseline-clang16,boost_only_bb_jump,kprobe_empty,__x64_sys_pread64+0x6c,5,50000,50000,0,0,0,604,632,628.43,OK,ffffffff8137143c  k  __x64_sys_pread64+0x6c    
+baseline-clang16,boost_only_bb_jump,kprobe_cgroup_hash,__x64_sys_pread64+0x6c,5,50000,50000,0,50000,0,650,701,691.87,OK,ffffffff8137143c  k  __x64_sys_pread64+0x6c    
+baseline-clang16,boost_only_next_nb,kprobe_empty,__x64_sys_pread64+0x37,5,50000,50000,0,0,0,620,674,664.04,OK,ffffffff81371407  k  __x64_sys_pread64+0x37    
+baseline-clang16,boost_only_next_nb,kprobe_cgroup_hash,__x64_sys_pread64+0x37,5,50000,50000,0,50000,0,650,686,681.26,OK,ffffffff81371407  k  __x64_sys_pread64+0x37    
+baseline-clang16,nonboost_emul,kprobe_empty,__x64_sys_pread64+0x67,5,50000,50000,0,0,0,656,685,687.83,OK,ffffffff81371437  k  __x64_sys_pread64+0x67    
+baseline-clang16,nonboost_emul,kprobe_cgroup_hash,__x64_sys_pread64+0x67,5,50000,50000,0,50000,0,689,726,722.93,OK,ffffffff81371437  k  __x64_sys_pread64+0x67    
+baseline-clang16,no_opt_double_trap,kprobe_empty,__x64_sys_pread64+0x54,5,50000,50000,0,0,0,805,1214,891.38,OK,ffffffff81371424  k  __x64_sys_pread64+0x54    
+baseline-clang16,no_opt_double_trap,kprobe_cgroup_hash,__x64_sys_pread64+0x54,5,50000,50000,0,50000,0,831,875,886.23,OK,ffffffff81371424  k  __x64_sys_pread64+0x54    
+uno,off,off,-,1,50000,50000,0,0,0,504,523,522.81,OK,
+uno,jump_opt,kprobe_empty,__x64_sys_pread64+0x1e,1,50000,50000,0,0,1,549,567,576.12,OK,ffffffff814b3f7e  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+uno,jump_opt,kprobe_cgroup_hash,__x64_sys_pread64+0x1e,1,50000,50000,0,50000,1,678,717,709.14,OK,ffffffff814b3f7e  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+uno,boost_only_bb_jump,kprobe_empty,__x64_sys_pread64+0x8f,1,50000,50000,0,0,1,555,591,585.68,OK,ffffffff814b3fef  k  __x64_sys_pread64+0x8f    [OPTIMIZED]
+uno,boost_only_bb_jump,kprobe_cgroup_hash,__x64_sys_pread64+0x8f,1,50000,50000,0,50000,1,663,705,700.55,OK,ffffffff814b3fef  k  __x64_sys_pread64+0x8f    [OPTIMIZED]
+uno,boost_only_next_nb,kprobe_empty,__x64_sys_pread64+0x37,1,50000,50000,0,0,1,554,572,591.32,OK,ffffffff814b3f97  k  __x64_sys_pread64+0x37    [OPTIMIZED]
+uno,boost_only_next_nb,kprobe_cgroup_hash,__x64_sys_pread64+0x37,1,50000,50000,0,50000,1,679,729,708.51,OK,ffffffff814b3f97  k  __x64_sys_pread64+0x37    [OPTIMIZED]
+uno,nonboost_emul,kprobe_empty,__x64_sys_pread64+0x85,1,50000,50000,0,0,1,564,589,590.53,OK,ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED]
+uno,nonboost_emul,kprobe_cgroup_hash,__x64_sys_pread64+0x85,1,50000,50000,0,50000,1,665,715,696.12,OK,ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED]
+uno,no_opt_double_trap,kprobe_empty,__x64_sys_pread64+0x68,1,50000,50000,0,0,1,550,574,576.75,OK,ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]
+uno,no_opt_double_trap,kprobe_cgroup_hash,__x64_sys_pread64+0x68,1,50000,50000,0,50000,1,683,723,714.17,OK,ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]
+uno,off,off,-,2,50000,50000,0,0,0,426,445,448.10,OK,
+uno,jump_opt,kprobe_empty,__x64_sys_pread64+0x1e,2,50000,50000,0,0,1,549,590,574.48,OK,ffffffff814b3f7e  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+uno,jump_opt,kprobe_cgroup_hash,__x64_sys_pread64+0x1e,2,50000,50000,0,50000,1,677,706,705.24,OK,ffffffff814b3f7e  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+uno,boost_only_bb_jump,kprobe_empty,__x64_sys_pread64+0x8f,2,50000,50000,0,0,1,553,597,592.02,OK,ffffffff814b3fef  k  __x64_sys_pread64+0x8f    [OPTIMIZED]
+uno,boost_only_bb_jump,kprobe_cgroup_hash,__x64_sys_pread64+0x8f,2,50000,50000,0,50000,1,687,743,738.98,OK,ffffffff814b3fef  k  __x64_sys_pread64+0x8f    [OPTIMIZED]
+uno,boost_only_next_nb,kprobe_empty,__x64_sys_pread64+0x37,2,50000,50000,0,0,1,558,576,589.84,OK,ffffffff814b3f97  k  __x64_sys_pread64+0x37    [OPTIMIZED]
+uno,boost_only_next_nb,kprobe_cgroup_hash,__x64_sys_pread64+0x37,2,50000,50000,0,50000,1,681,728,714.59,OK,ffffffff814b3f97  k  __x64_sys_pread64+0x37    [OPTIMIZED]
+uno,nonboost_emul,kprobe_empty,__x64_sys_pread64+0x85,2,50000,50000,0,0,1,556,592,580.79,OK,ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED]
+uno,nonboost_emul,kprobe_cgroup_hash,__x64_sys_pread64+0x85,2,50000,50000,0,50000,1,672,709,706.73,OK,ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED]
+uno,no_opt_double_trap,kprobe_empty,__x64_sys_pread64+0x68,2,50000,50000,0,0,1,554,594,583.96,OK,ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]
+uno,no_opt_double_trap,kprobe_cgroup_hash,__x64_sys_pread64+0x68,2,50000,50000,0,50000,1,662,718,697.74,OK,ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]
+uno,off,off,-,3,50000,50000,0,0,0,431,449,448.51,OK,
+uno,jump_opt,kprobe_empty,__x64_sys_pread64+0x1e,3,50000,50000,0,0,1,557,589,584.24,OK,ffffffff814b3f7e  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+uno,jump_opt,kprobe_cgroup_hash,__x64_sys_pread64+0x1e,3,50000,50000,0,50000,1,673,1046,734.01,OK,ffffffff814b3f7e  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+uno,boost_only_bb_jump,kprobe_empty,__x64_sys_pread64+0x8f,3,50000,50000,0,0,1,556,577,579.66,OK,ffffffff814b3fef  k  __x64_sys_pread64+0x8f    [OPTIMIZED]
+uno,boost_only_bb_jump,kprobe_cgroup_hash,__x64_sys_pread64+0x8f,3,50000,50000,0,50000,1,665,711,693.27,OK,ffffffff814b3fef  k  __x64_sys_pread64+0x8f    [OPTIMIZED]
+uno,boost_only_next_nb,kprobe_empty,__x64_sys_pread64+0x37,3,50000,50000,0,0,1,558,595,585.83,OK,ffffffff814b3f97  k  __x64_sys_pread64+0x37    [OPTIMIZED]
+uno,boost_only_next_nb,kprobe_cgroup_hash,__x64_sys_pread64+0x37,3,50000,50000,0,50000,1,668,713,704.54,OK,ffffffff814b3f97  k  __x64_sys_pread64+0x37    [OPTIMIZED]
+uno,nonboost_emul,kprobe_empty,__x64_sys_pread64+0x85,3,50000,50000,0,0,1,551,587,585.30,OK,ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED]
+uno,nonboost_emul,kprobe_cgroup_hash,__x64_sys_pread64+0x85,3,50000,50000,0,50000,1,684,736,736.78,OK,ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED]
+uno,no_opt_double_trap,kprobe_empty,__x64_sys_pread64+0x68,3,50000,50000,0,0,1,547,571,574.13,OK,ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]
+uno,no_opt_double_trap,kprobe_cgroup_hash,__x64_sys_pread64+0x68,3,50000,50000,0,50000,1,665,716,698.97,OK,ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]
+uno,off,off,-,4,50000,50000,0,0,0,444,474,469.48,OK,
+uno,jump_opt,kprobe_empty,__x64_sys_pread64+0x1e,4,50000,50000,0,0,1,555,577,580.95,OK,ffffffff814b3f7e  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+uno,jump_opt,kprobe_cgroup_hash,__x64_sys_pread64+0x1e,4,50000,50000,0,50000,1,698,733,732.45,OK,ffffffff814b3f7e  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+uno,boost_only_bb_jump,kprobe_empty,__x64_sys_pread64+0x8f,4,50000,50000,0,0,1,545,581,572.19,OK,ffffffff814b3fef  k  __x64_sys_pread64+0x8f    [OPTIMIZED]
+uno,boost_only_bb_jump,kprobe_cgroup_hash,__x64_sys_pread64+0x8f,4,50000,50000,0,50000,1,668,723,702.68,OK,ffffffff814b3fef  k  __x64_sys_pread64+0x8f    [OPTIMIZED]
+uno,boost_only_next_nb,kprobe_empty,__x64_sys_pread64+0x37,4,50000,50000,0,0,1,567,612,599.49,OK,ffffffff814b3f97  k  __x64_sys_pread64+0x37    [OPTIMIZED]
+uno,boost_only_next_nb,kprobe_cgroup_hash,__x64_sys_pread64+0x37,4,50000,50000,0,50000,1,671,727,726.96,OK,ffffffff814b3f97  k  __x64_sys_pread64+0x37    [OPTIMIZED]
+uno,nonboost_emul,kprobe_empty,__x64_sys_pread64+0x85,4,50000,50000,0,0,1,592,1160,831.30,OK,ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED]
+uno,nonboost_emul,kprobe_cgroup_hash,__x64_sys_pread64+0x85,4,50000,50000,0,50000,1,668,713,704.03,OK,ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED]
+uno,no_opt_double_trap,kprobe_empty,__x64_sys_pread64+0x68,4,50000,50000,0,0,1,552,571,580.46,OK,ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]
+uno,no_opt_double_trap,kprobe_cgroup_hash,__x64_sys_pread64+0x68,4,50000,50000,0,50000,1,662,710,705.34,OK,ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]
+uno,off,off,-,5,50000,50000,0,0,0,435,450,455.34,OK,
+uno,jump_opt,kprobe_empty,__x64_sys_pread64+0x1e,5,50000,50000,0,0,1,547,582,577.31,OK,ffffffff814b3f7e  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+uno,jump_opt,kprobe_cgroup_hash,__x64_sys_pread64+0x1e,5,50000,50000,0,50000,1,664,718,705.29,OK,ffffffff814b3f7e  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+uno,boost_only_bb_jump,kprobe_empty,__x64_sys_pread64+0x8f,5,50000,50000,0,0,1,545,586,570.59,OK,ffffffff814b3fef  k  __x64_sys_pread64+0x8f    [OPTIMIZED]
+uno,boost_only_bb_jump,kprobe_cgroup_hash,__x64_sys_pread64+0x8f,5,50000,50000,0,50000,1,676,729,708.74,OK,ffffffff814b3fef  k  __x64_sys_pread64+0x8f    [OPTIMIZED]
+uno,boost_only_next_nb,kprobe_empty,__x64_sys_pread64+0x37,5,50000,50000,0,0,1,554,940,608.45,OK,ffffffff814b3f97  k  __x64_sys_pread64+0x37    [OPTIMIZED]
+uno,boost_only_next_nb,kprobe_cgroup_hash,__x64_sys_pread64+0x37,5,50000,50000,0,50000,1,701,725,724.16,OK,ffffffff814b3f97  k  __x64_sys_pread64+0x37    [OPTIMIZED]
+uno,nonboost_emul,kprobe_empty,__x64_sys_pread64+0x85,5,50000,50000,0,0,1,541,575,569.77,OK,ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED]
+uno,nonboost_emul,kprobe_cgroup_hash,__x64_sys_pread64+0x85,5,50000,50000,0,50000,1,661,702,701.36,OK,ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED]
+uno,no_opt_double_trap,kprobe_empty,__x64_sys_pread64+0x68,5,50000,50000,0,0,1,551,930,603.78,OK,ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]
+uno,no_opt_double_trap,kprobe_cgroup_hash,__x64_sys_pread64+0x68,5,50000,50000,0,50000,1,673,719,707.57,OK,ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]

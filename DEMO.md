@@ -1,17 +1,21 @@
-# 4–5 分鐘現場 Demo 流程（含 17 張視覺化圖表串講與 Q&A 備援）
+# 4–5 分鐘現場 Demo 流程（含 18 張視覺化圖表串講與 Q&A 備援）
 
-本流程對應 [spec.md](spec.md) 第 6 節與 2026-12-08 / 12-09 全系列實驗結果。建議事先保留 `results/` 中的完整量測數據與 **17 張圖表**（各圖表的測量指標與功能解析詳見 [results/environment_and_conclusion.md](results/environment_and_conclusion.md) 第 12 節），主簡報串講核心主圖並現場重跑一次容器 A/B 計數驗證，其餘進階圖表留作評審 Q&A 即時切換展示。
+本流程對應 [spec.md](spec.md) 第 6 節與全系列實驗結果。建議事先保留 `results/` 中的完整量測數據與 **18 張圖表**（各圖表的測量指標與功能解析詳見 [results/environment_and_conclusion.md](results/environment_and_conclusion.md) 第 12 節），主簡報順著 **「Linux 現有優化（Boosting / Jump-Opt）的實測不足 → 為何復現 Uno-kprobe → 微基準與活體 GDB 驗證 → 容器 eBPF 實測與系統取捨」** 的論文脈絡串講，並現場重跑一次容器 A/B 計數驗證。
 
 ---
 
 ## 主簡報時間分配（約 4.5 分鐘）
 
-### 1. 研究動機、微基準與 Compile-to-Runtime 機制（0:00 – 1:15）
+### 1. 研究動機（Linux 現有優化不足）、微基準與 Compile-to-Runtime 機制（0:00 – 1:30）
+- **開場動機 — 展示 [results/linux_opt_limitations_motivation.png](results/linux_opt_limitations_motivation.png)**（順著 ATC '24 論文 §3.1 脈絡導出復現 Uno-kprobe 的理由）：
+  - **Linux 兩大現有優化為何不夠？**（Panel A，全核心 `2.85M` 真實函式指令實測）：Linux 以 **Boosting** 消除第 2 次單步陷阱、以 **Jump-Optimization（5-byte `0xe9 jmp`）** 消除第 1 次斷點陷阱，但實測仍有 **48.6%** 指令無法免陷阱——其中 **28.6%** 不可 boost（`call`/`jmp`/`jcc`、Grp 2/3/4/5 ad-hoc 排除等），另有 **20.0%** 雖可 boost 卻因「指令 `< 5B` 跨基本塊邊界／撞上不可 boost 後續指令」或函式含間接跳躍／`__ex_table` 而無法寫入 `0xe9 jmp`（被迫退回 `Boost-Only`）。
+  - **實機效能斷崖**（Panel B & C，同一函式 `__x64_sys_pread64()` 內 5 種狀態，110 輪全 `OK`）：Baseline 只有 5B `mov`（`+0x1e`）能 `[OPTIMIZED]`（空 handler `+101 ns`）；一旦換成 3B 短指令（`+0x6c` 緊鄰基本塊跳躍目標、`+0x37` 緊接 `js`），Jump-Opt 失效使開銷驟升 **2.3–2.4×**（`+232–244 ns`）；碰到不可 boost 的 `callq`（`+0x67`）與 Grp3 `0xf6`（`+0x54`）更飆升至 **2.8×（`+283 ns`）** 與 **4.3×（`+437 ns`）**。
+  - **Uno-kprobe 的解法**：編譯期選擇性補插 5-byte NOP 後，Trapless 覆蓋率由 **51.4% 躍升至 95.9%**（含連帶解鎖 `+17.0%` 原生 Jump-Opt），且同一函式全部 5 種狀態皆 `[OPTIMIZED]`、純探針成本徹底壓平於 **`+114–123 ns`**——這正是我們復現並於真實容器 eBPF 場景深入驗證 Uno-kprobe 的核心理由。
 - **展示 [results/microbench_comparison.png](results/microbench_comparison.png)**：
   - 說明比較目標：同一套 QEMU/KVM 硬體（`-smp 2 -m 2048 -cpu host`）、共用 `guest/rootfs.ext4`（`snapshot=on`）與同一容器映像 `virtualfp-bench:latest`。
   - 先決驗證（階段 1）：空 handler microbenchmark 下，Baseline（`int3`）中位數 `1,062 cycles`（~461 ns）、Uno（trapless `call`）中位數 `69 cycles`（~30 ns），達成 **15.4× 加速**（右圖獨立標示論文 Table 4 實體機參考值 `6,235 vs. 612 cycles`，不混用）。
 - **展示 [results/compile_to_runtime_mechanism.png](results/compile_to_runtime_mechanism.png) 與 [results/kprobe_coverage.png](results/kprobe_coverage.png)**：
-  - **編譯期（Compile-time）**：作者 LLVM MIR Pass（`X86KprobeOpt`）在全核心 `.text` 實際插入 **838,082 個** 5-byte NOP（`0f 1f 44 00 08`），將全核心可 trapless 覆蓋率由 **78.9% 提升至 98.0%**（全核心 `callq` 救回 **99.4%**，VFS `openat()` 函式 `callq` 救回 **100.0%**）。
+  - **編譯期（Compile-time）**：作者 LLVM MIR Pass（`X86KprobeOpt`）在全核心 `.text` 實際插入 **838,082 個** 5-byte NOP（`0f 1f 44 00 08`），全核心 `callq` 救回 **99.4%**，VFS `openat()` 函式 `callq` 救回 **100.0%**。
   - **執行期（Runtime）**：同一支 `libbpf` 載入器（`trace_loader.c`）附掛 `syscall_trace.bpf.o` 到 `do_filp_open` 的 `callq path_openat` 後，活體 GDB 證實 Baseline 寫入 `0xcc (int3)`，Uno 則將前置 NOP 改寫為 `e8 10 90 bb ff`（`call kprobe_nop_tramp`）且原 `callq path_openat` 完整無損。
 
 ### 2. 現場即時重跑：eBPF 容器 cgroup v2 計數驗證（1:15 – 2:15）

@@ -1,0 +1,17 @@
+{
+  "label": "lo_jump_opt_kprobe_cgroup_hash_r3",
+  "syscall": "read",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 37717738,
+  "mean_ns": 734.01,
+  "min_ns": 645,
+  "p50_ns": 673,
+  "p95_ns": 1046,
+  "p99_ns": 1274,
+  "max_ns": 42340
+}

@@ -17,6 +17,41 @@
 
 ---
 
+## 1.5 研究動機實測：原版 Linux Kprobe 兩大最佳化（Boosting 與 Jump-Optimization）的不足與瓶頸（2026-12-15）
+
+為了順著 USENIX ATC '24 論文第 3.1 節的脈絡完整建立「為何必須復現 Uno-kprobe」的第一手證據，本節以 Linux `6.3.6`（`arch/x86/kernel/kprobes/{core.c,opt.c}`）真實判斷規則，在同編譯器控制組（`baseline-clang16` vs. `uno`）上同步量測 **Boosting** 與 **Jump-Optimization** 的**靜態覆蓋缺口**與**執行期延遲斷崖**。
+
+### A. 全核心 `.text` 靜態掃描：為何原版 Linux 有 48.6% 指令仍被迫承受陷阱
+
+以 [analyze_linux_opt_limits.py](file:///home/chia/VirtualFP/scripts/analyze_linux_opt_limits.py) 依據 `nm -S` 真實函式邊界（排除 `__cfi_*` 與函式間填充位元組）、完整 `__ex_table`（1,176 筆）及 `can_boost()`／`can_optimize()`／`copy_optimized_instructions()` 逐條解碼全核心 `.text`（`2,853,694` 條可掛載指令）：
+
+| Kprobe 最佳化狀態（對應論文 §3.1 Table 1 & 2） | Vanilla Linux (`baseline-clang16`) | Uno-kprobe (`uno`) | 失敗根因與 Uno 解法 |
+|---|---:|---:|---|
+| **1. Jump-Optimized（Boosting ✅ + Jump-Opt ✅，0 trap `0xe9`）** | `1,466,828` (**51.40%**) | `1,976,030` (**68.35%**) | Uno 在 `jcc`/`call` 前插入可 boost 的 5B NOP，使前方短指令獲得 `≥5B` 空間，原生 Jump-Opt 連帶暴增 **+17.0%** |
+| **2. Boost-Only（Boosting ✅ + Jump-Opt ❌，1 trap `#BP` + boost）** | `571,886` (**20.04%**) | `100,095` (**3.46%**)（其中 `44,062` 再被前置 NOP 救回） | 5B 空間撞上不可 boost 後續指令 `479,319`（`16.80%` → Uno 降至 `0.41%`，降 **97.5%**）；5B 跨基本塊跳躍目標／函式結尾 `59,246`（`2.08%`）；函式含間接跳躍 `16,572`（`0.58%`）；函式含 `__ex_table` `16,086`（`0.56%`） |
+| **3. Non-Boostable（Boosting ❌ + Jump-Opt ❌，1–2 traps）** | `814,980` (**28.56%**) | `815,028`（其中 `751,641` 被前置 NOP 救回，**92.2%**） | 改變 `%rip` 指令 `692,379`（`24.26%`）；Grp 2/3/4/5 ad-hoc 排除 `107,800`（`3.78%`）；CS/addr-size 前綴 `8,311`（`0.29%`）；3-byte/特殊 2-byte opcode `5,372`（`0.19%`）；`__ex_table` `1,118`（`0.04%`） |
+| **總 Trapless（0 trap）覆蓋率** | **51.40%**（**48.60% 仍陷 trap**） | **95.87%**（僅 4.13% 殘留） | 完整吻合論文 Table 3（`96%`），並額外量化 `copy_optimized_instructions()` 5B 視窗的連鎖缺口 |
+
+### B. 同函式 `__x64_sys_pread64()` 內 5 種最佳化狀態實機延遲量測（110 輪全 `OK`）
+
+為排除跨函式與跨 syscall 干擾，我們在**同一支函式 `__x64_sys_pread64()`** 內選出 5 條「每次 `pread64()` 皆恰好執行 1 次」的中段指令，於 QEMU/KVM（固定 CPU 1、5 輪交錯 × 50,000 次，共 110 輪全 `status=OK`、`fail_calls=0`、`bpf_hits=50,000`）分別以空 handler（`kprobe_empty`，直接對應論文 Table 4）與容器追蹤 handler（`kprobe_cgroup_hash`）量測（單位：`ns`，5 輪 p50 中位數）：
+
+| 最佳化狀態（均位於 `__x64_sys_pread64()`） | 掛點（Base / Uno）與指令 | Base `[OPT]` | Uno `[OPT]` | Base 空 Handler Δp50 | Uno 空 Handler Δp50 | Base 容器絕對 p50（OFF=`368`） | Uno 容器絕對 p50（OFF=`435`） |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **1. Jump-Opt**（Boosting ✅ + Jump-Opt ✅，0 trap `0xe9`） | `+0x1e` / `+0x1e`（5B `mov %rcx,0x8(%rsp)`） | **Yes** | **Yes** | **+101 ns**（1.0×） | +114 ns | 572 ns（`+204`） | 677 ns（`+242`） |
+| **2a. Boost-Only（`<5B` 基本塊跳躍目標邊界）**（1 trap `#BP`） | `+0x6c` / `+0x8f`（**3B** `mov %rax,%rbx`，緊鄰 `je` 落點） | **No** | **Yes** | **+244 ns**（**2.4×**） | **+118 ns** | 650 ns（`+282`） | 668 ns（`+233`） |
+| **2b. Boost-Only（`<5B` 撞上不可 boost `js`）**（1 trap `#BP`） | `+0x37` / `+0x37`（**3B** `test %rcx,%rcx`，緊接 `js`） | **No** | **Yes** | **+232 ns**（**2.3×**） | **+123 ns** | 650 ns（`+282`） | 679 ns（`+244`） |
+| **3. Non-Boostable（可模擬 `callq`）**（1 trap + 模擬） | `+0x67` / `+0x85`（5B `call vfs_read` `0xe8`） | **No** | **Yes** | **+283 ns**（**2.8×**） | **+121 ns** | 689 ns（`+321`） | **668 ns**（`+233`） |
+| **4. No Optimization（不可 boost 且不可模擬）**（2 traps `#BP+SS`） | `+0x54` / `+0x68`（5B `testb 0x7c(%r14)` `0xf6`） | **No** | **Yes** | **+437 ns**（**4.3×**） | **+116 ns** | 839 ns（`+471`） | **665 ns**（`+230`） |
+
+- **核心動機閉環**：
+  1. **Jump-Optimization 的脆弱性（`2a` 與 `2b`）**：即使指令本身完全可 boost（`mov`、`test`），只要長度 `< 5B` 且後方緊鄰基本塊跳躍目標（`+0x6c`）或不可 boost 的條件分支（`+0x37`），Linux `optprobe` 就無法安全寫入 5-byte `0xe9 jmp`，被迫退回 `int3` 單次陷阱，純探針延遲立即暴增 **2.3–2.4×**（`+101 → +232–244 ns`）。
+  2. **Boosting 的限制與連鎖失敗（`3` 與 `4`）**：由於 Jump-Opt 相依於 Boosting，凡是 `callq`（不可 out-of-line 執行）或 Grp2/3/4/5 ad-hoc 排除指令（如 `testb 0xf6`）皆無法最佳化，純探針開銷飆升至 **2.8×（`+283 ns`）** 與 **4.3×（`+437 ns`）**。
+  3. **為何復現 Uno-kprobe**：Uno 在編譯期精準補插 5-byte NOP 後，於執行期讓同一函式內**全部 5 種狀態皆為 `[OPTIMIZED]`**，將純探針成本徹底壓平於 **`+114–123 ns`**（與原生 Jump-Opt 同級），並在容器 cgroup v2 追蹤下使 `callq`（`668 vs 689 ns`）與 Grp3 `0xf6`（`665 vs 839 ns`，快 **-20.7%**）在單掛點 `N=1` 即絕對領先。
+- 原始資料：[linux_opt_limits_summary.json](file:///home/chia/VirtualFP/results/linux_opt_limits_summary.json)、[linux_opt_tiers_rounds.csv](file:///home/chia/VirtualFP/results/linux_opt_tiers_rounds.csv)、[linux_opt_tiers_summary.json](file:///home/chia/VirtualFP/results/linux_opt_tiers_summary.json)；圖表：[linux_opt_limitations_motivation.png](file:///home/chia/VirtualFP/results/linux_opt_limitations_motivation.png)（圖 18）。
+
+---
+
 ## 2. 階段 1：作者 Microbenchmark 重現（cycles）
 
 | 來源 / 實驗條件 | Baseline（`int3`） | Uno（NOP-opt） | 比值 | 證據檔案 |
@@ -324,9 +359,15 @@
 
 ---
 
-## 12. 完整 17 張視覺化圖表索引、測量指標與功能解析
+## 12. 完整 18 張視覺化圖表索引、測量指標與功能解析
 
-以下逐一說明 `results/` 內全數 **17 張圖表** 的**對應章節、圖表結構與測量指標（軸線／單位／統計量）**，以及**圖表功能與判讀重點**，方便報告撰寫與現場展示快速對照。
+以下逐一說明 `results/` 內全數 **18 張圖表** 的**對應章節、圖表結構與測量指標（軸線／單位／統計量）**，以及**圖表功能與判讀重點**，方便報告撰寫與現場展示快速對照。
+
+### 研究動機：Linux 現有最佳化不足（圖 18，建議作為簡報開場主圖）
+
+18. **[linux_opt_limitations_motivation.png](file:///home/chia/VirtualFP/results/linux_opt_limitations_motivation.png)**（對應第 1.5 節：Linux Boosting 與 Jump-Optimization 限制量化）
+    - **測量指標**：三面板整合圖——**(A) 全核心 `.text` 靜態缺口堆疊長條**（`2.85M` 真實函式指令，區分 `Jump-Opt`、`Boost-Only (<5B 空間/BB 邊界)`、`Boost-Only (函式間接跳躍/ex_table)`、`Non-Boostable` 與 `Uno NOP-Opt`）；**(B) `__x64_sys_pread64()` 內 5 種最佳化狀態的純探針空 handler 開銷**（Y 軸：`Δp50 vs. OFF (ns)`，對照論文 Table 4）；**(C) 同 5 掛點在真實容器 eBPF cgroup v2 計數下的絕對延遲**（Y 軸：`Container pread64() p50 (ns)`）。
+    - **功能與判讀重點**：直接順著 USENIX ATC '24 論文 §3.1 → §3.2 脈絡導出復現 Uno-kprobe 的理由——揭露原版 Linux 實際有 **48.6%** 指令仍陷 `int3`（`20.0%` Boost-Only＋`28.6%` Non-Boostable），且同函式內只要觸發 `<5B` 空間不足或不可 boost，純探針成本即呈現 `1.0× → 2.4× → 2.8× → 4.3×` 斷崖；而 Uno 將覆蓋率推升至 **95.9%**，並把全部 5 種狀態壓平至 `~+118 ns`（`5/5 [OPTIMIZED]`）。
 
 ### 基礎機制與四階段驗證（圖 1 – 圖 6）
 

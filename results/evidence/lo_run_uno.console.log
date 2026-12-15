@@ -1,0 +1,480 @@
+[run_guest] Using accelerator: KVM (-cpu host, smp=2, mem=2048M)
+[    0.000000] Linux version 6.3.6 (root@f1cd26e07c0d) (clang version 16.0.5, LLD 16.0.5) #1 SMP Tue Dec  1 10:12:57 UTC 2026
+[    0.000000] Command line: root=/dev/vda rw rootwait console=ttyS0,115200 nokaslr init=/sbin/virtualfp-init virtualfp_cmd=/work/build/task_lo_run_uno.sh
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x020: 'AVX-512 opmask'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x040: 'AVX-512 Hi256'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x080: 'AVX-512 ZMM_Hi256'
+[    0.000000] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.000000] x86/fpu: xstate_offset[5]:  832, xstate_sizes[5]:   64
+[    0.000000] x86/fpu: xstate_offset[6]:  896, xstate_sizes[6]:  512
+[    0.000000] x86/fpu: xstate_offset[7]: 1408, xstate_sizes[7]: 1024
+[    0.000000] x86/fpu: Enabled xstate features 0xe7, context size is 2432 bytes, using 'compacted' format.
+[    0.000000] signal: max sigframe size: 3632
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000007ffdcfff] usable
+[    0.000000] BIOS-e820: [mem 0x000000007ffdd000-0x000000007fffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000feffc000-0x00000000feffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] SMBIOS 3.0.0 present.
+[    0.000000] DMI: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000001] kvm-clock: using sched offset of 145894777 cycles
+[    0.000003] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000006] tsc: Detected 2303.998 MHz processor
+[    0.000303] last_pfn = 0x7ffdd max_arch_pfn = 0x400000000
+[    0.000440] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.005347] found SMP MP-table at [mem 0x000f5460-0x000f546f]
+[    0.005463] Using GB pages for direct mapping
+[    0.005731] ACPI: Early table checksum verification disabled
+[    0.005754] ACPI: RSDP 0x00000000000F5270 000014 (v00 BOCHS )
+[    0.005775] ACPI: RSDT 0x000000007FFE1C96 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005781] ACPI: FACP 0x000000007FFE1B42 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005785] ACPI: DSDT 0x000000007FFE0040 001B02 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005788] ACPI: FACS 0x000000007FFE0000 000040
+[    0.005791] ACPI: APIC 0x000000007FFE1BB6 000080 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005794] ACPI: HPET 0x000000007FFE1C36 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005797] ACPI: WAET 0x000000007FFE1C6E 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005799] ACPI: Reserving FACP table memory at [mem 0x7ffe1b42-0x7ffe1bb5]
+[    0.005800] ACPI: Reserving DSDT table memory at [mem 0x7ffe0040-0x7ffe1b41]
+[    0.005801] ACPI: Reserving FACS table memory at [mem 0x7ffe0000-0x7ffe003f]
+[    0.005802] ACPI: Reserving APIC table memory at [mem 0x7ffe1bb6-0x7ffe1c35]
+[    0.005803] ACPI: Reserving HPET table memory at [mem 0x7ffe1c36-0x7ffe1c6d]
+[    0.005803] ACPI: Reserving WAET table memory at [mem 0x7ffe1c6e-0x7ffe1c95]
+[    0.006429] No NUMA configuration found
+[    0.006431] Faking a node at [mem 0x0000000000000000-0x000000007ffdcfff]
+[    0.006444] NODE_DATA(0) allocated [mem 0x7ffd9000-0x7ffdcfff]
+[    0.009916] Zone ranges:
+[    0.009920]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.009924]   DMA32    [mem 0x0000000001000000-0x000000007ffdcfff]
+[    0.009925]   Normal   empty
+[    0.009927] Movable zone start for each node
+[    0.009927] Early memory node ranges
+[    0.009928]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.009930]   node   0: [mem 0x0000000000100000-0x000000007ffdcfff]
+[    0.009931] Initmem setup node 0 [mem 0x0000000000001000-0x000000007ffdcfff]
+[    0.009935] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.009956] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.011942] On node 0, zone DMA32: 35 pages in unavailable ranges
+[    0.012936] ACPI: PM-Timer IO Port: 0x608
+[    0.012945] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    0.013021] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.013024] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.013026] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    0.013028] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    0.013029] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    0.013030] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    0.013033] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.013034] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    0.013038] TSC deadline timer available
+[    0.013047] smpboot: Allowing 2 CPUs, 0 hotplug CPUs
+[    0.013091] kvm-guest: KVM setup pv remote TLB flush
+[    0.013104] kvm-guest: setup PV sched yield
+[    0.013114] [mem 0x80000000-0xfeffbfff] available for PCI devices
+[    0.013115] Booting paravirtualized kernel on KVM
+[    0.013118] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.017543] setup_percpu: NR_CPUS:64 nr_cpumask_bits:2 nr_cpu_ids:2 nr_node_ids:1
+[    0.017832] percpu: Embedded 56 pages/cpu s188896 r8192 d32288 u1048576
+[    0.017903] Fallback order for Node 0: 0 
+[    0.017905] Built 1 zonelists, mobility grouping on.  Total pages: 515805
+[    0.017907] Policy zone: DMA32
+[    0.017909] Kernel command line: root=/dev/vda rw rootwait console=ttyS0,115200 nokaslr init=/sbin/virtualfp-init virtualfp_cmd=/work/build/task_lo_run_uno.sh
+[    0.017932] Unknown kernel command line parameters "virtualfp_cmd=/work/build/task_lo_run_uno.sh", will be passed to user space.
+[    0.017959] random: crng init done
+[    0.018189] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.018262] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.018360] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.018362] stackdepot: allocating hash table via alloc_large_system_hash
+[    0.018705] stackdepot hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.021933] Memory: 2003024K/2096620K available (20480K kernel code, 2522K rwdata, 8504K rodata, 2704K init, 15240K bss, 93340K reserved, 0K cma-reserved)
+[    0.022038] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.022092] ftrace: allocating 36821 entries in 144 pages
+[    0.022225] ftrace: allocated 144 pages with 2 groups
+[    0.022634] Running RCU self tests
+[    0.022636] Running RCU synchronous self tests
+[    0.022640] rcu: Hierarchical RCU implementation.
+[    0.022641] rcu: 	RCU event tracing is enabled.
+[    0.022641] rcu: 	RCU lockdep checking is enabled.
+[    0.022642] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=2.
+[    0.022643] 	Rude variant of Tasks RCU enabled.
+[    0.022644] 	Tracing variant of Tasks RCU enabled.
+[    0.022644] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.022645] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.022657] Running RCU synchronous self tests
+[    0.026505] NR_IRQS: 4352, nr_irqs: 440, preallocated irqs: 16
+[    0.026762] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.027041] Console: colour *CGA 80x25
+[    0.027122] printk: console [ttyS0] enabled
+[    0.229337] Lock dependency validator: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar
+[    0.231723] ... MAX_LOCKDEP_SUBCLASSES:  8
+[    0.233041] ... MAX_LOCK_DEPTH:          48
+[    0.234339] ... MAX_LOCKDEP_KEYS:        8192
+[    0.235649] ... CLASSHASH_SIZE:          4096
+[    0.236538] ... MAX_LOCKDEP_ENTRIES:     32768
+[    0.237398] ... MAX_LOCKDEP_CHAINS:      65536
+[    0.238317] ... CHAINHASH_SIZE:          32768
+[    0.239476]  memory used by lock dependency info: 6365 kB
+[    0.240551]  memory used for stack traces: 4224 kB
+[    0.241476]  per task-struct memory footprint: 1920 bytes
+[    0.242896] ACPI: Core revision 20221020
+[    0.244482] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+[    0.247910] APIC: Switch to symmetric I/O mode setup
+[    0.250187] kvm-guest: setup PV IPIs
+[    0.254636] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.256552] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2135f5e6f15, max_idle_ns: 440795231538 ns
+[    0.260018] Calibrating delay loop (skipped) preset value.. 4607.99 BogoMIPS (lpj=2303998)
+[    0.261012] pid_max: default: 32768 minimum: 301
+[    0.262331] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.263064] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.266479] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.267089] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.268000] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.269042] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.270004] Spectre V2 : Mitigation: Enhanced / Automatic IBRS
+[    0.271995] Spectre V2 : Spectre v2 / SpectreRSB mitigation: Filling RSB on context switch
+[    0.273001] Spectre V2 : Spectre v2 / PBRSB-eIBRS: Retire a single CALL on VMEXIT
+[    0.274001] RETBleed: Mitigation: Enhanced IBRS
+[    0.275033] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[    0.276015] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[    0.288111] Freeing SMP alternatives memory: 40K
+[    0.289084] Running RCU synchronous self tests
+[    0.289992] Running RCU synchronous self tests
+[    0.291433] smpboot: CPU0: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz (family: 0x6, model: 0x8d, stepping: 0x1)
+[    0.295016] cblist_init_generic: Setting adjustable number of callback queues.
+[    0.295996] cblist_init_generic: Setting shift to 1 and lim to 1.
+[    0.297057] cblist_init_generic: Setting shift to 1 and lim to 1.
+[    0.298065] Running RCU-tasks wait API self tests
+[    0.299188] Performance Events: Icelake events, full-width counters, Intel PMU driver.
+[    0.301006] ... version:                2
+[    0.301995] ... bit width:              48
+[    0.303011] ... generic registers:      8
+[    0.304009] ... value mask:             0000ffffffffffff
+[    0.304996] ... max period:             00007fffffffffff
+[    0.306009] ... fixed-purpose events:   3
+[    0.306996] ... event mask:             00000007000000ff
+[    0.310053] rcu: Hierarchical SRCU implementation.
+[    0.310994] rcu: 	Max phase no-delay instances is 400.
+[    0.314015] Callback from call_rcu_tasks_trace() invoked.
+[    0.315144] smp: Bringing up secondary CPUs ...
+[    0.318017] x86: Booting SMP configuration:
+[    0.319049] .... node  #0, CPUs:      #1
+[    0.326071] smp: Brought up 1 node, 2 CPUs
+[    0.328011] smpboot: Max logical packages: 1
+[    0.329004] smpboot: Total of 2 processors activated (9215.99 BogoMIPS)
+[    0.335139] devtmpfs: initialized
+[    0.341090] Running RCU synchronous self tests
+[    0.342029] Running RCU synchronous self tests
+[    0.343152] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.344151] futex hash table entries: 512 (order: 4, 65536 bytes, linear)
+[    0.349017] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.351066] audit: initializing netlink subsys (disabled)
+[    0.353030] audit: type=2000 audit(1797313398.609:1): state=initialized audit_enabled=0 res=1
+[    0.353974] thermal_sys: Registered thermal governor 'step_wise'
+[    0.354065] thermal_sys: Registered thermal governor 'user_space'
+[    0.364026] cpuidle: using governor menu
+[    0.369081] PCI: Using configuration type 1 for base access
+[    0.372021] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.409117] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.409996] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.421032] Callback from call_rcu_tasks_rude() invoked.
+[    0.428992] raid6: avx512x4 gen() 15351 MB/s
+[    0.446992] raid6: avx512x2 gen() 16996 MB/s
+[    0.464993] raid6: avx512x1 gen() 14997 MB/s
+[    0.482992] raid6: avx2x4   gen() 10366 MB/s
+[    0.500993] raid6: avx2x2   gen() 10712 MB/s
+[    0.518994] raid6: avx2x1   gen()  8354 MB/s
+[    0.519996] raid6: using algorithm avx512x2 gen() 16996 MB/s
+[    0.537993] raid6: .... xor() 9213 MB/s, rmw enabled
+[    0.539006] raid6: using avx512x2 recovery algorithm
+[    0.541090] ACPI: Added _OSI(Module Device)
+[    0.542064] ACPI: Added _OSI(Processor Device)
+[    0.543098] ACPI: Added _OSI(3.0 _SCP Extensions)
+[    0.543996] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.561101] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.570016] ACPI: Interpreter enabled
+[    0.571023] ACPI: PM: (supports S0 S5)
+[    0.572011] ACPI: Using IOAPIC for interrupt routing
+[    0.573035] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    0.574002] PCI: Using E820 reservations for host bridge windows
+[    0.577203] ACPI: Enabled 2 GPEs in block 00 to 0F
+[    0.619104] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    0.620111] acpi PNP0A03:00: _OSC: OS supports [ASPM ClockPM Segments MSI HPX-Type3]
+[    0.620995] acpi PNP0A03:00: _OSC: not requesting OS control; OS requires [ExtendedConfig ASPM ClockPM MSI]
+[    0.622158] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    0.625174] PCI host bridge to bus 0000:00
+[    0.625997] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    0.626995] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    0.627995] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    0.629065] pci_bus 0000:00: root bus resource [mem 0x80000000-0xfebfffff window]
+[    0.630062] pci_bus 0000:00: root bus resource [mem 0x100000000-0x17fffffff window]
+[    0.630998] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.633084] pci 0000:00:00.0: [8086:1237] type 00 class 0x060000
+[    0.639068] pci 0000:00:01.0: [8086:7000] type 00 class 0x060100
+[    0.646032] pci 0000:00:01.1: [8086:7010] type 00 class 0x010180
+[    0.652176] pci 0000:00:01.1: reg 0x20: [io  0xc0e0-0xc0ef]
+[    0.655039] pci 0000:00:01.1: legacy IDE quirk: reg 0x10: [io  0x01f0-0x01f7]
+[    0.655995] pci 0000:00:01.1: legacy IDE quirk: reg 0x14: [io  0x03f6]
+[    0.657021] pci 0000:00:01.1: legacy IDE quirk: reg 0x18: [io  0x0170-0x0177]
+[    0.657994] pci 0000:00:01.1: legacy IDE quirk: reg 0x1c: [io  0x0376]
+[    0.662042] pci 0000:00:01.3: [8086:7113] type 00 class 0x068000
+[    0.667125] pci 0000:00:01.3: quirk: [io  0x0600-0x063f] claimed by PIIX4 ACPI
+[    0.668013] pci 0000:00:01.3: quirk: [io  0x0700-0x070f] claimed by PIIX4 SMB
+[    0.674171] pci 0000:00:02.0: [1af4:1005] type 00 class 0x00ff00
+[    0.685995] pci 0000:00:02.0: reg 0x10: [io  0xc080-0xc09f]
+[    0.695996] pci 0000:00:02.0: reg 0x14: [mem 0xfeb80000-0xfeb80fff]
+[    0.714995] pci 0000:00:02.0: reg 0x20: [mem 0xfebf0000-0xfebf3fff 64bit pref]
+[    0.744025] pci 0000:00:03.0: [1af4:1009] type 00 class 0x000200
+[    0.752001] pci 0000:00:03.0: reg 0x10: [io  0xc0a0-0xc0bf]
+[    0.759004] pci 0000:00:03.0: reg 0x14: [mem 0xfeb81000-0xfeb81fff]
+[    0.773995] pci 0000:00:03.0: reg 0x20: [mem 0xfebf4000-0xfebf7fff 64bit pref]
+[    0.798067] pci 0000:00:04.0: [1af4:1000] type 00 class 0x020000
+[    0.804001] pci 0000:00:04.0: reg 0x10: [io  0xc0c0-0xc0df]
+[    0.812002] pci 0000:00:04.0: reg 0x14: [mem 0xfeb82000-0xfeb82fff]
+[    0.824002] pci 0000:00:04.0: reg 0x20: [mem 0xfebf8000-0xfebfbfff 64bit pref]
+[    0.833007] pci 0000:00:04.0: reg 0x30: [mem 0xfeb00000-0xfeb7ffff pref]
+[    0.857210] pci 0000:00:05.0: [1af4:1001] type 00 class 0x010000
+[    0.866001] pci 0000:00:05.0: reg 0x10: [io  0xc000-0xc07f]
+[    0.893996] pci 0000:00:05.0: reg 0x14: [mem 0xfeb83000-0xfeb83fff]
+[    0.988247] pci 0000:00:05.0: reg 0x20: [mem 0xfebfc000-0xfebfffff 64bit pref]
+[    1.040071] ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+[    1.042049] ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+[    1.044028] ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+[    1.046023] ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+[    1.047130] ACPI: PCI: Interrupt link LNKS configured for IRQ 9
+[    1.052044] SCSI subsystem initialized
+[    1.055038] pps_core: LinuxPPS API ver. 1 registered
+[    1.055995] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    1.059079] PCI: Using ACPI for IRQ routing
+[    1.063026] vgaarb: loaded
+[    1.065100] hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0
+[    1.069999] hpet0: 3 comparators, 64-bit 100.000000 MHz counter
+[    1.088155] clocksource: Switched to clocksource kvm-clock
+[    1.091245] VFS: Disk quotas dquot_6.6.0
+[    1.092162] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    1.094003] pnp: PnP ACPI init
+[    1.095584] pnp: PnP ACPI: found 5 devices
+[    1.103450] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    1.105504] NET: Registered PF_INET protocol family
+[    1.106685] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    1.109211] tcp_listen_portaddr_hash hash table entries: 1024 (order: 4, 73728 bytes, linear)
+[    1.111123] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    1.112896] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    1.114976] TCP bind hash table entries: 16384 (order: 9, 2359296 bytes, linear)
+[    1.117309] TCP: Hash tables configured (established 16384 bind 16384)
+[    1.118949] UDP hash table entries: 1024 (order: 5, 163840 bytes, linear)
+[    1.120479] UDP-Lite hash table entries: 1024 (order: 5, 163840 bytes, linear)
+[    1.122175] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    1.123498] pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+[    1.125249] pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+[    1.126693] pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+[    1.128224] pci_bus 0000:00: resource 7 [mem 0x80000000-0xfebfffff window]
+[    1.129858] pci_bus 0000:00: resource 8 [mem 0x100000000-0x17fffffff window]
+[    1.131564] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[    1.132951] pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+[    1.134595] PCI: CLS 0 bytes, default 64
+[    1.135830] RAPL PMU: API unit is 2^-32 Joules, 0 fixed counters, 10737418240 ms ovfl timer
+[    1.137854] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2135f5e6f15, max_idle_ns: 440795231538 ns
+[    1.141054] Initialise system trusted keyrings
+[    1.142846] workingset: timestamp_bits=40 max_order=19 bucket_order=0
+[    1.145060] 9p: Installing v9fs 9p2000 file system support
+[    1.150523] xor: automatically using best checksumming function   avx       
+[    1.152441] Key type asymmetric registered
+[    1.153586] Asymmetric key parser 'x509' registered
+[    1.155363] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 252)
+[    1.157611] io scheduler mq-deadline registered
+[    1.159023] io scheduler kyber registered
+[    1.161353] input: Power Button as /devices/LNXSYSTM:00/LNXPWRBN:00/input/input0
+[    1.163349] ACPI: button: Power Button [PWRF]
+[    1.342887] ACPI: \_SB_.LNKB: Enabled at IRQ 10
+[    1.529274] ACPI: \_SB_.LNKC: Enabled at IRQ 11
+[    1.701079] ACPI: \_SB_.LNKD: Enabled at IRQ 11
+[    1.909054] ACPI: \_SB_.LNKA: Enabled at IRQ 10
+[    1.912861] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    1.914670] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    1.917772] Non-volatile memory driver v1.3
+[    1.927296] loop: module loaded
+[    1.928940] virtio_blk virtio3: 2/0/0 default/read/poll queues
+[    1.931774] virtio_blk virtio3: [vda] 5120000 512-byte logical blocks (2.62 GB/2.44 GiB)
+[    1.937433] scsi host0: ata_piix
+[    1.939024] scsi host1: ata_piix
+[    1.939931] ata1: PATA max MWDMA2 cmd 0x1f0 ctl 0x3f6 bmdma 0xc0e0 irq 14
+[    1.941466] ata2: PATA max MWDMA2 cmd 0x170 ctl 0x376 bmdma 0xc0e8 irq 15
+[    1.946207] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    1.949440] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    1.950661] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    1.952724] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+[    1.954782] rtc_cmos 00:04: RTC can wake from S4
+[    1.957530] rtc_cmos 00:04: registered as rtc0
+[    1.958798] rtc_cmos 00:04: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+[    1.960657] intel_pstate: CPU model not supported
+[    1.962335] hid: raw HID events driver (C) Jiri Kosina
+[    1.973083] Initializing XFRM netlink socket
+[    1.974197] NET: Registered PF_INET6 protocol family
+[    1.977481] Segment Routing with IPv6
+[    1.978416] In-situ OAM (IOAM) with IPv6
+[    1.979378] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    1.981103] NET: Registered PF_PACKET protocol family
+[    1.982434] 9pnet: Installing 9P2000 support
+[    1.984682] IPI shorthand broadcast: enabled
+[    1.989638] sched_clock: Marking stable (1760026704, 229215652)->(1530452298, 458790058)
+[    1.992793] registered taskstats version 1
+[    1.994546] Loading compiled-in X.509 certificates
+[    2.001399] kmemleak: Kernel memory leak detector initialized (mem pool available: 15740)
+[    2.004351] kmemleak: Automatic memory scanning thread started
+[    2.005209] Btrfs loaded, crc32c=crc32c-generic, zoned=no, fsverity=no
+[    2.008019] printk: console [netcon0] enabled
+[    2.009137] netconsole: network logging started
+[    2.011747] KTAP version 1
+[    2.012493] 1..1
+[    2.013310]     KTAP version 1
+[    2.014196]     # Subtest: kprobes_test
+[    2.015196]     1..7
+[    2.017560]     ok 1 test_kprobe
+[    2.017619] kunit_try_catch (51) used greatest stack depth: 14048 bytes left
+[    2.020579]     ok 2 test_kprobes
+[    2.021365]     ok 3 test_kprobe_missed
+[    2.022703]     ok 4 test_kretprobe
+[    2.024813]     ok 5 test_kretprobes
+[    2.026727]     ok 6 test_stacktrace_on_kretprobe
+[    2.028815]     ok 7 test_stacktrace_on_nested_kretprobe
+[    2.029991] # kprobes_test: pass:7 fail:0 skip:0 total:7
+[    2.031262] # Totals: pass:7 fail:0 skip:0 total:7
+[    2.032432] ok 1 kprobes_test
+[    2.587474] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input3
+[    2.595973] EXT4-fs (vda): mounted filesystem dcd2d821-2781-481c-bbd0-5b1bd2ea9100 with ordered data mode. Quota mode: none.
+[    2.597560] VFS: Mounted root (ext4 filesystem) on device 254:0.
+[    2.598970] devtmpfs: mounted
+[    2.608551] Freeing unused kernel image (initmem) memory: 2704K
+[    2.615542] Write protecting the kernel read-only data: 30720k
+[    2.616878] Freeing unused kernel image (rodata/data gap) memory: 1736K
+[    2.624903] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    2.625776] Run /sbin/virtualfp-init as init process
+[    2.650393] mount (64) used greatest stack depth: 12208 bytes left
+mount: /dev: devtmpfs already mounted on /dev.
+       dmesg(1) may have more information after failed mount system call.
+[    2.700127] ip (77) used greatest stack depth: 11336 bytes left
+[    2.702865] 9pnet: Limiting 'msize' to 512000 as this is the maximum supported by transport virtio
+=== Running guest script: /work/build/task_lo_run_uno.sh ===
+[guest] Starting containerd and dockerd...
+
+[1A[2K7f74ca728556: Loading layer [>                                                  ]  32.77kB/2.211MB[1B[1A[2K7f74ca728556: Loading layer [============================>                      ]  1.278MB/2.211MB[1B[1A[2K7f74ca728556: Loading layer [==================================================>]  2.211MB/2.211MB[1B
+[1A[2Kb7642ec75ce8: Loading layer [====>                                              ]  32.77kB/375.1kB[1B[1A[2Kb7642ec75ce8: Loading layer [==================================================>]  375.1kB/375.1kB[1B[1A[2Kb7642ec75ce8: Loading layer [==================================================>]  375.1kB/375.1kB[1BLoaded image: virtualfp-bench:latest
+=== Linux Kprobe Optimization 5-State Experiment (uno, ROUNDS=5, ITERS=50000) ===
+[linux-opt] uno r=1 off                 : p50=504ns p95=523ns (OK)
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=1 jump_opt (kprobe_empty) [__x64_sys_pread64+0x1e]: p50=549ns opt=1/1 hits=0 (OK) | ffffffff814b3f7e  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=1 jump_opt (kprobe_cgroup_hash) [__x64_sys_pread64+0x1e]: p50=678ns opt=1/1 hits=50000 (OK) | ffffffff814b3f7e  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=1 boost_only_bb_jump (kprobe_empty) [__x64_sys_pread64+0x8f]: p50=555ns opt=1/1 hits=0 (OK) | ffffffff814b3fef  k  __x64_sys_pread64+0x8f    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=1 boost_only_bb_jump (kprobe_cgroup_hash) [__x64_sys_pread64+0x8f]: p50=663ns opt=1/1 hits=50000 (OK) | ffffffff814b3fef  k  __x64_sys_pread64+0x8f    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=1 boost_only_next_nb (kprobe_empty) [__x64_sys_pread64+0x37]: p50=554ns opt=1/1 hits=0 (OK) | ffffffff814b3f97  k  __x64_sys_pread64+0x37    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=1 boost_only_next_nb (kprobe_cgroup_hash) [__x64_sys_pread64+0x37]: p50=679ns opt=1/1 hits=50000 (OK) | ffffffff814b3f97  k  __x64_sys_pread64+0x37    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=1 nonboost_emul (kprobe_empty) [__x64_sys_pread64+0x85]: p50=564ns opt=1/1 hits=0 (OK) | ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=1 nonboost_emul (kprobe_cgroup_hash) [__x64_sys_pread64+0x85]: p50=665ns opt=1/1 hits=50000 (OK) | ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=1 no_opt_double_trap (kprobe_empty) [__x64_sys_pread64+0x68]: p50=550ns opt=1/1 hits=0 (OK) | ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=1 no_opt_double_trap (kprobe_cgroup_hash) [__x64_sys_pread64+0x68]: p50=683ns opt=1/1 hits=50000 (OK) | ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]
+[linux-opt] uno r=2 off                 : p50=426ns p95=445ns (OK)
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=2 jump_opt (kprobe_empty) [__x64_sys_pread64+0x1e]: p50=549ns opt=1/1 hits=0 (OK) | ffffffff814b3f7e  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=2 jump_opt (kprobe_cgroup_hash) [__x64_sys_pread64+0x1e]: p50=677ns opt=1/1 hits=50000 (OK) | ffffffff814b3f7e  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=2 boost_only_bb_jump (kprobe_empty) [__x64_sys_pread64+0x8f]: p50=553ns opt=1/1 hits=0 (OK) | ffffffff814b3fef  k  __x64_sys_pread64+0x8f    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=2 boost_only_bb_jump (kprobe_cgroup_hash) [__x64_sys_pread64+0x8f]: p50=687ns opt=1/1 hits=50000 (OK) | ffffffff814b3fef  k  __x64_sys_pread64+0x8f    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=2 boost_only_next_nb (kprobe_empty) [__x64_sys_pread64+0x37]: p50=558ns opt=1/1 hits=0 (OK) | ffffffff814b3f97  k  __x64_sys_pread64+0x37    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=2 boost_only_next_nb (kprobe_cgroup_hash) [__x64_sys_pread64+0x37]: p50=681ns opt=1/1 hits=50000 (OK) | ffffffff814b3f97  k  __x64_sys_pread64+0x37    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=2 nonboost_emul (kprobe_empty) [__x64_sys_pread64+0x85]: p50=556ns opt=1/1 hits=0 (OK) | ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=2 nonboost_emul (kprobe_cgroup_hash) [__x64_sys_pread64+0x85]: p50=672ns opt=1/1 hits=50000 (OK) | ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=2 no_opt_double_trap (kprobe_empty) [__x64_sys_pread64+0x68]: p50=554ns opt=1/1 hits=0 (OK) | ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=2 no_opt_double_trap (kprobe_cgroup_hash) [__x64_sys_pread64+0x68]: p50=662ns opt=1/1 hits=50000 (OK) | ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]
+[linux-opt] uno r=3 off                 : p50=431ns p95=449ns (OK)
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=3 jump_opt (kprobe_empty) [__x64_sys_pread64+0x1e]: p50=557ns opt=1/1 hits=0 (OK) | ffffffff814b3f7e  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=3 jump_opt (kprobe_cgroup_hash) [__x64_sys_pread64+0x1e]: p50=673ns opt=1/1 hits=50000 (OK) | ffffffff814b3f7e  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=3 boost_only_bb_jump (kprobe_empty) [__x64_sys_pread64+0x8f]: p50=556ns opt=1/1 hits=0 (OK) | ffffffff814b3fef  k  __x64_sys_pread64+0x8f    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=3 boost_only_bb_jump (kprobe_cgroup_hash) [__x64_sys_pread64+0x8f]: p50=665ns opt=1/1 hits=50000 (OK) | ffffffff814b3fef  k  __x64_sys_pread64+0x8f    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=3 boost_only_next_nb (kprobe_empty) [__x64_sys_pread64+0x37]: p50=558ns opt=1/1 hits=0 (OK) | ffffffff814b3f97  k  __x64_sys_pread64+0x37    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=3 boost_only_next_nb (kprobe_cgroup_hash) [__x64_sys_pread64+0x37]: p50=668ns opt=1/1 hits=50000 (OK) | ffffffff814b3f97  k  __x64_sys_pread64+0x37    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=3 nonboost_emul (kprobe_empty) [__x64_sys_pread64+0x85]: p50=551ns opt=1/1 hits=0 (OK) | ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=3 nonboost_emul (kprobe_cgroup_hash) [__x64_sys_pread64+0x85]: p50=684ns opt=1/1 hits=50000 (OK) | ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=3 no_opt_double_trap (kprobe_empty) [__x64_sys_pread64+0x68]: p50=547ns opt=1/1 hits=0 (OK) | ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=3 no_opt_double_trap (kprobe_cgroup_hash) [__x64_sys_pread64+0x68]: p50=665ns opt=1/1 hits=50000 (OK) | ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]
+[linux-opt] uno r=4 off                 : p50=444ns p95=474ns (OK)
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=4 jump_opt (kprobe_empty) [__x64_sys_pread64+0x1e]: p50=555ns opt=1/1 hits=0 (OK) | ffffffff814b3f7e  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=4 jump_opt (kprobe_cgroup_hash) [__x64_sys_pread64+0x1e]: p50=698ns opt=1/1 hits=50000 (OK) | ffffffff814b3f7e  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=4 boost_only_bb_jump (kprobe_empty) [__x64_sys_pread64+0x8f]: p50=545ns opt=1/1 hits=0 (OK) | ffffffff814b3fef  k  __x64_sys_pread64+0x8f    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=4 boost_only_bb_jump (kprobe_cgroup_hash) [__x64_sys_pread64+0x8f]: p50=668ns opt=1/1 hits=50000 (OK) | ffffffff814b3fef  k  __x64_sys_pread64+0x8f    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=4 boost_only_next_nb (kprobe_empty) [__x64_sys_pread64+0x37]: p50=567ns opt=1/1 hits=0 (OK) | ffffffff814b3f97  k  __x64_sys_pread64+0x37    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=4 boost_only_next_nb (kprobe_cgroup_hash) [__x64_sys_pread64+0x37]: p50=671ns opt=1/1 hits=50000 (OK) | ffffffff814b3f97  k  __x64_sys_pread64+0x37    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=4 nonboost_emul (kprobe_empty) [__x64_sys_pread64+0x85]: p50=592ns opt=1/1 hits=0 (OK) | ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=4 nonboost_emul (kprobe_cgroup_hash) [__x64_sys_pread64+0x85]: p50=668ns opt=1/1 hits=50000 (OK) | ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=4 no_opt_double_trap (kprobe_empty) [__x64_sys_pread64+0x68]: p50=552ns opt=1/1 hits=0 (OK) | ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=4 no_opt_double_trap (kprobe_cgroup_hash) [__x64_sys_pread64+0x68]: p50=662ns opt=1/1 hits=50000 (OK) | ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]
+[linux-opt] uno r=5 off                 : p50=435ns p95=450ns (OK)
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=5 jump_opt (kprobe_empty) [__x64_sys_pread64+0x1e]: p50=547ns opt=1/1 hits=0 (OK) | ffffffff814b3f7e  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=5 jump_opt (kprobe_cgroup_hash) [__x64_sys_pread64+0x1e]: p50=664ns opt=1/1 hits=50000 (OK) | ffffffff814b3f7e  k  __x64_sys_pread64+0x1e    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=5 boost_only_bb_jump (kprobe_empty) [__x64_sys_pread64+0x8f]: p50=545ns opt=1/1 hits=0 (OK) | ffffffff814b3fef  k  __x64_sys_pread64+0x8f    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=5 boost_only_bb_jump (kprobe_cgroup_hash) [__x64_sys_pread64+0x8f]: p50=676ns opt=1/1 hits=50000 (OK) | ffffffff814b3fef  k  __x64_sys_pread64+0x8f    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=5 boost_only_next_nb (kprobe_empty) [__x64_sys_pread64+0x37]: p50=554ns opt=1/1 hits=0 (OK) | ffffffff814b3f97  k  __x64_sys_pread64+0x37    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=5 boost_only_next_nb (kprobe_cgroup_hash) [__x64_sys_pread64+0x37]: p50=701ns opt=1/1 hits=50000 (OK) | ffffffff814b3f97  k  __x64_sys_pread64+0x37    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=5 nonboost_emul (kprobe_empty) [__x64_sys_pread64+0x85]: p50=541ns opt=1/1 hits=0 (OK) | ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=5 nonboost_emul (kprobe_cgroup_hash) [__x64_sys_pread64+0x85]: p50=661ns opt=1/1 hits=50000 (OK) | ffffffff814b3fe5  k  __x64_sys_pread64+0x85    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=5 no_opt_double_trap (kprobe_empty) [__x64_sys_pread64+0x68]: p50=551ns opt=1/1 hits=0 (OK) | ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[linux-opt] uno r=5 no_opt_double_trap (kprobe_cgroup_hash) [__x64_sys_pread64+0x68]: p50=673ns opt=1/1 hits=50000 (OK) | ffffffff814b3fc8  k  __x64_sys_pread64+0x68    [OPTIMIZED]
+=== Completed uno ===
+=== Guest script exited with code 0 ===
+/sbin/virtualfp-init: line 41: poweroff: command not found
+[   57.928105] sysrq: Power Off
+[   57.929429] ACPI: PM: Preparing to enter system sleep state S5
+[   57.930888] reboot: Power down
