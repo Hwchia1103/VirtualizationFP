@@ -1,0 +1,307 @@
+{
+  "total_nop5_sites": 838023,
+  "direct_jump_bypass_count": 1047,
+  "sample_bypass_sites": [
+    {
+      "func": "perf_callchain_user",
+      "addr": "0xffffffff810084df",
+      "offset": "0x38f",
+      "asm": "nopl   0x8(%rax,%rax,1)"
+    },
+    {
+      "func": "msr_event_add",
+      "addr": "0xffffffff81011fb6",
+      "offset": "0x86",
+      "asm": "xor    %eax,%eax"
+    },
+    {
+      "func": "bts_update",
+      "addr": "0xffffffff810195d6",
+      "offset": "0xb6",
+      "asm": "pop    %rbx"
+    },
+    {
+      "func": "cstate_pmu_event_add",
+      "addr": "0xffffffff81037d88",
+      "offset": "0x48",
+      "asm": "xor    %eax,%eax"
+    },
+    {
+      "func": "ia32_restore_sigcontext",
+      "addr": "0xffffffff81046cdd",
+      "offset": "0x17d",
+      "asm": "mov    %gs:0x28,%rcx"
+    },
+    {
+      "func": "text_poke_bp_batch",
+      "addr": "0xffffffff8104c76d",
+      "offset": "0x3ed",
+      "asm": "mov    %gs:0x28,%rax"
+    },
+    {
+      "func": "cyc2ns_read_begin",
+      "addr": "0xffffffff8104d4fc",
+      "offset": "0xc",
+      "asm": "mov    %gs:0x7efdec9d(%rip),%eax        # 2c1a0 <cyc2ns+0x20>"
+    },
+    {
+      "func": "native_sched_clock_from_tsc",
+      "addr": "0xffffffff8104d59c",
+      "offset": "0xc",
+      "asm": "mov    %gs:0x7efdebfd(%rip),%edx        # 2c1a0 <cyc2ns+0x20>"
+    },
+    {
+      "func": "convert_art_to_tsc",
+      "addr": "0xffffffff8104df25",
+      "offset": "0x85",
+      "asm": "add    0x26d7a34(%rip),%rax        # ffffffff83725960 <art_to_tsc_offset>"
+    },
+    {
+      "func": "time_cpufreq_notifier",
+      "addr": "0xffffffff8104e28a",
+      "offset": "0x16a",
+      "asm": "mov    %rax,0x201ebaf(%rip)        # ffffffff8306ce40 <boot_cpu_data+0xe8>"
+    },
+    {
+      "func": "time_cpufreq_notifier",
+      "addr": "0xffffffff8104e2ce",
+      "offset": "0x1ae",
+      "asm": "mov    %eax,0x201ebbc(%rip)        # ffffffff8306ce90 <tsc_khz>"
+    },
+    {
+      "func": "__set_cyc2ns_scale",
+      "addr": "0xffffffff8104e47e",
+      "offset": "0x2e",
+      "asm": "mov    %gs:0x7efddd1b(%rip),%eax        # 2c1a0 <cyc2ns+0x20>"
+    },
+    {
+      "func": "arch_ptrace",
+      "addr": "0xffffffff81057d89",
+      "offset": "0x2f9",
+      "asm": "nopl   0x8(%rax,%rax,1)"
+    },
+    {
+      "func": "arch_scale_freq_tick",
+      "addr": "0xffffffff8106294c",
+      "offset": "0x12c",
+      "asm": "cmp    $0x400,%rax"
+    },
+    {
+      "func": "mtrr_seq_show",
+      "addr": "0xffffffff8106adef",
+      "offset": "0x7f",
+      "asm": "nopl   0x8(%rax,%rax,1)"
+    },
+    {
+      "func": "init_freq_invariance_cppc",
+      "addr": "0xffffffff8106f80e",
+      "offset": "0xce",
+      "asm": "add    $0x400,%rax"
+    },
+    {
+      "func": "mp_map_pin_to_irq",
+      "addr": "0xffffffff8107ccce",
+      "offset": "0xae",
+      "asm": "mov    %esi,0x4(%rsp)"
+    },
+    {
+      "func": "mp_map_pin_to_irq",
+      "addr": "0xffffffff8107cfa1",
+      "offset": "0x381",
+      "asm": "nopl   0x8(%rax,%rax,1)"
+    },
+    {
+      "func": "hpet_set_periodic_freq",
+      "addr": "0xffffffff810864db",
+      "offset": "0xab",
+      "asm": "movzbl 0x34(%rcx),%ecx"
+    },
+    {
+      "func": "paravirt_patch",
+      "addr": "0xffffffff81089cdd",
+      "offset": "0x3d",
+      "asm": "movb   $0xe8,(%rsi)"
+    },
+    {
+      "func": "_set_memory_wc",
+      "addr": "0xffffffff8109963d",
+      "offset": "0x8d",
+      "asm": "mov    %gs:0x28,%rcx"
+    },
+    {
+      "func": "set_memory_x",
+      "addr": "0xffffffff81099c16",
+      "offset": "0x56",
+      "asm": "mov    %gs:0x28,%rcx"
+    },
+    {
+      "func": "set_memory_nx",
+      "addr": "0xffffffff81099cb6",
+      "offset": "0x56",
+      "asm": "mov    %gs:0x28,%rcx"
+    },
+    {
+      "func": "_set_pages_array",
+      "addr": "0xffffffff8109a26b",
+      "offset": "0x10b",
+      "asm": "test   %eax,%eax"
+    },
+    {
+      "func": "get_ins_reg_val",
+      "addr": "0xffffffff810a36d4",
+      "offset": "0x454",
+      "asm": "nopl   0x8(%rax,%rax,1)"
+    },
+    {
+      "func": "__bpf_arch_text_poke",
+      "addr": "0xffffffff810a66e9",
+      "offset": "0x79",
+      "asm": "movzbl 0x4(%rax),%edx"
+    },
+    {
+      "func": "__bpf_arch_text_poke",
+      "addr": "0xffffffff810a6793",
+      "offset": "0x123",
+      "asm": "mov    $0xffffffff82e6f378,%rdi"
+    },
+    {
+      "func": "emit_bpf_dispatcher",
+      "addr": "0xffffffff810a8373",
+      "offset": "0x303",
+      "asm": "nopl   0x8(%rax,%rax,1)"
+    },
+    {
+      "func": "emit_bpf_dispatcher",
+      "addr": "0xffffffff810a845c",
+      "offset": "0x3ec",
+      "asm": "nopl   0x8(%rax,%rax,1)"
+    },
+    {
+      "func": "bpf_int_jit_compile",
+      "addr": "0xffffffff810ab1cb",
+      "offset": "0x2ccb",
+      "asm": "nopl   0x8(%rax,%rax,1)"
+    },
+    {
+      "func": "bpf_int_jit_compile",
+      "addr": "0xffffffff810ab694",
+      "offset": "0x3194",
+      "asm": "nopl   0x8(%rax,%rax,1)"
+    },
+    {
+      "func": "bpf_int_jit_compile",
+      "addr": "0xffffffff810ac8b5",
+      "offset": "0x43b5",
+      "asm": "nopl   0x8(%rax,%rax,1)"
+    },
+    {
+      "func": "bpf_int_jit_compile",
+      "addr": "0xffffffff810ad039",
+      "offset": "0x4b39",
+      "asm": "mov    %r11,%rbx"
+    },
+    {
+      "func": "mm_release",
+      "addr": "0xffffffff810afba6",
+      "offset": "0xb6",
+      "asm": "nopl   0x8(%rax,%rax,1)"
+    },
+    {
+      "func": "cpus_read_trylock",
+      "addr": "0xffffffff810b6c1e",
+      "offset": "0x9e",
+      "asm": "movzbl %bl,%eax"
+    },
+    {
+      "func": "release_task",
+      "addr": "0xffffffff810bb91f",
+      "offset": "0x9ff",
+      "asm": "mov    $0xffffffff810badd0,%rsi"
+    },
+    {
+      "func": "do_proc_doulongvec_minmax",
+      "addr": "0xffffffff810c5931",
+      "offset": "0x381",
+      "asm": "mov    (%rsp),%rbx"
+    },
+    {
+      "func": "smpboot_thread_fn",
+      "addr": "0xffffffff8110678f",
+      "offset": "0x4f",
+      "asm": "nopl   0x8(%rax,%rax,1)"
+    },
+    {
+      "func": "tg_set_cfs_bandwidth",
+      "addr": "0xffffffff8111c741",
+      "offset": "0x2b1",
+      "asm": "mov    0x2a0(%rsi),%rcx"
+    },
+    {
+      "func": "tg_set_cfs_bandwidth",
+      "addr": "0xffffffff8111c8e3",
+      "offset": "0x453",
+      "asm": "mov    0x2a0(%r9),%rcx"
+    },
+    {
+      "func": "post_init_entity_util_avg",
+      "addr": "0xffffffff8111d406",
+      "offset": "0x136",
+      "asm": "cmp    %rcx,%rax"
+    },
+    {
+      "func": "reweight_entity",
+      "addr": "0xffffffff8111d611",
+      "offset": "0x121",
+      "asm": "mov    %rax,0xe0(%r14)"
+    },
+    {
+      "func": "enqueue_entity",
+      "addr": "0xffffffff8111dfd4",
+      "offset": "0x144",
+      "asm": "cmp    $0x3,%rax"
+    },
+    {
+      "func": "update_load_avg",
+      "addr": "0xffffffff8111ebac",
+      "offset": "0x49c",
+      "asm": "mov    0xc8(%r13),%rcx"
+    },
+    {
+      "func": "update_load_avg",
+      "addr": "0xffffffff8111ec34",
+      "offset": "0x524",
+      "asm": "mov    %rax,%rdx"
+    },
+    {
+      "func": "update_misfit_status",
+      "addr": "0xffffffff81120f56",
+      "offset": "0x226",
+      "asm": "cmp    $0x2,%rax"
+    },
+    {
+      "func": "__sched_group_set_shares",
+      "addr": "0xffffffff81123e08",
+      "offset": "0x298",
+      "asm": "mov    %rax,%rdx"
+    },
+    {
+      "func": "enqueue_task_fair",
+      "addr": "0xffffffff8112464e",
+      "offset": "0x3fe",
+      "asm": "mov    %rax,%rdx"
+    },
+    {
+      "func": "dequeue_task_fair",
+      "addr": "0xffffffff81124c02",
+      "offset": "0x3f2",
+      "asm": "mov    %rax,%rdx"
+    },
+    {
+      "func": "select_task_rq_fair",
+      "addr": "0xffffffff81125da2",
+      "offset": "0x362",
+      "asm": "nopl   0x8(%rax,%rax,1)"
+    }
+  ],
+  "kprobe_nop_tramp_in_blacklist": false
+}

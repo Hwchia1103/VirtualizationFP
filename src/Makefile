@@ -3,7 +3,7 @@ BPF_CLANG ?= clang
 CFLAGS ?= -O2 -Wall -Wextra
 LDFLAGS_BPF ?= -lbpf -lelf -lz
 
-MODULES := core_bench hook_spectrum midfunc_observe runtime_security pmu_diagnosis
+MODULES := core_bench hook_spectrum midfunc_observe runtime_security pmu_diagnosis uno_vuln_guard
 
 .PHONY: all clean $(MODULES)
 

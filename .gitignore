@@ -12,6 +12,7 @@
 /src/runtime_security/sec_loader
 /src/runtime_security/sec_attacker
 /src/pmu_diagnosis/pmu_loader
+/src/uno_vuln_guard/vuln_guard_loader
 *.o
 
 # Local build logs. Experiment evidence under results/ is tracked.
@@ -24,3 +25,16 @@
 __pycache__/
 *.py[cod]
 .DS_Store
+
+# Archived internal documentation (kept locally, excluded from remote).
+/archive/
+
+# Local credentials, exports, and slide decks (never commit).
+/145368
+/145368.pub
+/conversation_export_*.html
+/*.pptx
+/Dockerfile.ppt
+/scripts/build_ppt.py
+/scripts/build_full16_chart_redesign.py
+/scripts/build_slides_2to6_redesign.py
