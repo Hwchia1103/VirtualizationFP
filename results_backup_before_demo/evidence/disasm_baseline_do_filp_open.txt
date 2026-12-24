@@ -1,0 +1,94 @@
+
+/work/build/baseline/vmlinux:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+ffffffff813826d0 <do_filp_open>:
+ffffffff813826d0: 0f 1f 44 00 00       	nopl	(%rax,%rax)
+ffffffff813826d5: 55                   	pushq	%rbp
+ffffffff813826d6: 41 56                	pushq	%r14
+ffffffff813826d8: 53                   	pushq	%rbx
+ffffffff813826d9: 48 81 ec f0 00 00 00 	subq	$0xf0, %rsp
+ffffffff813826e0: 48 89 d3             	movq	%rdx, %rbx
+ffffffff813826e3: 65 48 8b 04 25 28 00 00 00   	movq	%gs:0x28, %rax
+ffffffff813826ec: 48 89 84 24 e8 00 00 00      	movq	%rax, 0xe8(%rsp)
+ffffffff813826f4: 8b 6a 10             	movl	0x10(%rdx), %ebp
+ffffffff813826f7: 65 4c 8b 35 01 9b ca 7e      	movq	%gs:0x7eca9b01(%rip), %r14
+ffffffff813826ff: 49 8b 86 c0 07 00 00 	movq	0x7c0(%r14), %rax
+ffffffff81382706: 48 8d 4c 24 68       	leaq	0x68(%rsp), %rcx
+ffffffff8138270b: 48 89 4c 24 60       	movq	%rcx, 0x60(%rsp)
+ffffffff81382710: c7 44 24 54 00 00 00 00      	movl	$0x0, 0x54(%rsp)
+ffffffff81382718: 89 bc 24 dc 00 00 00 	movl	%edi, 0xdc(%rsp)
+ffffffff8138271f: 48 89 b4 24 c8 00 00 00      	movq	%rsi, 0xc8(%rsp)
+ffffffff81382727: 48 c7 04 24 00 00 00 00      	movq	$0x0, (%rsp)
+ffffffff8138272f: 48 c7 44 24 08 00 00 00 00   	movq	$0x0, 0x8(%rsp)
+ffffffff81382738: 48 85 c0             	testq	%rax, %rax
+ffffffff8138273b: 74 05                	je	0xffffffff81382742 <do_filp_open+0x72>
+ffffffff8138273d: 8b 48 58             	movl	0x58(%rax), %ecx
+ffffffff81382740: eb 02                	jmp	0xffffffff81382744 <do_filp_open+0x74>
+ffffffff81382742: 31 c9                	xorl	%ecx, %ecx
+ffffffff81382744: 89 4c 24 58          	movl	%ecx, 0x58(%rsp)
+ffffffff81382748: 48 89 84 24 d0 00 00 00      	movq	%rax, 0xd0(%rsp)
+ffffffff81382750: 48 89 e7             	movq	%rsp, %rdi
+ffffffff81382753: 49 89 be c0 07 00 00 	movq	%rdi, 0x7c0(%r14)
+ffffffff8138275a: c7 44 24 3c 00 00 00 00      	movl	$0x0, 0x3c(%rsp)
+ffffffff81382762: 89 ea                	movl	%ebp, %edx
+ffffffff81382764: 83 ca 40             	orl	$0x40, %edx
+ffffffff81382767: 48 89 de             	movq	%rbx, %rsi
+ffffffff8138276a: e8 b1 00 00 00       	callq	0xffffffff81382820 <path_openat>
+ffffffff8138276f: 48 83 f8 f6          	cmpq	$-0xa, %rax
+ffffffff81382773: 74 62                	je	0xffffffff813827d7 <do_filp_open+0x107>
+ffffffff81382775: 48 83 f8 8c          	cmpq	$-0x74, %rax
+ffffffff81382779: 74 6f                	je	0xffffffff813827ea <do_filp_open+0x11a>
+ffffffff8138277b: 49 8b 8e c0 07 00 00 	movq	0x7c0(%r14), %rcx
+ffffffff81382782: 48 8b 91 d0 00 00 00 	movq	0xd0(%rcx), %rdx
+ffffffff81382789: 49 89 96 c0 07 00 00 	movq	%rdx, 0x7c0(%r14)
+ffffffff81382790: 48 85 d2             	testq	%rdx, %rdx
+ffffffff81382793: 74 06                	je	0xffffffff8138279b <do_filp_open+0xcb>
+ffffffff81382795: 8b 71 58             	movl	0x58(%rcx), %esi
+ffffffff81382798: 89 72 58             	movl	%esi, 0x58(%rdx)
+ffffffff8138279b: 48 8b 79 60          	movq	0x60(%rcx), %rdi
+ffffffff8138279f: 48 83 c1 68          	addq	$0x68, %rcx
+ffffffff813827a3: 48 39 cf             	cmpq	%rcx, %rdi
+ffffffff813827a6: 74 0b                	je	0xffffffff813827b3 <do_filp_open+0xe3>
+ffffffff813827a8: 48 89 c3             	movq	%rax, %rbx
+ffffffff813827ab: e8 30 66 f6 ff       	callq	0xffffffff812e8de0 <kfree>
+ffffffff813827b0: 48 89 d8             	movq	%rbx, %rax
+ffffffff813827b3: 65 48 8b 0c 25 28 00 00 00   	movq	%gs:0x28, %rcx
+ffffffff813827bc: 48 3b 8c 24 e8 00 00 00      	cmpq	0xe8(%rsp), %rcx
+ffffffff813827c4: 75 39                	jne	0xffffffff813827ff <do_filp_open+0x12f>
+ffffffff813827c6: 48 81 c4 f0 00 00 00 	addq	$0xf0, %rsp
+ffffffff813827cd: 5b                   	popq	%rbx
+ffffffff813827ce: 41 5e                	popq	%r14
+ffffffff813827d0: 5d                   	popq	%rbp
+ffffffff813827d1: 2e e9 69 9d 89 00    	jmp	0xffffffff81c1c540 <__x86_return_thunk>
+ffffffff813827d7: 48 89 e7             	movq	%rsp, %rdi
+ffffffff813827da: 48 89 de             	movq	%rbx, %rsi
+ffffffff813827dd: 89 ea                	movl	%ebp, %edx
+ffffffff813827df: e8 3c 00 00 00       	callq	0xffffffff81382820 <path_openat>
+ffffffff813827e4: 48 83 f8 8c          	cmpq	$-0x74, %rax
+ffffffff813827e8: 75 91                	jne	0xffffffff8138277b <do_filp_open+0xab>
+ffffffff813827ea: 83 cd 20             	orl	$0x20, %ebp
+ffffffff813827ed: 48 89 e7             	movq	%rsp, %rdi
+ffffffff813827f0: 48 89 de             	movq	%rbx, %rsi
+ffffffff813827f3: 89 ea                	movl	%ebp, %edx
+ffffffff813827f5: e8 26 00 00 00       	callq	0xffffffff81382820 <path_openat>
+ffffffff813827fa: e9 7c ff ff ff       	jmp	0xffffffff8138277b <do_filp_open+0xab>
+ffffffff813827ff: e8 9c a8 88 00       	callq	0xffffffff81c0d0a0 <__stack_chk_fail>
+ffffffff81382804: 66 66 66 2e 0f 1f 84 00 00 00 00 00  	nopw	%cs:(%rax,%rax)
+ffffffff81382810: 90                   	nop
+ffffffff81382811: 90                   	nop
+ffffffff81382812: 90                   	nop
+ffffffff81382813: 90                   	nop
+ffffffff81382814: 90                   	nop
+ffffffff81382815: 90                   	nop
+ffffffff81382816: 90                   	nop
+ffffffff81382817: 90                   	nop
+ffffffff81382818: 90                   	nop
+ffffffff81382819: 90                   	nop
+ffffffff8138281a: 90                   	nop
+ffffffff8138281b: 90                   	nop
+ffffffff8138281c: 90                   	nop
+ffffffff8138281d: 90                   	nop
+ffffffff8138281e: 90                   	nop
+ffffffff8138281f: 90                   	nop

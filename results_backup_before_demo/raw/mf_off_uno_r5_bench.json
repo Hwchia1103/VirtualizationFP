@@ -1,0 +1,12 @@
+{
+  "label": "off_r5",
+  "mode": "rcu",
+  "path": "/bench/fast_target",
+  "total_calls": 30000,
+  "ok_calls": 30000,
+  "fail_calls": 0,
+  "batch_ns": 220410487,
+  "mean_ns": 6369.89,
+  "p50_ns": 4663,
+  "p95_ns": 7248
+}

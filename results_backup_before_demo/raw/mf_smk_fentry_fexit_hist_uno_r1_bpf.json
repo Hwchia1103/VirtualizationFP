@@ -1,0 +1,44 @@
+{
+  "mode": "fentry_fexit",
+  "rb_mode": "none",
+  "rb_kb": 4096,
+  "poll_ms": 1,
+  "kprobes": {
+    "rcu_fast": "",
+    "ref_fallback": "",
+    "estale_retry": ""
+  },
+  "global": {
+    "rcu_hits": 1019,
+    "ref_hits": 0,
+    "estale_hits": 0,
+    "matched_opens": 1000,
+    "rb_submitted": 0,
+    "rb_dropped": 0,
+    "rb_consumed": 0,
+    "rb_drop_pct": 0.0000
+  },
+  "targets": [
+    {
+      "label": "worker",
+      "pid": 705,
+      "cgroup_id": 256,
+      "total_opens": 1000,
+      "rcu_fast_opens": 0,
+      "ref_fallback_opens": 0,
+      "estale_retry_opens": 0,
+      "error_opens": 0,
+      "kernel_mean_ns": 6312.64,
+      "kernel_min_ns": 3763,
+      "kernel_max_ns": 1365217,
+      "kernel_hist_p50_ns": 3920.0,
+      "kernel_hist_p95_ns": 8073.6,
+      "last_open_flag": 32768,
+      "last_err_code": 0,
+      "last_filename": "/bench/fast_target",
+      "hist_slots": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 547, 415, 22, 11, 2, 2, 0, 0, 0, 1, 0, 0, 0]
+    }
+  ],
+  "sample_events": [
+  ]
+}

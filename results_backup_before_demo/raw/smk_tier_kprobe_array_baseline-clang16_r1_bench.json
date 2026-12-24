@@ -1,0 +1,17 @@
+{
+  "label": "smk_tier_kprobe_array_r1",
+  "syscall": "read",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 500,
+  "total_calls": 2000,
+  "ok_calls": 2000,
+  "fail_calls": 0,
+  "batch_ns": 1757465,
+  "mean_ns": 852.16,
+  "min_ns": 771,
+  "p50_ns": 807,
+  "p95_ns": 828,
+  "p99_ns": 982,
+  "max_ns": 25192
+}

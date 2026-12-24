@@ -1,0 +1,17 @@
+{
+  "label": "mp_uno_n1_r1",
+  "syscall": "openat",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 417467472,
+  "mean_ns": 7271.76,
+  "min_ns": 4529,
+  "p50_ns": 5092,
+  "p95_ns": 8441,
+  "p99_ns": 20408,
+  "max_ns": 12176306
+}

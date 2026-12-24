@@ -1,0 +1,12 @@
+{
+  "label": "smk_midfunc_rb_wakeup_r1",
+  "mode": "rcu",
+  "path": "/bench/fast_target",
+  "total_calls": 1000,
+  "ok_calls": 1000,
+  "fail_calls": 0,
+  "batch_ns": 1663057570,
+  "mean_ns": 1500712.00,
+  "p50_ns": 34886,
+  "p95_ns": 7275522
+}

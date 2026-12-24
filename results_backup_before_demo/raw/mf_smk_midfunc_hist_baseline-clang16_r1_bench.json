@@ -1,0 +1,12 @@
+{
+  "label": "smk_midfunc_hist_r1",
+  "mode": "rcu",
+  "path": "/bench/fast_target",
+  "total_calls": 1000,
+  "ok_calls": 1000,
+  "fail_calls": 0,
+  "batch_ns": 6679013,
+  "mean_ns": 5885.81,
+  "p50_ns": 5125,
+  "p95_ns": 8344
+}

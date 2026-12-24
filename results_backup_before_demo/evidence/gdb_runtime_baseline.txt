@@ -1,0 +1,14 @@
+native_irq_disable () at /atc24/linux/arch/x86/include/asm/irqflags.h:37
+37		asm volatile("cli": : :"memory");
+=== BYTES_AT_PROBE_MINUS_5 ===
+0xffffffff81382765 <do_filp_open+149>:	0xca	0x40	0x48	0x89	0xde	0xcc	0xb1	0x00
+0xffffffff8138276d <do_filp_open+157>:	0x00	0x00	0x48	0x83	0xf8	0xf6	0x74	0x62
+=== DISASM_FROM_PROBE_MINUS_5 ===
+   0xffffffff81382765 <do_filp_open+149>:	lret   $0x4840
+   0xffffffff81382768 <do_filp_open+152>:	mov    %ebx,%esi
+   0xffffffff8138276a <do_filp_open+154>:	int3
+   0xffffffff8138276b <do_filp_open+155>:	mov    $0x0,%cl
+=== DISASM_AT_PROBE ===
+   0xffffffff8138276a <do_filp_open+154>:	int3
+   0xffffffff8138276b <do_filp_open+155>:	mov    $0x0,%cl
+[Inferior 1 (process 1) detached]

@@ -1,0 +1,17 @@
+{
+  "label": "ss_read_n12_r1",
+  "syscall": "read",
+  "path": "/bench/app_data",
+  "cpu": 1,
+  "warmup": 1000,
+  "total_calls": 30000,
+  "ok_calls": 30000,
+  "fail_calls": 0,
+  "batch_ns": 82995706,
+  "mean_ns": 2735.42,
+  "min_ns": 2540,
+  "p50_ns": 2636,
+  "p95_ns": 2741,
+  "p99_ns": 3096,
+  "max_ns": 137226
+}

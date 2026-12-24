@@ -1,0 +1,5 @@
+=== grep kprobe_nop /sys/kernel/debug/kprobes/blacklist ===
+0xffffffff81084c20-0xffffffff81084d10	kprobe_nop_callback
+=== grep kprobe_nop /proc/kallsyms ===
+ffffffff81084c20 T kprobe_nop_callback
+ffffffff81084d10 T kprobe_nop_tramp

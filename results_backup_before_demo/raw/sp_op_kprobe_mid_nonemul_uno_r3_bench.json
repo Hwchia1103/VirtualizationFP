@@ -1,0 +1,17 @@
+{
+  "label": "sp_op_kprobe_mid_nonemul_r3",
+  "syscall": "openat",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 367952257,
+  "mean_ns": 6442.98,
+  "min_ns": 4364,
+  "p50_ns": 4736,
+  "p95_ns": 7393,
+  "p99_ns": 15150,
+  "max_ns": 12078934
+}

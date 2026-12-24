@@ -1,0 +1,17 @@
+{
+  "label": "B1_r1",
+  "syscall": "openat",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 415439779,
+  "mean_ns": 7180.15,
+  "min_ns": 4633,
+  "p50_ns": 5187,
+  "p95_ns": 8188,
+  "p99_ns": 19904,
+  "max_ns": 12119029
+}

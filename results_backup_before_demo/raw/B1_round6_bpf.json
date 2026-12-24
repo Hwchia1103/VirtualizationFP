@@ -1,0 +1,17 @@
+{
+  "symbol": "do_filp_open",
+  "offset": "0xb0",
+  "nr_cpus": 2,
+  "kprobe_list": "ffffffff814cbd00  k  do_filp_open+0xb0    [OPTIMIZED]",
+  "global_total_hits": 50163,
+  "global_matched_hits": 50000,
+  "targets": [
+    {
+      "label": "B1_r6",
+      "pid": 2122,
+      "cgroup_path": "/sys/fs/cgroup/docker/c88d8491fe9d2bbfb72f086e69740d6b606b6e944cf90636474b5becdc95bc4c",
+      "cgroup_id": 669,
+      "bpf_hits": 50000
+    }
+  ]
+}

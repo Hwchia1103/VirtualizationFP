@@ -1,0 +1,17 @@
+{
+  "label": "mp_baseline_n3_r5",
+  "syscall": "openat",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 426983501,
+  "mean_ns": 7540.02,
+  "min_ns": 4860,
+  "p50_ns": 5402,
+  "p95_ns": 9037,
+  "p99_ns": 24387,
+  "max_ns": 11171121
+}

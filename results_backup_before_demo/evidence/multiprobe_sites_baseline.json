@@ -1,0 +1,80 @@
+{
+  "mode": "baseline",
+  "sites": [
+    {
+      "symbol": "do_filp_open",
+      "callee": "path_openat",
+      "symbol_addr": "0xffffffff813826d0",
+      "probe_addr": "0xffffffff8138276a",
+      "offset_dec": 154,
+      "offset_hex": "0x9a",
+      "probe_spec": "do_filp_open+0x9a",
+      "probe_bytes": "e8 b1 00 00 00",
+      "probe_insn": "call   ffffffff81382820 <path_openat>",
+      "prev_addr": "0xffffffff81382767",
+      "prev_bytes": "48 89 de",
+      "prev_insn": "mov    %rbx,%rsi",
+      "has_uno_nop5": false
+    },
+    {
+      "symbol": "do_sys_openat2",
+      "callee": "build_open_flags",
+      "symbol_addr": "0xffffffff8136e680",
+      "probe_addr": "0xffffffff8136e6ae",
+      "offset_dec": 46,
+      "offset_hex": "0x2e",
+      "probe_spec": "do_sys_openat2+0x2e",
+      "probe_bytes": "e8 4d fb ff ff",
+      "probe_insn": "call   ffffffff8136e200 <build_open_flags>",
+      "prev_addr": "0xffffffff8136e6ab",
+      "prev_bytes": "48 89 d7",
+      "prev_insn": "mov    %rdx,%rdi",
+      "has_uno_nop5": false
+    },
+    {
+      "symbol": "do_sys_openat2",
+      "callee": "getname",
+      "symbol_addr": "0xffffffff8136e680",
+      "probe_addr": "0xffffffff8136e6c1",
+      "offset_dec": 65,
+      "offset_hex": "0x41",
+      "probe_spec": "do_sys_openat2+0x41",
+      "probe_bytes": "e8 0a 1f 01 00",
+      "probe_insn": "call   ffffffff813805d0 <getname>",
+      "prev_addr": "0xffffffff8136e6be",
+      "prev_bytes": "48 89 df",
+      "prev_insn": "mov    %rbx,%rdi",
+      "has_uno_nop5": false
+    },
+    {
+      "symbol": "do_sys_openat2",
+      "callee": "get_unused_fd_flags",
+      "symbol_addr": "0xffffffff8136e680",
+      "probe_addr": "0xffffffff8136e6d8",
+      "offset_dec": 88,
+      "offset_hex": "0x58",
+      "probe_spec": "do_sys_openat2+0x58",
+      "probe_bytes": "e8 e3 eb 02 00",
+      "probe_insn": "call   ffffffff8139d2c0 <get_unused_fd_flags>",
+      "prev_addr": "0xffffffff8136e6d5",
+      "prev_bytes": "41 8b 3f",
+      "prev_insn": "mov    (%r15),%edi",
+      "has_uno_nop5": false
+    },
+    {
+      "symbol": "do_sys_openat2",
+      "callee": "do_filp_open",
+      "symbol_addr": "0xffffffff8136e680",
+      "probe_addr": "0xffffffff8136e6f2",
+      "offset_dec": 114,
+      "offset_hex": "0x72",
+      "probe_spec": "do_sys_openat2+0x72",
+      "probe_bytes": "e8 d9 3f 01 00",
+      "probe_insn": "call   ffffffff813826d0 <do_filp_open>",
+      "prev_addr": "0xffffffff8136e6ef",
+      "prev_bytes": "48 89 de",
+      "prev_insn": "mov    %rbx,%rsi",
+      "has_uno_nop5": false
+    }
+  ]
+}

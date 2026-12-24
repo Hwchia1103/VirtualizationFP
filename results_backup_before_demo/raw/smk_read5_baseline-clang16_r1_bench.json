@@ -1,0 +1,17 @@
+{
+  "label": "smk_read5_r1",
+  "syscall": "read",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 500,
+  "total_calls": 2000,
+  "ok_calls": 2000,
+  "fail_calls": 0,
+  "batch_ns": 5634430,
+  "mean_ns": 2789.83,
+  "min_ns": 2560,
+  "p50_ns": 2638,
+  "p95_ns": 2706,
+  "p99_ns": 3023,
+  "max_ns": 37105
+}

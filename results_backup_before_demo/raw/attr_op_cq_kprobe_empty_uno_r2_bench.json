@@ -1,0 +1,17 @@
+{
+  "label": "attr_op_cq_kprobe_empty_r2",
+  "syscall": "openat",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 351485806,
+  "mean_ns": 5893.30,
+  "min_ns": 4261,
+  "p50_ns": 4591,
+  "p95_ns": 7074,
+  "p99_ns": 14025,
+  "max_ns": 12428935
+}

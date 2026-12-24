@@ -21,22 +21,22 @@
   "targets": [
     {
       "label": "worker",
-      "pid": 705,
+      "pid": 707,
       "cgroup_id": 256,
       "total_opens": 1000,
       "rcu_fast_opens": 0,
       "ref_fallback_opens": 0,
       "estale_retry_opens": 0,
       "error_opens": 0,
-      "kernel_mean_ns": 6312.64,
-      "kernel_min_ns": 3763,
-      "kernel_max_ns": 1365217,
-      "kernel_hist_p50_ns": 3920.0,
-      "kernel_hist_p95_ns": 8073.6,
+      "kernel_mean_ns": 3848.70,
+      "kernel_min_ns": 2940,
+      "kernel_max_ns": 199369,
+      "kernel_hist_p50_ns": 3175.8,
+      "kernel_hist_p95_ns": 6219.9,
       "last_open_flag": 32768,
       "last_err_code": 0,
       "last_filename": "/bench/fast_target",
-      "hist_slots": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 547, 415, 22, 11, 2, 2, 0, 0, 0, 1, 0, 0, 0]
+      "hist_slots": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 908, 81, 6, 3, 1, 0, 1, 0, 0, 0, 0, 0, 0]
     }
   ],
   "sample_events": [

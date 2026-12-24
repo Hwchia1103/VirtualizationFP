@@ -1,0 +1,771 @@
+[run_guest] Using accelerator: KVM (-cpu host, smp=2, mem=2048M)
+[    0.000000] Linux version 6.3.6 (root@c7c73cdbb1ed) (Ubuntu clang version 16.0.6 (23ubuntu4), Ubuntu LLD 16.0.6) #1 SMP Tue Dec  8 06:50:58 UTC 2026
+[    0.000000] Command line: root=/dev/vda rw rootwait console=ttyS0,115200 nokaslr init=/sbin/virtualfp-init virtualfp_cmd=/work/build/task_bs_all_baseline-clang16.sh
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x020: 'AVX-512 opmask'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x040: 'AVX-512 Hi256'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x080: 'AVX-512 ZMM_Hi256'
+[    0.000000] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.000000] x86/fpu: xstate_offset[5]:  832, xstate_sizes[5]:   64
+[    0.000000] x86/fpu: xstate_offset[6]:  896, xstate_sizes[6]:  512
+[    0.000000] x86/fpu: xstate_offset[7]: 1408, xstate_sizes[7]: 1024
+[    0.000000] x86/fpu: Enabled xstate features 0xe7, context size is 2432 bytes, using 'compacted' format.
+[    0.000000] signal: max sigframe size: 3632
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000007ffdcfff] usable
+[    0.000000] BIOS-e820: [mem 0x000000007ffdd000-0x000000007fffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000feffc000-0x00000000feffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] SMBIOS 3.0.0 present.
+[    0.000000] DMI: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000001] kvm-clock: using sched offset of 150109512 cycles
+[    0.000002] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000005] tsc: Detected 2303.998 MHz processor
+[    0.000272] last_pfn = 0x7ffdd max_arch_pfn = 0x400000000
+[    0.000407] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.005191] found SMP MP-table at [mem 0x000f5460-0x000f546f]
+[    0.005299] Using GB pages for direct mapping
+[    0.005556] ACPI: Early table checksum verification disabled
+[    0.005569] ACPI: RSDP 0x00000000000F5270 000014 (v00 BOCHS )
+[    0.005588] ACPI: RSDT 0x000000007FFE1C96 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005593] ACPI: FACP 0x000000007FFE1B42 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005597] ACPI: DSDT 0x000000007FFE0040 001B02 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005600] ACPI: FACS 0x000000007FFE0000 000040
+[    0.005602] ACPI: APIC 0x000000007FFE1BB6 000080 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005605] ACPI: HPET 0x000000007FFE1C36 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005607] ACPI: WAET 0x000000007FFE1C6E 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005609] ACPI: Reserving FACP table memory at [mem 0x7ffe1b42-0x7ffe1bb5]
+[    0.005611] ACPI: Reserving DSDT table memory at [mem 0x7ffe0040-0x7ffe1b41]
+[    0.005611] ACPI: Reserving FACS table memory at [mem 0x7ffe0000-0x7ffe003f]
+[    0.005612] ACPI: Reserving APIC table memory at [mem 0x7ffe1bb6-0x7ffe1c35]
+[    0.005612] ACPI: Reserving HPET table memory at [mem 0x7ffe1c36-0x7ffe1c6d]
+[    0.005613] ACPI: Reserving WAET table memory at [mem 0x7ffe1c6e-0x7ffe1c95]
+[    0.006275] No NUMA configuration found
+[    0.006277] Faking a node at [mem 0x0000000000000000-0x000000007ffdcfff]
+[    0.006280] NODE_DATA(0) allocated [mem 0x7ffd9000-0x7ffdcfff]
+[    0.016652] Zone ranges:
+[    0.016655]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.016657]   DMA32    [mem 0x0000000001000000-0x000000007ffdcfff]
+[    0.016659]   Normal   empty
+[    0.016660] Movable zone start for each node
+[    0.016661] Early memory node ranges
+[    0.016662]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.016663]   node   0: [mem 0x0000000000100000-0x000000007ffdcfff]
+[    0.016665] Initmem setup node 0 [mem 0x0000000000001000-0x000000007ffdcfff]
+[    0.016669] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.016687] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.018622] On node 0, zone DMA32: 35 pages in unavailable ranges
+[    0.019650] ACPI: PM-Timer IO Port: 0x608
+[    0.019658] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    0.019732] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.019735] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.019736] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    0.019737] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    0.019738] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    0.019739] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    0.019742] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.019743] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    0.019746] TSC deadline timer available
+[    0.019753] smpboot: Allowing 2 CPUs, 0 hotplug CPUs
+[    0.019796] kvm-guest: KVM setup pv remote TLB flush
+[    0.019809] kvm-guest: setup PV sched yield
+[    0.019818] [mem 0x80000000-0xfeffbfff] available for PCI devices
+[    0.019819] Booting paravirtualized kernel on KVM
+[    0.019822] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.023275] setup_percpu: NR_CPUS:64 nr_cpumask_bits:2 nr_cpu_ids:2 nr_node_ids:1
+[    0.024007] percpu: Embedded 56 pages/cpu s188896 r8192 d32288 u1048576
+[    0.024073] Fallback order for Node 0: 0 
+[    0.024075] Built 1 zonelists, mobility grouping on.  Total pages: 515805
+[    0.024076] Policy zone: DMA32
+[    0.024078] Kernel command line: root=/dev/vda rw rootwait console=ttyS0,115200 nokaslr init=/sbin/virtualfp-init virtualfp_cmd=/work/build/task_bs_all_baseline-clang16.sh
+[    0.024099] Unknown kernel command line parameters "virtualfp_cmd=/work/build/task_bs_all_baseline-clang16.sh", will be passed to user space.
+[    0.024124] random: crng init done
+[    0.024809] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.024880] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.024950] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.024952] stackdepot: allocating hash table via alloc_large_system_hash
+[    0.025575] stackdepot hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.028835] Memory: 2007120K/2096620K available (16384K kernel code, 2522K rwdata, 8508K rodata, 2560K init, 15444K bss, 89244K reserved, 0K cma-reserved)
+[    0.028923] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.028972] ftrace: allocating 36817 entries in 144 pages
+[    0.029073] ftrace: allocated 144 pages with 2 groups
+[    0.029801] Running RCU self tests
+[    0.029802] Running RCU synchronous self tests
+[    0.029807] rcu: Hierarchical RCU implementation.
+[    0.029807] rcu: 	RCU event tracing is enabled.
+[    0.029808] rcu: 	RCU lockdep checking is enabled.
+[    0.029809] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=2.
+[    0.029810] 	Rude variant of Tasks RCU enabled.
+[    0.029810] 	Tracing variant of Tasks RCU enabled.
+[    0.029811] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.029812] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.029823] Running RCU synchronous self tests
+[    0.033565] NR_IRQS: 4352, nr_irqs: 440, preallocated irqs: 16
+[    0.033815] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.034082] Console: colour *CGA 80x25
+[    0.034163] printk: console [ttyS0] enabled
+[    0.225631] Lock dependency validator: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar
+[    0.228041] ... MAX_LOCKDEP_SUBCLASSES:  8
+[    0.229302] ... MAX_LOCK_DEPTH:          48
+[    0.230348] ... MAX_LOCKDEP_KEYS:        8192
+[    0.231197] ... CLASSHASH_SIZE:          4096
+[    0.232046] ... MAX_LOCKDEP_ENTRIES:     32768
+[    0.232897] ... MAX_LOCKDEP_CHAINS:      65536
+[    0.234091] ... CHAINHASH_SIZE:          32768
+[    0.235439]  memory used by lock dependency info: 6365 kB
+[    0.237188]  memory used for stack traces: 4224 kB
+[    0.238278]  per task-struct memory footprint: 1920 bytes
+[    0.239601] ACPI: Core revision 20221020
+[    0.240791] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+[    0.243238] APIC: Switch to symmetric I/O mode setup
+[    0.244275] kvm-guest: setup PV IPIs
+[    0.247602] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.249455] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2135f5e6f15, max_idle_ns: 440795231538 ns
+[    0.252506] Calibrating delay loop (skipped) preset value.. 4607.99 BogoMIPS (lpj=2303998)
+[    0.253525] pid_max: default: 32768 minimum: 301
+[    0.255639] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.256499] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.259265] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.259587] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.260512] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.261535] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.262504] Spectre V2 : Mitigation: Enhanced / Automatic IBRS
+[    0.263493] Spectre V2 : Spectre v2 / SpectreRSB mitigation: Filling RSB on context switch
+[    0.264505] Spectre V2 : Spectre v2 / PBRSB-eIBRS: Retire a single CALL on VMEXIT
+[    0.265497] RETBleed: Mitigation: Enhanced IBRS
+[    0.266520] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[    0.267496] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[    0.278320] Freeing SMP alternatives memory: 40K
+[    0.279501] Running RCU synchronous self tests
+[    0.280495] Running RCU synchronous self tests
+[    0.281922] smpboot: CPU0: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz (family: 0x6, model: 0x8d, stepping: 0x1)
+[    0.284565] cblist_init_generic: Setting adjustable number of callback queues.
+[    0.285499] cblist_init_generic: Setting shift to 1 and lim to 1.
+[    0.286539] cblist_init_generic: Setting shift to 1 and lim to 1.
+[    0.287536] Running RCU-tasks wait API self tests
+[    0.289504] Performance Events: Icelake events, full-width counters, Intel PMU driver.
+[    0.290509] ... version:                2
+[    0.291498] ... bit width:              48
+[    0.292498] ... generic registers:      8
+[    0.293499] ... value mask:             0000ffffffffffff
+[    0.294498] ... max period:             00007fffffffffff
+[    0.295498] ... fixed-purpose events:   3
+[    0.296498] ... event mask:             00000007000000ff
+[    0.298565] rcu: Hierarchical SRCU implementation.
+[    0.299498] rcu: 	Max phase no-delay instances is 400.
+[    0.302555] smp: Bringing up secondary CPUs ...
+[    0.303533] Callback from call_rcu_tasks_trace() invoked.
+[    0.305601] x86: Booting SMP configuration:
+[    0.306503] .... node  #0, CPUs:      #1
+[    0.314544] smp: Brought up 1 node, 2 CPUs
+[    0.316499] smpboot: Max logical packages: 1
+[    0.317498] smpboot: Total of 2 processors activated (9215.99 BogoMIPS)
+[    0.324512] devtmpfs: initialized
+[    0.327539] Running RCU synchronous self tests
+[    0.328506] Running RCU synchronous self tests
+[    0.329525] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.330509] futex hash table entries: 512 (order: 4, 65536 bytes, linear)
+[    0.333651] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.336500] audit: initializing netlink subsys (disabled)
+[    0.339554] audit: type=2000 audit(1796802465.900:1): state=initialized audit_enabled=0 res=1
+[    0.339678] thermal_sys: Registered thermal governor 'step_wise'
+[    0.340500] thermal_sys: Registered thermal governor 'user_space'
+[    0.347532] cpuidle: using governor menu
+[    0.364596] PCI: Using configuration type 1 for base access
+[    0.366544] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.407522] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.419511] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.446548] Callback from call_rcu_tasks_rude() invoked.
+[    0.448561] raid6: avx512x4 gen() 15479 MB/s
+[    0.469506] raid6: avx512x2 gen() 12994 MB/s
+[    0.490525] raid6: avx512x1 gen() 11753 MB/s
+[    0.512620] raid6: avx2x4   gen()  9038 MB/s
+[    0.533548] raid6: avx2x2   gen()  9265 MB/s
+[    0.554559] raid6: avx2x1   gen()  8390 MB/s
+[    0.559501] raid6: using algorithm avx512x4 gen() 15479 MB/s
+[    0.582578] raid6: .... xor() 2607 MB/s, rmw enabled
+[    0.588502] raid6: using avx512x2 recovery algorithm
+[    0.595521] ACPI: Added _OSI(Module Device)
+[    0.599501] ACPI: Added _OSI(Processor Device)
+[    0.604499] ACPI: Added _OSI(3.0 _SCP Extensions)
+[    0.609499] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.632631] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.650551] ACPI: Interpreter enabled
+[    0.654523] ACPI: PM: (supports S0 S5)
+[    0.658503] ACPI: Using IOAPIC for interrupt routing
+[    0.664535] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    0.675500] PCI: Using E820 reservations for host bridge windows
+[    0.683586] ACPI: Enabled 2 GPEs in block 00 to 0F
+[    0.727578] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    0.736507] acpi PNP0A03:00: _OSC: OS supports [ASPM ClockPM Segments MSI HPX-Type3]
+[    0.744500] acpi PNP0A03:00: _OSC: not requesting OS control; OS requires [ExtendedConfig ASPM ClockPM MSI]
+[    0.754548] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    0.767660] PCI host bridge to bus 0000:00
+[    0.772501] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    0.779500] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    0.786502] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    0.795568] pci_bus 0000:00: root bus resource [mem 0x80000000-0xfebfffff window]
+[    0.803504] pci_bus 0000:00: root bus resource [mem 0x100000000-0x17fffffff window]
+[    0.812514] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.819594] pci 0000:00:00.0: [8086:1237] type 00 class 0x060000
+[    0.831616] pci 0000:00:01.0: [8086:7000] type 00 class 0x060100
+[    0.844519] pci 0000:00:01.1: [8086:7010] type 00 class 0x010180
+[    0.865498] pci 0000:00:01.1: reg 0x20: [io  0xc0e0-0xc0ef]
+[    0.876538] pci 0000:00:01.1: legacy IDE quirk: reg 0x10: [io  0x01f0-0x01f7]
+[    0.884500] pci 0000:00:01.1: legacy IDE quirk: reg 0x14: [io  0x03f6]
+[    0.891499] pci 0000:00:01.1: legacy IDE quirk: reg 0x18: [io  0x0170-0x0177]
+[    0.899499] pci 0000:00:01.1: legacy IDE quirk: reg 0x1c: [io  0x0376]
+[    0.908607] pci 0000:00:01.3: [8086:7113] type 00 class 0x068000
+[    0.920545] pci 0000:00:01.3: quirk: [io  0x0600-0x063f] claimed by PIIX4 ACPI
+[    0.922521] pci 0000:00:01.3: quirk: [io  0x0700-0x070f] claimed by PIIX4 SMB
+[    0.926656] pci 0000:00:02.0: [1af4:1005] type 00 class 0x00ff00
+[    0.929508] pci 0000:00:02.0: reg 0x10: [io  0xc080-0xc09f]
+[    0.932498] pci 0000:00:02.0: reg 0x14: [mem 0xfeb80000-0xfeb80fff]
+[    0.940498] pci 0000:00:02.0: reg 0x20: [mem 0xfebf0000-0xfebf3fff 64bit pref]
+[    0.962527] pci 0000:00:03.0: [1af4:1009] type 00 class 0x000200
+[    0.965508] pci 0000:00:03.0: reg 0x10: [io  0xc0a0-0xc0bf]
+[    0.968498] pci 0000:00:03.0: reg 0x14: [mem 0xfeb81000-0xfeb81fff]
+[    0.975499] pci 0000:00:03.0: reg 0x20: [mem 0xfebf4000-0xfebf7fff 64bit pref]
+[    0.997627] pci 0000:00:04.0: [1af4:1000] type 00 class 0x020000
+[    1.001510] pci 0000:00:04.0: reg 0x10: [io  0xc0c0-0xc0df]
+[    1.004507] pci 0000:00:04.0: reg 0x14: [mem 0xfeb82000-0xfeb82fff]
+[    1.011499] pci 0000:00:04.0: reg 0x20: [mem 0xfebf8000-0xfebfbfff 64bit pref]
+[    1.014500] pci 0000:00:04.0: reg 0x30: [mem 0xfeb00000-0xfeb7ffff pref]
+[    1.034574] pci 0000:00:05.0: [1af4:1001] type 00 class 0x010000
+[    1.037498] pci 0000:00:05.0: reg 0x10: [io  0xc000-0xc07f]
+[    1.040498] pci 0000:00:05.0: reg 0x14: [mem 0xfeb83000-0xfeb83fff]
+[    1.048498] pci 0000:00:05.0: reg 0x20: [mem 0xfebfc000-0xfebfffff 64bit pref]
+[    1.072526] ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+[    1.074575] ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+[    1.077600] ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+[    1.079570] ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+[    1.081587] ACPI: PCI: Interrupt link LNKS configured for IRQ 9
+[    1.088500] SCSI subsystem initialized
+[    1.089610] pps_core: LinuxPPS API ver. 1 registered
+[    1.095502] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    1.107534] PCI: Using ACPI for IRQ routing
+[    1.114536] vgaarb: loaded
+[    1.117572] hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0
+[    1.122514] hpet0: 3 comparators, 64-bit 100.000000 MHz counter
+[    1.159637] clocksource: Switched to clocksource kvm-clock
+[    1.161290] VFS: Disk quotas dquot_6.6.0
+[    1.162133] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    1.163875] pnp: PnP ACPI init
+[    1.165736] pnp: PnP ACPI: found 5 devices
+[    1.173478] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    1.175393] NET: Registered PF_INET protocol family
+[    1.177060] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    1.179289] tcp_listen_portaddr_hash hash table entries: 1024 (order: 4, 73728 bytes, linear)
+[    1.181045] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    1.182631] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    1.184401] TCP bind hash table entries: 16384 (order: 9, 2359296 bytes, linear)
+[    1.187117] TCP: Hash tables configured (established 16384 bind 16384)
+[    1.188624] UDP hash table entries: 1024 (order: 5, 163840 bytes, linear)
+[    1.190125] UDP-Lite hash table entries: 1024 (order: 5, 163840 bytes, linear)
+[    1.191743] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    1.192937] pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+[    1.194350] pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+[    1.195813] pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+[    1.197338] pci_bus 0000:00: resource 7 [mem 0x80000000-0xfebfffff window]
+[    1.198970] pci_bus 0000:00: resource 8 [mem 0x100000000-0x17fffffff window]
+[    1.200515] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[    1.201717] pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+[    1.203106] PCI: CLS 0 bytes, default 64
+[    1.204260] RAPL PMU: API unit is 2^-32 Joules, 0 fixed counters, 10737418240 ms ovfl timer
+[    1.205999] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2135f5e6f15, max_idle_ns: 440795231538 ns
+[    1.209155] Initialise system trusted keyrings
+[    1.210307] workingset: timestamp_bits=40 max_order=19 bucket_order=0
+[    1.212028] 9p: Installing v9fs 9p2000 file system support
+[    1.215797] xor: automatically using best checksumming function   avx       
+[    1.217338] Key type asymmetric registered
+[    1.218249] Asymmetric key parser 'x509' registered
+[    1.219584] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 252)
+[    1.221296] io scheduler mq-deadline registered
+[    1.222373] io scheduler kyber registered
+[    1.223647] input: Power Button as /devices/LNXSYSTM:00/LNXPWRBN:00/input/input0
+[    1.225274] ACPI: button: Power Button [PWRF]
+[    1.368753] ACPI: \_SB_.LNKB: Enabled at IRQ 10
+[    1.515591] ACPI: \_SB_.LNKC: Enabled at IRQ 11
+[    1.664641] ACPI: \_SB_.LNKD: Enabled at IRQ 11
+[    1.808749] ACPI: \_SB_.LNKA: Enabled at IRQ 10
+[    1.811401] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    1.812961] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    1.816294] Non-volatile memory driver v1.3
+[    1.824506] loop: module loaded
+[    1.825716] virtio_blk virtio3: 2/0/0 default/read/poll queues
+[    1.828697] virtio_blk virtio3: [vda] 5120000 512-byte logical blocks (2.62 GB/2.44 GiB)
+[    1.833551] scsi host0: ata_piix
+[    1.834600] scsi host1: ata_piix
+[    1.835797] ata1: PATA max MWDMA2 cmd 0x1f0 ctl 0x3f6 bmdma 0xc0e0 irq 14
+[    1.837365] ata2: PATA max MWDMA2 cmd 0x170 ctl 0x376 bmdma 0xc0e8 irq 15
+[    1.841950] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    1.845348] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    1.846500] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    1.848554] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+[    1.849499] rtc_cmos 00:04: RTC can wake from S4
+[    1.853171] rtc_cmos 00:04: registered as rtc0
+[    1.854244] rtc_cmos 00:04: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+[    1.855738] intel_pstate: CPU model not supported
+[    1.856852] hid: raw HID events driver (C) Jiri Kosina
+[    1.867020] Initializing XFRM netlink socket
+[    1.868101] NET: Registered PF_INET6 protocol family
+[    1.869776] Segment Routing with IPv6
+[    1.870559] In-situ OAM (IOAM) with IPv6
+[    1.871384] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    1.872772] NET: Registered PF_PACKET protocol family
+[    1.873851] 9pnet: Installing 9P2000 support
+[    1.875732] IPI shorthand broadcast: enabled
+[    1.879823] sched_clock: Marking stable (1664015954, 215666966)->(1281430501, 598252419)
+[    1.881768] registered taskstats version 1
+[    1.883391] Loading compiled-in X.509 certificates
+[    1.890097] kmemleak: Kernel memory leak detector initialized (mem pool available: 15740)
+[    1.890106] kmemleak: Automatic memory scanning thread started
+[    1.892702] Btrfs loaded, crc32c=crc32c-generic, zoned=no, fsverity=no
+[    1.895377] printk: console [netcon0] enabled
+[    1.896413] netconsole: network logging started
+[    1.898811] KTAP version 1
+[    1.899398] 1..1
+[    1.900076]     KTAP version 1
+[    1.900759]     # Subtest: kprobes_test
+[    1.901519]     1..7
+[    1.903257]     ok 1 test_kprobe
+[    1.903317] kunit_try_catch (52) used greatest stack depth: 13816 bytes left
+[    1.906220]     ok 2 test_kprobes
+[    1.906754]     ok 3 test_kprobe_missed
+[    1.907943]     ok 4 test_kretprobe
+[    1.910197]     ok 5 test_kretprobes
+[    1.911987]     ok 6 test_stacktrace_on_kretprobe
+[    1.916934]     ok 7 test_stacktrace_on_nested_kretprobe
+[    1.918062] # kprobes_test: pass:7 fail:0 skip:0 total:7
+[    1.919161] # Totals: pass:7 fail:0 skip:0 total:7
+[    1.920217] ok 1 kprobes_test
+[    2.488007] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input3
+[    2.496953] EXT4-fs (vda): mounted filesystem dcd2d821-2781-481c-bbd0-5b1bd2ea9100 with ordered data mode. Quota mode: none.
+[    2.498336] VFS: Mounted root (ext4 filesystem) on device 254:0.
+[    2.499500] devtmpfs: mounted
+[    2.508190] Freeing unused kernel image (initmem) memory: 2560K
+[    2.514029] Write protecting the kernel read-only data: 26624k
+[    2.515172] Freeing unused kernel image (rodata/data gap) memory: 1732K
+[    2.521765] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    2.522562] Run /sbin/virtualfp-init as init process
+[    2.545133] mount (62) used greatest stack depth: 12712 bytes left
+mount: /dev: devtmpfs already mounted on /dev.
+       dmesg(1) may have more information after failed mount system call.
+[    2.557628] mkdir (65) used greatest stack depth: 12272 bytes left
+[    2.595954] ip (75) used greatest stack depth: 11280 bytes left
+[    2.598900] 9pnet: Limiting 'msize' to 512000 as this is the maximum supported by transport virtio
+=== Running guest script: /work/build/task_bs_all_baseline-clang16.sh ===
+[guest] Starting containerd and dockerd...
+[guest] Loading offline benchmark image /work/guest/virtualfp-bench.tar...
+
+[1A[2K7f74ca728556: Loading layer [>                                                  ]  32.77kB/2.211MB[1B[1A[2K7f74ca728556: Loading layer [=============================================>     ]  2.032MB/2.211MB[1B[1A[2K7f74ca728556: Loading layer [==================================================>]  2.211MB/2.211MB[1B
+[1A[2Kb7642ec75ce8: Loading layer [====>                                              ]  32.77kB/375.1kB[1B[1A[2Kb7642ec75ce8: Loading layer [==================================================>]  375.1kB/375.1kB[1B[1A[2Kb7642ec75ce8: Loading layer [==================================================>]  375.1kB/375.1kB[1BLoaded image: virtualfp-bench:latest
+[short-nonemul] baseline-clang16 getpid N=0 r=1 (OK): p50=182ns p95=194ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50027 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 getpid N=1 r=1 (OK): p50=641ns p95=679ns hits=50000 opt=0/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=100086 matched=100000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 getpid N=2 r=1 (OK): p50=1053ns p95=1101ns hits=100000 opt=0/2
+[short-nonemul] baseline-clang16 read   N=0 r=1 (OK): p50=365ns p95=396ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 read   N=1 r=1 (OK): p50=845ns p95=886ns hits=50000 opt=0/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=150091 matched=150000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 read   N=3 r=1 (OK): p50=1782ns p95=1880ns hits=150000 opt=0/3
+[spectrum_loader] mode=kprobe_cgroup_hash total=250131 matched=250000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 read   N=5 r=1 (OK): p50=2618ns p95=2735ns hits=250000 opt=0/5
+[short-nonemul] baseline-clang16 openat N=0 r=1 (OK): p50=3803ns p95=5992ns hits=0 opt=0/0
+[   11.257797] hrtimer: interrupt took 3082900 ns
+[spectrum_loader] mode=kprobe_cgroup_hash total=50069 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 openat N=1 r=1 (OK): p50=4383ns p95=6634ns hits=50000 opt=0/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=150243 matched=150000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 openat N=3 r=1 (OK): p50=5431ns p95=8134ns hits=150000 opt=0/3
+[spectrum_loader] mode=kprobe_cgroup_hash total=250459 matched=250000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 openat N=5 r=1 (OK): p50=6116ns p95=8365ns hits=250000 opt=0/5
+[short-nonemul] baseline-clang16 getpid N=0 r=2 (OK): p50=181ns p95=187ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50027 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 getpid N=1 r=2 (OK): p50=625ns p95=657ns hits=50000 opt=0/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=100087 matched=100000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 getpid N=2 r=2 (OK): p50=1052ns p95=1100ns hits=100000 opt=0/2
+[short-nonemul] baseline-clang16 read   N=0 r=2 (OK): p50=355ns p95=371ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 read   N=1 r=2 (OK): p50=919ns p95=963ns hits=50000 opt=0/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=150091 matched=150000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 read   N=3 r=2 (OK): p50=1737ns p95=1833ns hits=150000 opt=0/3
+[spectrum_loader] mode=kprobe_cgroup_hash total=250123 matched=250000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 read   N=5 r=2 (OK): p50=2579ns p95=2756ns hits=250000 opt=0/5
+[short-nonemul] baseline-clang16 openat N=0 r=2 (OK): p50=3901ns p95=6169ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50071 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 openat N=1 r=2 (OK): p50=4577ns p95=7066ns hits=50000 opt=0/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=150237 matched=150000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 openat N=3 r=2 (OK): p50=5143ns p95=7343ns hits=150000 opt=0/3
+[spectrum_loader] mode=kprobe_cgroup_hash total=250469 matched=250000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 openat N=5 r=2 (OK): p50=6314ns p95=8622ns hits=250000 opt=0/5
+[short-nonemul] baseline-clang16 getpid N=0 r=3 (OK): p50=182ns p95=187ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50027 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 getpid N=1 r=3 (OK): p50=637ns p95=671ns hits=50000 opt=0/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=100087 matched=100000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 getpid N=2 r=3 (OK): p50=1074ns p95=1122ns hits=100000 opt=0/2
+[short-nonemul] baseline-clang16 read   N=0 r=3 (OK): p50=372ns p95=389ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50016 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 read   N=1 r=3 (OK): p50=853ns p95=885ns hits=50000 opt=0/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=150091 matched=150000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 read   N=3 r=3 (OK): p50=1722ns p95=1783ns hits=150000 opt=0/3
+[spectrum_loader] mode=kprobe_cgroup_hash total=250123 matched=250000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 read   N=5 r=3 (OK): p50=2590ns p95=2701ns hits=250000 opt=0/5
+[short-nonemul] baseline-clang16 openat N=0 r=3 (OK): p50=3735ns p95=6038ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50065 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 openat N=1 r=3 (OK): p50=4200ns p95=6386ns hits=50000 opt=0/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=150237 matched=150000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 openat N=3 r=3 (OK): p50=5201ns p95=7386ns hits=150000 opt=0/3
+[spectrum_loader] mode=kprobe_cgroup_hash total=250459 matched=250000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 openat N=5 r=3 (OK): p50=6208ns p95=8427ns hits=250000 opt=0/5
+[short-nonemul] baseline-clang16 getpid N=0 r=4 (OK): p50=179ns p95=184ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50027 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 getpid N=1 r=4 (OK): p50=631ns p95=669ns hits=50000 opt=0/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=100087 matched=100000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 getpid N=2 r=4 (OK): p50=1077ns p95=1126ns hits=100000 opt=0/2
+[short-nonemul] baseline-clang16 read   N=0 r=4 (OK): p50=399ns p95=415ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50016 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 read   N=1 r=4 (OK): p50=842ns p95=886ns hits=50000 opt=0/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=150091 matched=150000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 read   N=3 r=4 (OK): p50=1730ns p95=1800ns hits=150000 opt=0/3
+[spectrum_loader] mode=kprobe_cgroup_hash total=250124 matched=250000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 read   N=5 r=4 (OK): p50=2652ns p95=2756ns hits=250000 opt=0/5
+[short-nonemul] baseline-clang16 openat N=0 r=4 (OK): p50=3792ns p95=6308ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50069 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 openat N=1 r=4 (OK): p50=4400ns p95=6880ns hits=50000 opt=0/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=150243 matched=150000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 openat N=3 r=4 (OK): p50=5486ns p95=7900ns hits=150000 opt=0/3
+[spectrum_loader] mode=kprobe_cgroup_hash total=250469 matched=250000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 openat N=5 r=4 (OK): p50=6359ns p95=8653ns hits=250000 opt=0/5
+[short-nonemul] baseline-clang16 getpid N=0 r=5 (OK): p50=186ns p95=193ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50027 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 getpid N=1 r=5 (OK): p50=633ns p95=668ns hits=50000 opt=0/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=100087 matched=100000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 getpid N=2 r=5 (OK): p50=1095ns p95=1568ns hits=100000 opt=0/2
+[short-nonemul] baseline-clang16 read   N=0 r=5 (OK): p50=371ns p95=387ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 read   N=1 r=5 (OK): p50=834ns p95=873ns hits=50000 opt=0/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=150091 matched=150000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 read   N=3 r=5 (OK): p50=1808ns p95=1943ns hits=150000 opt=0/3
+[spectrum_loader] mode=kprobe_cgroup_hash total=250138 matched=250000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 read   N=5 r=5 (OK): p50=2755ns p95=4684ns hits=250000 opt=0/5
+[short-nonemul] baseline-clang16 openat N=0 r=5 (OK): p50=4055ns p95=6533ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50067 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 openat N=1 r=5 (OK): p50=4254ns p95=6404ns hits=50000 opt=0/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=150243 matched=150000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 openat N=3 r=5 (OK): p50=5273ns p95=7688ns hits=150000 opt=0/3
+[spectrum_loader] mode=kprobe_cgroup_hash total=250489 matched=250000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] baseline-clang16 openat N=5 r=5 (OK): p50=6351ns p95=10262ns hits=250000 opt=0/5
+[hook-spectrum] baseline-clang16 openat hook=off r=1 (OK): p50=4506ns p95=9995ns hits=0 opt=0
+[spectrum_loader] mode=raw_tp_openat total=50068 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=raw_tp_openat r=1 (OK): p50=4491ns p95=7434ns hits=50000 opt=0
+[spectrum_loader] mode=tp_openat total=50070 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=tp_openat r=1 (OK): p50=4675ns p95=7617ns hits=50000 opt=0
+[spectrum_loader] mode=fentry total=50132 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=fentry r=1 (OK): p50=4445ns p95=7127ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50137 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=kprobe_entry r=1 (OK): p50=4549ns p95=7494ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_multi total=50127 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=kprobe_multi r=1 (OK): p50=4359ns p95=6844ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50125 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=kprobe_mid_callq r=1 (OK): p50=4194ns p95=6340ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50067 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=kprobe_mid_nonemul r=1 (OK): p50=4250ns p95=6524ns hits=50000 opt=0
+[hook-spectrum] baseline-clang16 read   hook=off r=1 (OK): p50=399ns p95=417ns hits=0 opt=0
+[spectrum_loader] mode=fentry total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=fentry r=1 (OK): p50=558ns p95=608ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=kprobe_entry r=1 (OK): p50=590ns p95=628ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_multi total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=kprobe_multi r=1 (OK): p50=544ns p95=595ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=kprobe_mid_callq r=1 (OK): p50=691ns p95=727ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50016 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=kprobe_mid_nonemul r=1 (OK): p50=837ns p95=871ns hits=50000 opt=0
+[hook-spectrum] baseline-clang16 openat hook=off r=2 (OK): p50=3939ns p95=6519ns hits=0 opt=0
+[spectrum_loader] mode=raw_tp_openat total=50063 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=raw_tp_openat r=2 (OK): p50=3951ns p95=6165ns hits=50000 opt=0
+[spectrum_loader] mode=tp_openat total=50067 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=tp_openat r=2 (OK): p50=4373ns p95=6752ns hits=50000 opt=0
+[spectrum_loader] mode=fentry total=50120 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=fentry r=2 (OK): p50=3985ns p95=6230ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50133 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=kprobe_entry r=2 (OK): p50=4344ns p95=6635ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_multi total=50127 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=kprobe_multi r=2 (OK): p50=4229ns p95=6507ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50129 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=kprobe_mid_callq r=2 (OK): p50=4254ns p95=6462ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50071 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=kprobe_mid_nonemul r=2 (OK): p50=4524ns p95=6717ns hits=50000 opt=0
+[hook-spectrum] baseline-clang16 read   hook=off r=2 (OK): p50=368ns p95=395ns hits=0 opt=0
+[spectrum_loader] mode=fentry total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=fentry r=2 (OK): p50=556ns p95=603ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=kprobe_entry r=2 (OK): p50=577ns p95=617ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_multi total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=kprobe_multi r=2 (OK): p50=576ns p95=621ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=kprobe_mid_callq r=2 (OK): p50=692ns p95=729ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=kprobe_mid_nonemul r=2 (OK): p50=838ns p95=904ns hits=50000 opt=0
+[hook-spectrum] baseline-clang16 openat hook=off r=3 (OK): p50=3909ns p95=6104ns hits=0 opt=0
+[spectrum_loader] mode=raw_tp_openat total=50063 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=raw_tp_openat r=3 (OK): p50=3992ns p95=6387ns hits=50000 opt=0
+[spectrum_loader] mode=tp_openat total=50065 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=tp_openat r=3 (OK): p50=4203ns p95=6342ns hits=50000 opt=0
+[spectrum_loader] mode=fentry total=50127 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=fentry r=3 (OK): p50=4218ns p95=6492ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50125 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=kprobe_entry r=3 (OK): p50=4015ns p95=6287ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_multi total=50128 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=kprobe_multi r=3 (OK): p50=4272ns p95=6564ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50129 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=kprobe_mid_callq r=3 (OK): p50=4148ns p95=6519ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50069 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=kprobe_mid_nonemul r=3 (OK): p50=4497ns p95=6884ns hits=50000 opt=0
+[hook-spectrum] baseline-clang16 read   hook=off r=3 (OK): p50=368ns p95=381ns hits=0 opt=0
+[spectrum_loader] mode=fentry total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=fentry r=3 (OK): p50=556ns p95=605ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=kprobe_entry r=3 (OK): p50=576ns p95=617ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_multi total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=kprobe_multi r=3 (OK): p50=586ns p95=644ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=kprobe_mid_callq r=3 (OK): p50=693ns p95=736ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=kprobe_mid_nonemul r=3 (OK): p50=852ns p95=907ns hits=50000 opt=0
+[hook-spectrum] baseline-clang16 openat hook=off r=4 (OK): p50=3744ns p95=6053ns hits=0 opt=0
+[spectrum_loader] mode=raw_tp_openat total=50064 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=raw_tp_openat r=4 (OK): p50=3955ns p95=6270ns hits=50000 opt=0
+[spectrum_loader] mode=tp_openat total=50066 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=tp_openat r=4 (OK): p50=4005ns p95=6322ns hits=50000 opt=0
+[spectrum_loader] mode=fentry total=50128 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=fentry r=4 (OK): p50=4204ns p95=6494ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50125 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=kprobe_entry r=4 (OK): p50=4259ns p95=6484ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_multi total=50124 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=kprobe_multi r=4 (OK): p50=3954ns p95=6354ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50129 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=kprobe_mid_callq r=4 (OK): p50=4306ns p95=6662ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50069 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=kprobe_mid_nonemul r=4 (OK): p50=4460ns p95=6915ns hits=50000 opt=0
+[hook-spectrum] baseline-clang16 read   hook=off r=4 (OK): p50=397ns p95=701ns hits=0 opt=0
+[spectrum_loader] mode=fentry total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=fentry r=4 (OK): p50=559ns p95=610ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=kprobe_entry r=4 (OK): p50=574ns p95=619ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_multi total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=kprobe_multi r=4 (OK): p50=538ns p95=581ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=kprobe_mid_callq r=4 (OK): p50=681ns p95=719ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=kprobe_mid_nonemul r=4 (OK): p50=888ns p95=947ns hits=50000 opt=0
+[hook-spectrum] baseline-clang16 openat hook=off r=5 (OK): p50=3783ns p95=6066ns hits=0 opt=0
+[spectrum_loader] mode=raw_tp_openat total=50067 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=raw_tp_openat r=5 (OK): p50=4221ns p95=6566ns hits=50000 opt=0
+[spectrum_loader] mode=tp_openat total=50064 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=tp_openat r=5 (OK): p50=4131ns p95=6183ns hits=50000 opt=0
+[spectrum_loader] mode=fentry total=50128 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=fentry r=5 (OK): p50=4202ns p95=6474ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50121 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=kprobe_entry r=5 (OK): p50=4075ns p95=6491ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_multi total=50123 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=kprobe_multi r=5 (OK): p50=4095ns p95=6354ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50129 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=kprobe_mid_callq r=5 (OK): p50=4167ns p95=6561ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50069 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 openat hook=kprobe_mid_nonemul r=5 (OK): p50=4466ns p95=6674ns hits=50000 opt=0
+[hook-spectrum] baseline-clang16 read   hook=off r=5 (OK): p50=379ns p95=402ns hits=0 opt=0
+[spectrum_loader] mode=fentry total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=fentry r=5 (OK): p50=528ns p95=569ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=kprobe_entry r=5 (OK): p50=594ns p95=629ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_multi total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=kprobe_multi r=5 (OK): p50=533ns p95=575ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=kprobe_mid_callq r=5 (OK): p50=691ns p95=832ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50016 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] baseline-clang16 read   hook=kprobe_mid_nonemul r=5 (OK): p50=848ns p95=882ns hits=50000 opt=0
+[attribution] baseline-clang16 read/nonemul tier=off r=1 (OK): p50=365ns p95=383ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/nonemul tier=kprobe_empty r=1 (OK): p50=828ns p95=855ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50014 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/nonemul tier=kprobe_array r=1 (OK): p50=805ns p95=831ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/nonemul tier=kprobe_cgroup_hash r=1 (OK): p50=841ns p95=889ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50072 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] baseline-clang16 read/nonemul tier=kprobe_ringbuf r=1 (OK): p50=955ns p95=28038ns hits=50000 rb=50000/50000 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/callq   tier=kprobe_empty r=1 (OK): p50=642ns p95=811ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50012 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/callq   tier=kprobe_array r=1 (OK): p50=659ns p95=694ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/callq   tier=kprobe_cgroup_hash r=1 (OK): p50=685ns p95=714ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50066 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] baseline-clang16 read/callq   tier=kprobe_ringbuf r=1 (OK): p50=859ns p95=29528ns hits=50000 rb=50000/50000 drop=0
+[attribution] baseline-clang16 openat/nonemul tier=off r=1 (OK): p50=3746ns p95=6039ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/nonemul tier=kprobe_empty r=1 (OK): p50=4170ns p95=6269ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50067 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/nonemul tier=kprobe_array r=1 (OK): p50=4176ns p95=6344ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50065 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/nonemul tier=kprobe_cgroup_hash r=1 (OK): p50=4185ns p95=6333ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50243 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] baseline-clang16 openat/nonemul tier=kprobe_ringbuf r=1 (OK): p50=31149ns p95=48225ns hits=50000 rb=50000/50000 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/callq   tier=kprobe_empty r=1 (OK): p50=4133ns p95=6333ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50129 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/callq   tier=kprobe_array r=1 (OK): p50=4167ns p95=6389ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50121 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/callq   tier=kprobe_cgroup_hash r=1 (OK): p50=4047ns p95=6096ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50497 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] baseline-clang16 openat/callq   tier=kprobe_ringbuf r=1 (OK): p50=32253ns p95=51197ns hits=50000 rb=50000/50000 drop=0
+[attribution] baseline-clang16 read/nonemul tier=off r=2 (OK): p50=382ns p95=403ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/nonemul tier=kprobe_empty r=2 (OK): p50=794ns p95=835ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50014 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/nonemul tier=kprobe_array r=2 (OK): p50=803ns p95=1007ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/nonemul tier=kprobe_cgroup_hash r=2 (OK): p50=839ns p95=877ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50076 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] baseline-clang16 read/nonemul tier=kprobe_ringbuf r=2 (OK): p50=958ns p95=28959ns hits=50000 rb=50000/50000 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/callq   tier=kprobe_empty r=2 (OK): p50=666ns p95=703ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50012 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/callq   tier=kprobe_array r=2 (OK): p50=658ns p95=686ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/callq   tier=kprobe_cgroup_hash r=2 (OK): p50=708ns p95=740ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50066 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] baseline-clang16 read/callq   tier=kprobe_ringbuf r=2 (OK): p50=784ns p95=27443ns hits=50000 rb=50000/50000 drop=0
+[attribution] baseline-clang16 openat/nonemul tier=off r=2 (OK): p50=4004ns p95=6562ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/nonemul tier=kprobe_empty r=2 (OK): p50=4185ns p95=6369ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50067 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/nonemul tier=kprobe_array r=2 (OK): p50=4218ns p95=6538ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50071 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/nonemul tier=kprobe_cgroup_hash r=2 (OK): p50=4464ns p95=7202ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50237 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] baseline-clang16 openat/nonemul tier=kprobe_ringbuf r=2 (OK): p50=30756ns p95=43042ns hits=50000 rb=50000/50000 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/callq   tier=kprobe_empty r=2 (OK): p50=4153ns p95=6376ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50131 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/callq   tier=kprobe_array r=2 (OK): p50=4175ns p95=6781ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50129 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/callq   tier=kprobe_cgroup_hash r=2 (OK): p50=4368ns p95=6674ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50461 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] baseline-clang16 openat/callq   tier=kprobe_ringbuf r=2 (OK): p50=30187ns p95=42596ns hits=50000 rb=50000/50000 drop=0
+[attribution] baseline-clang16 read/nonemul tier=off r=3 (OK): p50=384ns p95=407ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/nonemul tier=kprobe_empty r=3 (OK): p50=803ns p95=837ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50014 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/nonemul tier=kprobe_array r=3 (OK): p50=805ns p95=861ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/nonemul tier=kprobe_cgroup_hash r=3 (OK): p50=854ns p95=884ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50080 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] baseline-clang16 read/nonemul tier=kprobe_ringbuf r=3 (OK): p50=1447ns p95=40599ns hits=50000 rb=50000/50000 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/callq   tier=kprobe_empty r=3 (OK): p50=651ns p95=684ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50012 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/callq   tier=kprobe_array r=3 (OK): p50=650ns p95=679ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/callq   tier=kprobe_cgroup_hash r=3 (OK): p50=679ns p95=719ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50070 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] baseline-clang16 read/callq   tier=kprobe_ringbuf r=3 (OK): p50=780ns p95=27542ns hits=50000 rb=50000/50000 drop=0
+[attribution] baseline-clang16 openat/nonemul tier=off r=3 (OK): p50=3731ns p95=5973ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/nonemul tier=kprobe_empty r=3 (OK): p50=4188ns p95=6301ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50069 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/nonemul tier=kprobe_array r=3 (OK): p50=4338ns p95=6513ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50067 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/nonemul tier=kprobe_cgroup_hash r=3 (OK): p50=4263ns p95=6412ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50245 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] baseline-clang16 openat/nonemul tier=kprobe_ringbuf r=3 (OK): p50=31288ns p95=48671ns hits=50000 rb=50000/50000 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/callq   tier=kprobe_empty r=3 (OK): p50=3988ns p95=6207ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50129 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/callq   tier=kprobe_array r=3 (OK): p50=4091ns p95=6319ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50133 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/callq   tier=kprobe_cgroup_hash r=3 (OK): p50=4538ns p95=6973ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50433 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] baseline-clang16 openat/callq   tier=kprobe_ringbuf r=3 (OK): p50=31069ns p95=52277ns hits=50000 rb=50000/50000 drop=0
+[attribution] baseline-clang16 read/nonemul tier=off r=4 (OK): p50=398ns p95=411ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/nonemul tier=kprobe_empty r=4 (OK): p50=809ns p95=854ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50014 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/nonemul tier=kprobe_array r=4 (OK): p50=801ns p95=833ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/nonemul tier=kprobe_cgroup_hash r=4 (OK): p50=846ns p95=885ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50080 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] baseline-clang16 read/nonemul tier=kprobe_ringbuf r=4 (OK): p50=1043ns p95=30304ns hits=50000 rb=50000/50000 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/callq   tier=kprobe_empty r=4 (OK): p50=646ns p95=685ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50012 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/callq   tier=kprobe_array r=4 (OK): p50=641ns p95=676ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/callq   tier=kprobe_cgroup_hash r=4 (OK): p50=700ns p95=1114ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50064 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] baseline-clang16 read/callq   tier=kprobe_ringbuf r=4 (OK): p50=781ns p95=27500ns hits=50000 rb=50000/50000 drop=0
+[attribution] baseline-clang16 openat/nonemul tier=off r=4 (OK): p50=3951ns p95=6272ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/nonemul tier=kprobe_empty r=4 (OK): p50=4169ns p95=6361ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50069 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/nonemul tier=kprobe_array r=4 (OK): p50=4439ns p95=6835ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50069 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/nonemul tier=kprobe_cgroup_hash r=4 (OK): p50=4394ns p95=7388ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50243 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] baseline-clang16 openat/nonemul tier=kprobe_ringbuf r=4 (OK): p50=31473ns p95=47411ns hits=50000 rb=50000/50000 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/callq   tier=kprobe_empty r=4 (OK): p50=3993ns p95=6131ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50121 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/callq   tier=kprobe_array r=4 (OK): p50=3993ns p95=6275ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50129 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/callq   tier=kprobe_cgroup_hash r=4 (OK): p50=4275ns p95=6534ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50453 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] baseline-clang16 openat/callq   tier=kprobe_ringbuf r=4 (OK): p50=30517ns p95=42772ns hits=50000 rb=50000/50000 drop=0
+[attribution] baseline-clang16 read/nonemul tier=off r=5 (OK): p50=382ns p95=400ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/nonemul tier=kprobe_empty r=5 (OK): p50=790ns p95=830ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50014 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/nonemul tier=kprobe_array r=5 (OK): p50=816ns p95=849ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/nonemul tier=kprobe_cgroup_hash r=5 (OK): p50=845ns p95=878ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50072 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] baseline-clang16 read/nonemul tier=kprobe_ringbuf r=5 (OK): p50=961ns p95=28057ns hits=50000 rb=50000/50000 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/callq   tier=kprobe_empty r=5 (OK): p50=652ns p95=686ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50012 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/callq   tier=kprobe_array r=5 (OK): p50=666ns p95=694ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 read/callq   tier=kprobe_cgroup_hash r=5 (OK): p50=682ns p95=718ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50068 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] baseline-clang16 read/callq   tier=kprobe_ringbuf r=5 (OK): p50=780ns p95=27364ns hits=50000 rb=50000/50000 drop=0
+[attribution] baseline-clang16 openat/nonemul tier=off r=5 (OK): p50=3749ns p95=6013ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/nonemul tier=kprobe_empty r=5 (OK): p50=4413ns p95=6683ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50065 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/nonemul tier=kprobe_array r=5 (OK): p50=4164ns p95=6381ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50073 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/nonemul tier=kprobe_cgroup_hash r=5 (OK): p50=4789ns p95=7493ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50245 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] baseline-clang16 openat/nonemul tier=kprobe_ringbuf r=5 (OK): p50=31139ns p95=44560ns hits=50000 rb=50000/50000 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/callq   tier=kprobe_empty r=5 (OK): p50=4187ns p95=6411ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50133 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/callq   tier=kprobe_array r=5 (OK): p50=4256ns p95=6984ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50125 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] baseline-clang16 openat/callq   tier=kprobe_cgroup_hash r=5 (OK): p50=4077ns p95=6157ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50473 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] baseline-clang16 openat/callq   tier=kprobe_ringbuf r=5 (OK): p50=31270ns p95=46009ns hits=50000 rb=50000/50000 drop=0
+=== Guest script exited with code 0 ===
+/sbin/virtualfp-init: line 41: poweroff: command not found
+[  242.193705] sysrq: Power Off
+[  242.195522] ACPI: PM: Preparing to enter system sleep state S5
+[  242.197158] reboot: Power down

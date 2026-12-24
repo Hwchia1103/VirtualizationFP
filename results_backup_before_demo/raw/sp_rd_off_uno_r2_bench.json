@@ -1,0 +1,17 @@
+{
+  "label": "sp_rd_off_r2",
+  "syscall": "read",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 24482293,
+  "mean_ns": 467.76,
+  "min_ns": 412,
+  "p50_ns": 433,
+  "p95_ns": 441,
+  "p99_ns": 466,
+  "max_ns": 491562
+}

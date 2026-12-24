@@ -2,11 +2,11 @@
   "label": "err_enoent",
   "mode": "enoent",
   "path": "/bench/missing_secret",
-  "total_calls": 3000,
-  "ok_calls": 3000,
+  "total_calls": 300,
+  "ok_calls": 300,
   "fail_calls": 0,
-  "batch_ns": 54945312,
-  "mean_ns": 18282.46,
-  "p50_ns": 10473,
-  "p95_ns": 14783
+  "batch_ns": 3930050,
+  "mean_ns": 13000.74,
+  "p50_ns": 10633,
+  "p95_ns": 18835
 }

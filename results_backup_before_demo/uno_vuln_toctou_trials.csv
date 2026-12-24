@@ -1,0 +1,4 @@
+trial,iters,do_opt_events,do_opt_mean_us,do_opt_max_us,undo_opt_events,undo_opt_mean_us,undo_opt_max_us,fentry_total,kprobe_total,fentry_in_window,kprobe_in_window,missed_in_window,fallback_captured,total_missed_single_layer,dual_layer_capture_pct
+1,250000,3,52.68,56.93,4,72.29,120.52,250000,209229,7,0,7,7,40771,100.0
+2,250000,3,57.43,61.06,4,61.57,82.88,250000,227568,12,0,12,12,22432,100.0
+3,250000,3,55.19,58.03,4,53.19,60.36,250000,227329,8,0,8,8,22671,100.0

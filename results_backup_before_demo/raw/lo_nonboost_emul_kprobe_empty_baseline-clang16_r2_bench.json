@@ -1,0 +1,17 @@
+{
+  "label": "lo_nonboost_emul_kprobe_empty_r2",
+  "syscall": "read",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 34407313,
+  "mean_ns": 662.87,
+  "min_ns": 604,
+  "p50_ns": 636,
+  "p95_ns": 668,
+  "p99_ns": 819,
+  "max_ns": 84454
+}

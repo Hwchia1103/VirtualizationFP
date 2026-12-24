@@ -1,0 +1,771 @@
+[run_guest] Using accelerator: KVM (-cpu host, smp=2, mem=2048M)
+[    0.000000] Linux version 6.3.6 (root@f1cd26e07c0d) (clang version 16.0.5, LLD 16.0.5) #1 SMP Tue Dec  1 10:12:57 UTC 2026
+[    0.000000] Command line: root=/dev/vda rw rootwait console=ttyS0,115200 nokaslr init=/sbin/virtualfp-init virtualfp_cmd=/work/build/task_bs_all_uno.sh
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x020: 'AVX-512 opmask'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x040: 'AVX-512 Hi256'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x080: 'AVX-512 ZMM_Hi256'
+[    0.000000] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.000000] x86/fpu: xstate_offset[5]:  832, xstate_sizes[5]:   64
+[    0.000000] x86/fpu: xstate_offset[6]:  896, xstate_sizes[6]:  512
+[    0.000000] x86/fpu: xstate_offset[7]: 1408, xstate_sizes[7]: 1024
+[    0.000000] x86/fpu: Enabled xstate features 0xe7, context size is 2432 bytes, using 'compacted' format.
+[    0.000000] signal: max sigframe size: 3632
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000007ffdcfff] usable
+[    0.000000] BIOS-e820: [mem 0x000000007ffdd000-0x000000007fffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000feffc000-0x00000000feffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] SMBIOS 3.0.0 present.
+[    0.000000] DMI: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000001] kvm-clock: using sched offset of 144168565 cycles
+[    0.000002] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000006] tsc: Detected 2303.998 MHz processor
+[    0.000329] last_pfn = 0x7ffdd max_arch_pfn = 0x400000000
+[    0.000464] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.005332] found SMP MP-table at [mem 0x000f5460-0x000f546f]
+[    0.005438] Using GB pages for direct mapping
+[    0.005706] ACPI: Early table checksum verification disabled
+[    0.005730] ACPI: RSDP 0x00000000000F5270 000014 (v00 BOCHS )
+[    0.005750] ACPI: RSDT 0x000000007FFE1C96 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005756] ACPI: FACP 0x000000007FFE1B42 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005760] ACPI: DSDT 0x000000007FFE0040 001B02 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005763] ACPI: FACS 0x000000007FFE0000 000040
+[    0.005766] ACPI: APIC 0x000000007FFE1BB6 000080 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005769] ACPI: HPET 0x000000007FFE1C36 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005771] ACPI: WAET 0x000000007FFE1C6E 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.005774] ACPI: Reserving FACP table memory at [mem 0x7ffe1b42-0x7ffe1bb5]
+[    0.005775] ACPI: Reserving DSDT table memory at [mem 0x7ffe0040-0x7ffe1b41]
+[    0.005776] ACPI: Reserving FACS table memory at [mem 0x7ffe0000-0x7ffe003f]
+[    0.005777] ACPI: Reserving APIC table memory at [mem 0x7ffe1bb6-0x7ffe1c35]
+[    0.005777] ACPI: Reserving HPET table memory at [mem 0x7ffe1c36-0x7ffe1c6d]
+[    0.005778] ACPI: Reserving WAET table memory at [mem 0x7ffe1c6e-0x7ffe1c95]
+[    0.006403] No NUMA configuration found
+[    0.006404] Faking a node at [mem 0x0000000000000000-0x000000007ffdcfff]
+[    0.006407] NODE_DATA(0) allocated [mem 0x7ffd9000-0x7ffdcfff]
+[    0.009913] Zone ranges:
+[    0.009919]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.009923]   DMA32    [mem 0x0000000001000000-0x000000007ffdcfff]
+[    0.009924]   Normal   empty
+[    0.009925] Movable zone start for each node
+[    0.009926] Early memory node ranges
+[    0.009927]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.009929]   node   0: [mem 0x0000000000100000-0x000000007ffdcfff]
+[    0.009930] Initmem setup node 0 [mem 0x0000000000001000-0x000000007ffdcfff]
+[    0.009934] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.009954] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.011973] On node 0, zone DMA32: 35 pages in unavailable ranges
+[    0.013128] ACPI: PM-Timer IO Port: 0x608
+[    0.013139] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    0.013219] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.013223] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.013224] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    0.013225] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    0.013227] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    0.013228] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    0.013231] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.013232] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    0.013238] TSC deadline timer available
+[    0.013247] smpboot: Allowing 2 CPUs, 0 hotplug CPUs
+[    0.013293] kvm-guest: KVM setup pv remote TLB flush
+[    0.013306] kvm-guest: setup PV sched yield
+[    0.013316] [mem 0x80000000-0xfeffbfff] available for PCI devices
+[    0.013317] Booting paravirtualized kernel on KVM
+[    0.013320] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.017779] setup_percpu: NR_CPUS:64 nr_cpumask_bits:2 nr_cpu_ids:2 nr_node_ids:1
+[    0.018067] percpu: Embedded 56 pages/cpu s188896 r8192 d32288 u1048576
+[    0.018135] Fallback order for Node 0: 0 
+[    0.018137] Built 1 zonelists, mobility grouping on.  Total pages: 515805
+[    0.018138] Policy zone: DMA32
+[    0.018140] Kernel command line: root=/dev/vda rw rootwait console=ttyS0,115200 nokaslr init=/sbin/virtualfp-init virtualfp_cmd=/work/build/task_bs_all_uno.sh
+[    0.018163] Unknown kernel command line parameters "virtualfp_cmd=/work/build/task_bs_all_uno.sh", will be passed to user space.
+[    0.018189] random: crng init done
+[    0.018416] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.018486] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.018555] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.018557] stackdepot: allocating hash table via alloc_large_system_hash
+[    0.018711] stackdepot hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.022053] Memory: 2003024K/2096620K available (20480K kernel code, 2522K rwdata, 8504K rodata, 2704K init, 15240K bss, 93340K reserved, 0K cma-reserved)
+[    0.022158] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.022212] ftrace: allocating 36821 entries in 144 pages
+[    0.022344] ftrace: allocated 144 pages with 2 groups
+[    0.022607] Running RCU self tests
+[    0.022609] Running RCU synchronous self tests
+[    0.022614] rcu: Hierarchical RCU implementation.
+[    0.022614] rcu: 	RCU event tracing is enabled.
+[    0.022615] rcu: 	RCU lockdep checking is enabled.
+[    0.022615] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=2.
+[    0.022617] 	Rude variant of Tasks RCU enabled.
+[    0.022617] 	Tracing variant of Tasks RCU enabled.
+[    0.022618] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.022619] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.022632] Running RCU synchronous self tests
+[    0.026427] NR_IRQS: 4352, nr_irqs: 440, preallocated irqs: 16
+[    0.026695] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.026974] Console: colour *CGA 80x25
+[    0.027056] printk: console [ttyS0] enabled
+[    0.201181] Lock dependency validator: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar
+[    0.202933] ... MAX_LOCKDEP_SUBCLASSES:  8
+[    0.203895] ... MAX_LOCK_DEPTH:          48
+[    0.204977] ... MAX_LOCKDEP_KEYS:        8192
+[    0.206006] ... CLASSHASH_SIZE:          4096
+[    0.207003] ... MAX_LOCKDEP_ENTRIES:     32768
+[    0.207973] ... MAX_LOCKDEP_CHAINS:      65536
+[    0.209088] ... CHAINHASH_SIZE:          32768
+[    0.210171]  memory used by lock dependency info: 6365 kB
+[    0.211421]  memory used for stack traces: 4224 kB
+[    0.212501]  per task-struct memory footprint: 1920 bytes
+[    0.213927] ACPI: Core revision 20221020
+[    0.215210] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+[    0.217663] APIC: Switch to symmetric I/O mode setup
+[    0.219120] kvm-guest: setup PV IPIs
+[    0.223024] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.224626] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2135f5e6f15, max_idle_ns: 440795231538 ns
+[    0.227319] Calibrating delay loop (skipped) preset value.. 4607.99 BogoMIPS (lpj=2303998)
+[    0.228306] pid_max: default: 32768 minimum: 301
+[    0.229439] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.230312] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.232750] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.233396] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.234306] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.235326] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.236318] Spectre V2 : Mitigation: Enhanced / Automatic IBRS
+[    0.237305] Spectre V2 : Spectre v2 / SpectreRSB mitigation: Filling RSB on context switch
+[    0.238306] Spectre V2 : Spectre v2 / PBRSB-eIBRS: Retire a single CALL on VMEXIT
+[    0.239306] RETBleed: Mitigation: Enhanced IBRS
+[    0.241312] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[    0.242306] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[    0.255117] Freeing SMP alternatives memory: 40K
+[    0.255357] Running RCU synchronous self tests
+[    0.256307] Running RCU synchronous self tests
+[    0.257662] smpboot: CPU0: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz (family: 0x6, model: 0x8d, stepping: 0x1)
+[    0.259513] cblist_init_generic: Setting adjustable number of callback queues.
+[    0.260311] cblist_init_generic: Setting shift to 1 and lim to 1.
+[    0.261361] cblist_init_generic: Setting shift to 1 and lim to 1.
+[    0.262352] Running RCU-tasks wait API self tests
+[    0.263512] Performance Events: Icelake events, full-width counters, Intel PMU driver.
+[    0.265323] ... version:                2
+[    0.266311] ... bit width:              48
+[    0.267310] ... generic registers:      8
+[    0.268310] ... value mask:             0000ffffffffffff
+[    0.269310] ... max period:             00007fffffffffff
+[    0.270310] ... fixed-purpose events:   3
+[    0.271310] ... event mask:             00000007000000ff
+[    0.272577] rcu: Hierarchical SRCU implementation.
+[    0.273310] rcu: 	Max phase no-delay instances is 400.
+[    0.275489] smp: Bringing up secondary CPUs ...
+[    0.277339] x86: Booting SMP configuration:
+[    0.278321] .... node  #0, CPUs:      #1
+[    0.283365] smp: Brought up 1 node, 2 CPUs
+[    0.285311] smpboot: Max logical packages: 1
+[    0.286312] smpboot: Total of 2 processors activated (9215.99 BogoMIPS)
+[    0.296394] Callback from call_rcu_tasks_trace() invoked.
+[    0.302315] devtmpfs: initialized
+[    0.305359] Running RCU synchronous self tests
+[    0.306324] Running RCU synchronous self tests
+[    0.307339] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.308343] futex hash table entries: 512 (order: 4, 65536 bytes, linear)
+[    0.312397] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.313580] audit: initializing netlink subsys (disabled)
+[    0.315427] audit: type=2000 audit(1796802708.365:1): state=initialized audit_enabled=0 res=1
+[    0.316451] thermal_sys: Registered thermal governor 'step_wise'
+[    0.317311] thermal_sys: Registered thermal governor 'user_space'
+[    0.318341] cpuidle: using governor menu
+[    0.321390] PCI: Using configuration type 1 for base access
+[    0.322474] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.356303] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.361316] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.374338] Callback from call_rcu_tasks_rude() invoked.
+[    0.381970] raid6: avx512x4 gen() 22480 MB/s
+[    0.403543] raid6: avx512x2 gen() 19973 MB/s
+[    0.421303] raid6: avx512x1 gen() 17427 MB/s
+[    0.443561] raid6: avx2x4   gen() 11726 MB/s
+[    0.462684] raid6: avx2x2   gen() 13032 MB/s
+[    0.483510] raid6: avx2x1   gen() 10590 MB/s
+[    0.487324] raid6: using algorithm avx512x4 gen() 22480 MB/s
+[    0.507313] raid6: .... xor() 5106 MB/s, rmw enabled
+[    0.508303] raid6: using avx512x2 recovery algorithm
+[    0.515425] ACPI: Added _OSI(Module Device)
+[    0.516303] ACPI: Added _OSI(Processor Device)
+[    0.522354] ACPI: Added _OSI(3.0 _SCP Extensions)
+[    0.525338] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.539621] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.552379] ACPI: Interpreter enabled
+[    0.555337] ACPI: PM: (supports S0 S5)
+[    0.558341] ACPI: Using IOAPIC for interrupt routing
+[    0.562354] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    0.568311] PCI: Using E820 reservations for host bridge windows
+[    0.573659] ACPI: Enabled 2 GPEs in block 00 to 0F
+[    0.604365] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    0.608501] acpi PNP0A03:00: _OSC: OS supports [ASPM ClockPM Segments MSI HPX-Type3]
+[    0.614312] acpi PNP0A03:00: _OSC: not requesting OS control; OS requires [ExtendedConfig ASPM ClockPM MSI]
+[    0.620475] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    0.629420] PCI host bridge to bus 0000:00
+[    0.633314] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    0.637386] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    0.642315] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    0.647312] pci_bus 0000:00: root bus resource [mem 0x80000000-0xfebfffff window]
+[    0.651396] pci_bus 0000:00: root bus resource [mem 0x100000000-0x17fffffff window]
+[    0.656503] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.661596] pci 0000:00:00.0: [8086:1237] type 00 class 0x060000
+[    0.670529] pci 0000:00:01.0: [8086:7000] type 00 class 0x060100
+[    0.675344] pci 0000:00:01.1: [8086:7010] type 00 class 0x010180
+[    0.681509] pci 0000:00:01.1: reg 0x20: [io  0xc0e0-0xc0ef]
+[    0.684460] pci 0000:00:01.1: legacy IDE quirk: reg 0x10: [io  0x01f0-0x01f7]
+[    0.685312] pci 0000:00:01.1: legacy IDE quirk: reg 0x14: [io  0x03f6]
+[    0.686311] pci 0000:00:01.1: legacy IDE quirk: reg 0x18: [io  0x0170-0x0177]
+[    0.687310] pci 0000:00:01.1: legacy IDE quirk: reg 0x1c: [io  0x0376]
+[    0.689521] pci 0000:00:01.3: [8086:7113] type 00 class 0x068000
+[    0.692484] pci 0000:00:01.3: quirk: [io  0x0600-0x063f] claimed by PIIX4 ACPI
+[    0.693329] pci 0000:00:01.3: quirk: [io  0x0700-0x070f] claimed by PIIX4 SMB
+[    0.696311] pci 0000:00:02.0: [1af4:1005] type 00 class 0x00ff00
+[    0.699310] pci 0000:00:02.0: reg 0x10: [io  0xc080-0xc09f]
+[    0.702311] pci 0000:00:02.0: reg 0x14: [mem 0xfeb80000-0xfeb80fff]
+[    0.709317] pci 0000:00:02.0: reg 0x20: [mem 0xfebf0000-0xfebf3fff 64bit pref]
+[    0.721564] pci 0000:00:03.0: [1af4:1009] type 00 class 0x000200
+[    0.723579] pci 0000:00:03.0: reg 0x10: [io  0xc0a0-0xc0bf]
+[    0.726316] pci 0000:00:03.0: reg 0x14: [mem 0xfeb81000-0xfeb81fff]
+[    0.731317] pci 0000:00:03.0: reg 0x20: [mem 0xfebf4000-0xfebf7fff 64bit pref]
+[    0.746309] pci 0000:00:04.0: [1af4:1000] type 00 class 0x020000
+[    0.749330] pci 0000:00:04.0: reg 0x10: [io  0xc0c0-0xc0df]
+[    0.751529] pci 0000:00:04.0: reg 0x14: [mem 0xfeb82000-0xfeb82fff]
+[    0.755559] pci 0000:00:04.0: reg 0x20: [mem 0xfebf8000-0xfebfbfff 64bit pref]
+[    0.758316] pci 0000:00:04.0: reg 0x30: [mem 0xfeb00000-0xfeb7ffff pref]
+[    0.770539] pci 0000:00:05.0: [1af4:1001] type 00 class 0x010000
+[    0.773314] pci 0000:00:05.0: reg 0x10: [io  0xc000-0xc07f]
+[    0.775567] pci 0000:00:05.0: reg 0x14: [mem 0xfeb83000-0xfeb83fff]
+[    0.781311] pci 0000:00:05.0: reg 0x20: [mem 0xfebfc000-0xfebfffff 64bit pref]
+[    0.798543] ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+[    0.800474] ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+[    0.802462] ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+[    0.804428] ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+[    0.805434] ACPI: PCI: Interrupt link LNKS configured for IRQ 9
+[    0.809573] SCSI subsystem initialized
+[    0.813369] pps_core: LinuxPPS API ver. 1 registered
+[    0.817311] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.823634] PCI: Using ACPI for IRQ routing
+[    0.829405] vgaarb: loaded
+[    0.831430] hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0
+[    0.835311] hpet0: 3 comparators, 64-bit 100.000000 MHz counter
+[    0.846462] clocksource: Switched to clocksource kvm-clock
+[    0.847965] VFS: Disk quotas dquot_6.6.0
+[    0.848911] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.850516] pnp: PnP ACPI init
+[    0.852148] pnp: PnP ACPI: found 5 devices
+[    0.859962] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    0.862040] NET: Registered PF_INET protocol family
+[    0.863189] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.866051] tcp_listen_portaddr_hash hash table entries: 1024 (order: 4, 73728 bytes, linear)
+[    0.867841] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.869902] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.872109] TCP bind hash table entries: 16384 (order: 9, 2359296 bytes, linear)
+[    0.874269] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.875773] UDP hash table entries: 1024 (order: 5, 163840 bytes, linear)
+[    0.877350] UDP-Lite hash table entries: 1024 (order: 5, 163840 bytes, linear)
+[    0.879033] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.880330] pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+[    0.881663] pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+[    0.883067] pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+[    0.884503] pci_bus 0000:00: resource 7 [mem 0x80000000-0xfebfffff window]
+[    0.885958] pci_bus 0000:00: resource 8 [mem 0x100000000-0x17fffffff window]
+[    0.887618] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[    0.888874] pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+[    0.890265] PCI: CLS 0 bytes, default 64
+[    0.891463] RAPL PMU: API unit is 2^-32 Joules, 0 fixed counters, 10737418240 ms ovfl timer
+[    0.893344] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2135f5e6f15, max_idle_ns: 440795231538 ns
+[    0.896164] Initialise system trusted keyrings
+[    0.898074] workingset: timestamp_bits=40 max_order=19 bucket_order=0
+[    0.900128] 9p: Installing v9fs 9p2000 file system support
+[    0.904476] xor: automatically using best checksumming function   avx       
+[    0.906044] Key type asymmetric registered
+[    0.906995] Asymmetric key parser 'x509' registered
+[    0.908074] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 252)
+[    0.909650] io scheduler mq-deadline registered
+[    0.910640] io scheduler kyber registered
+[    0.914490] input: Power Button as /devices/LNXSYSTM:00/LNXPWRBN:00/input/input0
+[    0.916285] ACPI: button: Power Button [PWRF]
+[    1.084974] ACPI: \_SB_.LNKB: Enabled at IRQ 10
+[    1.264851] ACPI: \_SB_.LNKC: Enabled at IRQ 11
+[    1.462993] ACPI: \_SB_.LNKD: Enabled at IRQ 11
+[    1.643898] ACPI: \_SB_.LNKA: Enabled at IRQ 10
+[    1.649012] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    1.652150] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    1.661978] Non-volatile memory driver v1.3
+[    1.671084] loop: module loaded
+[    1.672258] virtio_blk virtio3: 2/0/0 default/read/poll queues
+[    1.676097] virtio_blk virtio3: [vda] 5120000 512-byte logical blocks (2.62 GB/2.44 GiB)
+[    1.682311] scsi host0: ata_piix
+[    1.683685] scsi host1: ata_piix
+[    1.684748] ata1: PATA max MWDMA2 cmd 0x1f0 ctl 0x3f6 bmdma 0xc0e0 irq 14
+[    1.686487] ata2: PATA max MWDMA2 cmd 0x170 ctl 0x376 bmdma 0xc0e8 irq 15
+[    1.692644] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    1.696237] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    1.697643] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    1.700194] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+[    1.702551] rtc_cmos 00:04: RTC can wake from S4
+[    1.705438] rtc_cmos 00:04: registered as rtc0
+[    1.706877] rtc_cmos 00:04: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+[    1.709397] intel_pstate: CPU model not supported
+[    1.711005] hid: raw HID events driver (C) Jiri Kosina
+[    1.723926] Initializing XFRM netlink socket
+[    1.725173] NET: Registered PF_INET6 protocol family
+[    1.727453] Segment Routing with IPv6
+[    1.728683] In-situ OAM (IOAM) with IPv6
+[    1.730308] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    1.732139] NET: Registered PF_PACKET protocol family
+[    1.733545] 9pnet: Installing 9P2000 support
+[    1.736041] IPI shorthand broadcast: enabled
+[    1.741698] sched_clock: Marking stable (1545018832, 196597840)->(1472008239, 269608433)
+[    1.744722] registered taskstats version 1
+[    1.747507] Loading compiled-in X.509 certificates
+[    1.756847] kmemleak: Kernel memory leak detector initialized (mem pool available: 15740)
+[    1.756892] kmemleak: Automatic memory scanning thread started
+[    1.761729] Btrfs loaded, crc32c=crc32c-generic, zoned=no, fsverity=no
+[    1.765107] printk: console [netcon0] enabled
+[    1.766343] netconsole: network logging started
+[    1.769375] KTAP version 1
+[    1.770171] 1..1
+[    1.771022]     KTAP version 1
+[    1.771975]     # Subtest: kprobes_test
+[    1.773083]     1..7
+[    1.775348]     ok 1 test_kprobe
+[    1.775417] kunit_try_catch (51) used greatest stack depth: 14048 bytes left
+[    1.778769]     ok 2 test_kprobes
+[    1.778960] kunit_try_catch (52) used greatest stack depth: 13960 bytes left
+[    1.782376]     ok 3 test_kprobe_missed
+[    1.783141]     ok 4 test_kretprobe
+[    1.785237]     ok 5 test_kretprobes
+[    1.786897]     ok 6 test_stacktrace_on_kretprobe
+[    1.789927]     ok 7 test_stacktrace_on_nested_kretprobe
+[    1.791209] # kprobes_test: pass:7 fail:0 skip:0 total:7
+[    1.792526] # Totals: pass:7 fail:0 skip:0 total:7
+[    1.793865] ok 1 kprobes_test
+[    2.339442] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input3
+[    2.349147] EXT4-fs (vda): mounted filesystem dcd2d821-2781-481c-bbd0-5b1bd2ea9100 with ordered data mode. Quota mode: none.
+[    2.351235] VFS: Mounted root (ext4 filesystem) on device 254:0.
+[    2.352662] devtmpfs: mounted
+[    2.364145] Freeing unused kernel image (initmem) memory: 2704K
+[    2.369001] Write protecting the kernel read-only data: 30720k
+[    2.370584] Freeing unused kernel image (rodata/data gap) memory: 1736K
+[    2.379354] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    2.380266] Run /sbin/virtualfp-init as init process
+[    2.406546] mount (61) used greatest stack depth: 12608 bytes left
+mount: /dev: devtmpfs already mounted on /dev.
+       dmesg(1) may have more information after failed mount system call.
+[    2.465261] ip (74) used greatest stack depth: 11104 bytes left
+[    2.468338] 9pnet: Limiting 'msize' to 512000 as this is the maximum supported by transport virtio
+=== Running guest script: /work/build/task_bs_all_uno.sh ===
+[guest] Starting containerd and dockerd...
+[guest] Loading offline benchmark image /work/guest/virtualfp-bench.tar...
+
+[1A[2K7f74ca728556: Loading layer [>                                                  ]  32.77kB/2.211MB[1B[1A[2K7f74ca728556: Loading layer [======================================>            ]  1.704MB/2.211MB[1B[1A[2K7f74ca728556: Loading layer [==================================================>]  2.211MB/2.211MB[1B
+[1A[2Kb7642ec75ce8: Loading layer [====>                                              ]  32.77kB/375.1kB[1B[1A[2Kb7642ec75ce8: Loading layer [==================================================>]  375.1kB/375.1kB[1B[1A[2Kb7642ec75ce8: Loading layer [==================================================>]  375.1kB/375.1kB[1BLoaded image: virtualfp-bench:latest
+[short-nonemul] uno getpid N=0 r=1 (OK): p50=213ns p95=219ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50023 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno getpid N=1 r=1 (OK): p50=458ns p95=478ns hits=50000 opt=1/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=100067 matched=100000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno getpid N=2 r=1 (OK): p50=688ns p95=737ns hits=100000 opt=2/2
+[short-nonemul] uno read   N=0 r=1 (OK): p50=439ns p95=455ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno read   N=1 r=1 (OK): p50=669ns p95=715ns hits=50000 opt=1/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=150070 matched=150000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno read   N=3 r=1 (OK): p50=1180ns p95=1295ns hits=150000 opt=3/3
+[spectrum_loader] mode=kprobe_cgroup_hash total=250089 matched=250000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno read   N=5 r=1 (OK): p50=1629ns p95=1739ns hits=250000 opt=5/5
+[short-nonemul] uno openat N=0 r=1 (OK): p50=4415ns p95=6821ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50073 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno openat N=1 r=1 (OK): p50=4721ns p95=7104ns hits=50000 opt=1/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=150249 matched=150000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno openat N=3 r=1 (OK): p50=5451ns p95=8002ns hits=150000 opt=3/3
+[spectrum_loader] mode=kprobe_cgroup_hash total=250459 matched=250000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno openat N=5 r=1 (OK): p50=6051ns p95=8595ns hits=250000 opt=5/5
+[short-nonemul] uno getpid N=0 r=2 (OK): p50=225ns p95=231ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50023 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno getpid N=1 r=2 (OK): p50=453ns p95=481ns hits=50000 opt=1/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=100069 matched=100000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno getpid N=2 r=2 (OK): p50=692ns p95=727ns hits=100000 opt=2/2
+[short-nonemul] uno read   N=0 r=2 (OK): p50=429ns p95=466ns hits=0 opt=0/0
+[   19.555680] hrtimer: interrupt took 2076098 ns
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno read   N=1 r=2 (OK): p50=675ns p95=1147ns hits=50000 opt=1/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=150070 matched=150000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno read   N=3 r=2 (OK): p50=1117ns p95=1199ns hits=150000 opt=3/3
+[spectrum_loader] mode=kprobe_cgroup_hash total=250096 matched=250000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno read   N=5 r=2 (OK): p50=1663ns p95=1790ns hits=250000 opt=5/5
+[short-nonemul] uno openat N=0 r=2 (OK): p50=4665ns p95=7314ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50077 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno openat N=1 r=2 (OK): p50=4938ns p95=7519ns hits=50000 opt=1/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=150243 matched=150000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno openat N=3 r=2 (OK): p50=5249ns p95=8144ns hits=150000 opt=3/3
+[spectrum_loader] mode=kprobe_cgroup_hash total=250879 matched=250000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno openat N=5 r=2 (OK): p50=6468ns p95=46654ns hits=250000 opt=5/5
+[short-nonemul] uno getpid N=0 r=3 (OK): p50=218ns p95=233ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50023 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno getpid N=1 r=3 (OK): p50=455ns p95=477ns hits=50000 opt=1/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=100066 matched=100000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno getpid N=2 r=3 (OK): p50=702ns p95=754ns hits=100000 opt=2/2
+[short-nonemul] uno read   N=0 r=3 (OK): p50=455ns p95=468ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno read   N=1 r=3 (OK): p50=664ns p95=711ns hits=50000 opt=1/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=150070 matched=150000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno read   N=3 r=3 (OK): p50=1130ns p95=1205ns hits=150000 opt=3/3
+[spectrum_loader] mode=kprobe_cgroup_hash total=250089 matched=250000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno read   N=5 r=3 (OK): p50=1593ns p95=1700ns hits=250000 opt=5/5
+[short-nonemul] uno openat N=0 r=3 (OK): p50=4486ns p95=7273ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50075 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno openat N=1 r=3 (OK): p50=4810ns p95=7381ns hits=50000 opt=1/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=150249 matched=150000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno openat N=3 r=3 (OK): p50=5599ns p95=8274ns hits=150000 opt=3/3
+[spectrum_loader] mode=kprobe_cgroup_hash total=250469 matched=250000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno openat N=5 r=3 (OK): p50=6157ns p95=8744ns hits=250000 opt=5/5
+[short-nonemul] uno getpid N=0 r=4 (OK): p50=210ns p95=225ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50023 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno getpid N=1 r=4 (OK): p50=458ns p95=478ns hits=50000 opt=1/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=100067 matched=100000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno getpid N=2 r=4 (OK): p50=689ns p95=723ns hits=100000 opt=2/2
+[short-nonemul] uno read   N=0 r=4 (OK): p50=427ns p95=440ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno read   N=1 r=4 (OK): p50=668ns p95=714ns hits=50000 opt=1/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=150077 matched=150000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno read   N=3 r=4 (OK): p50=1122ns p95=1209ns hits=150000 opt=3/3
+[spectrum_loader] mode=kprobe_cgroup_hash total=250095 matched=250000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno read   N=5 r=4 (OK): p50=1651ns p95=1796ns hits=250000 opt=5/5
+[short-nonemul] uno openat N=0 r=4 (OK): p50=4617ns p95=7297ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50073 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno openat N=1 r=4 (OK): p50=4706ns p95=7802ns hits=50000 opt=1/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=150249 matched=150000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno openat N=3 r=4 (OK): p50=5454ns p95=7833ns hits=150000 opt=3/3
+[spectrum_loader] mode=kprobe_cgroup_hash total=250469 matched=250000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno openat N=5 r=4 (OK): p50=6118ns p95=8914ns hits=250000 opt=5/5
+[short-nonemul] uno getpid N=0 r=5 (OK): p50=204ns p95=222ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50023 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno getpid N=1 r=5 (OK): p50=453ns p95=475ns hits=50000 opt=1/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=100067 matched=100000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno getpid N=2 r=5 (OK): p50=694ns p95=731ns hits=100000 opt=2/2
+[short-nonemul] uno read   N=0 r=5 (OK): p50=428ns p95=450ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno read   N=1 r=5 (OK): p50=668ns p95=719ns hits=50000 opt=1/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=150070 matched=150000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno read   N=3 r=5 (OK): p50=1132ns p95=1220ns hits=150000 opt=3/3
+[spectrum_loader] mode=kprobe_cgroup_hash total=250088 matched=250000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno read   N=5 r=5 (OK): p50=1550ns p95=1659ns hits=250000 opt=5/5
+[short-nonemul] uno openat N=0 r=5 (OK): p50=4701ns p95=7546ns hits=0 opt=0/0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50073 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno openat N=1 r=5 (OK): p50=5008ns p95=7791ns hits=50000 opt=1/1
+[spectrum_loader] mode=kprobe_cgroup_hash total=150237 matched=150000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno openat N=3 r=5 (OK): p50=5188ns p95=7697ns hits=150000 opt=3/3
+[spectrum_loader] mode=kprobe_cgroup_hash total=250459 matched=250000 rb_sub=0 rb_drop=0 rb_cons=0
+[short-nonemul] uno openat N=5 r=5 (OK): p50=5871ns p95=8395ns hits=250000 opt=5/5
+[hook-spectrum] uno openat hook=off r=1 (OK): p50=4417ns p95=7024ns hits=0 opt=0
+[spectrum_loader] mode=raw_tp_openat total=50074 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=raw_tp_openat r=1 (OK): p50=4934ns p95=8007ns hits=50000 opt=0
+[spectrum_loader] mode=tp_openat total=50073 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=tp_openat r=1 (OK): p50=5008ns p95=7663ns hits=50000 opt=0
+[spectrum_loader] mode=fentry total=50148 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=fentry r=1 (OK): p50=5087ns p95=8128ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50265 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=kprobe_entry r=1 (OK): p50=5267ns p95=52985ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_multi total=50139 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=kprobe_multi r=1 (OK): p50=4779ns p95=7659ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50141 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=kprobe_mid_callq r=1 (OK): p50=4763ns p95=7178ns hits=50000 opt=1
+[spectrum_loader] mode=kprobe_cgroup_hash total=50071 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=kprobe_mid_nonemul r=1 (OK): p50=4682ns p95=7138ns hits=50000 opt=1
+[hook-spectrum] uno read   hook=off r=1 (OK): p50=426ns p95=438ns hits=0 opt=0
+[spectrum_loader] mode=fentry total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=fentry r=1 (OK): p50=674ns p95=1177ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=kprobe_entry r=1 (OK): p50=674ns p95=715ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_multi total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=kprobe_multi r=1 (OK): p50=675ns p95=714ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=kprobe_mid_callq r=1 (OK): p50=662ns p95=703ns hits=50000 opt=1
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=kprobe_mid_nonemul r=1 (OK): p50=675ns p95=726ns hits=50000 opt=1
+[hook-spectrum] uno openat hook=off r=2 (OK): p50=4431ns p95=7002ns hits=0 opt=0
+[spectrum_loader] mode=raw_tp_openat total=50072 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=raw_tp_openat r=2 (OK): p50=4659ns p95=7369ns hits=50000 opt=0
+[spectrum_loader] mode=tp_openat total=50069 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=tp_openat r=2 (OK): p50=4751ns p95=7325ns hits=50000 opt=0
+[spectrum_loader] mode=fentry total=50147 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=fentry r=2 (OK): p50=5078ns p95=7942ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50145 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=kprobe_entry r=2 (OK): p50=5042ns p95=7814ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_multi total=50143 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=kprobe_multi r=2 (OK): p50=4913ns p95=7546ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50141 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=kprobe_mid_callq r=2 (OK): p50=4734ns p95=7427ns hits=50000 opt=1
+[spectrum_loader] mode=kprobe_cgroup_hash total=50075 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=kprobe_mid_nonemul r=2 (OK): p50=4969ns p95=7512ns hits=50000 opt=1
+[hook-spectrum] uno read   hook=off r=2 (OK): p50=433ns p95=441ns hits=0 opt=0
+[spectrum_loader] mode=fentry total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=fentry r=2 (OK): p50=648ns p95=718ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=kprobe_entry r=2 (OK): p50=686ns p95=749ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_multi total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=kprobe_multi r=2 (OK): p50=706ns p95=1194ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=kprobe_mid_callq r=2 (OK): p50=669ns p95=710ns hits=50000 opt=1
+[spectrum_loader] mode=kprobe_cgroup_hash total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=kprobe_mid_nonemul r=2 (OK): p50=666ns p95=695ns hits=50000 opt=1
+[hook-spectrum] uno openat hook=off r=3 (OK): p50=4622ns p95=7350ns hits=0 opt=0
+[spectrum_loader] mode=raw_tp_openat total=50073 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=raw_tp_openat r=3 (OK): p50=5012ns p95=7776ns hits=50000 opt=0
+[spectrum_loader] mode=tp_openat total=50071 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=tp_openat r=3 (OK): p50=4868ns p95=7362ns hits=50000 opt=0
+[spectrum_loader] mode=fentry total=50144 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=fentry r=3 (OK): p50=5016ns p95=8335ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50141 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=kprobe_entry r=3 (OK): p50=4732ns p95=7326ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_multi total=50143 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=kprobe_multi r=3 (OK): p50=4987ns p95=7650ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50141 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=kprobe_mid_callq r=3 (OK): p50=4759ns p95=7601ns hits=50000 opt=1
+[spectrum_loader] mode=kprobe_cgroup_hash total=50075 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=kprobe_mid_nonemul r=3 (OK): p50=4736ns p95=7393ns hits=50000 opt=1
+[hook-spectrum] uno read   hook=off r=3 (OK): p50=427ns p95=449ns hits=0 opt=0
+[spectrum_loader] mode=fentry total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=fentry r=3 (OK): p50=610ns p95=650ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=kprobe_entry r=3 (OK): p50=680ns p95=733ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_multi total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=kprobe_multi r=3 (OK): p50=639ns p95=677ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=kprobe_mid_callq r=3 (OK): p50=658ns p95=692ns hits=50000 opt=1
+[spectrum_loader] mode=kprobe_cgroup_hash total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=kprobe_mid_nonemul r=3 (OK): p50=661ns p95=721ns hits=50000 opt=1
+[hook-spectrum] uno openat hook=off r=4 (OK): p50=4428ns p95=6971ns hits=0 opt=0
+[spectrum_loader] mode=raw_tp_openat total=50071 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=raw_tp_openat r=4 (OK): p50=4625ns p95=7251ns hits=50000 opt=0
+[spectrum_loader] mode=tp_openat total=50074 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=tp_openat r=4 (OK): p50=4966ns p95=7619ns hits=50000 opt=0
+[spectrum_loader] mode=fentry total=50135 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=fentry r=4 (OK): p50=4667ns p95=7205ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50145 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=kprobe_entry r=4 (OK): p50=4869ns p95=8040ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_multi total=50139 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=kprobe_multi r=4 (OK): p50=4717ns p95=7552ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50141 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=kprobe_mid_callq r=4 (OK): p50=4828ns p95=7552ns hits=50000 opt=1
+[spectrum_loader] mode=kprobe_cgroup_hash total=50073 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=kprobe_mid_nonemul r=4 (OK): p50=4842ns p95=7349ns hits=50000 opt=1
+[hook-spectrum] uno read   hook=off r=4 (OK): p50=440ns p95=460ns hits=0 opt=0
+[spectrum_loader] mode=fentry total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=fentry r=4 (OK): p50=664ns p95=702ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50014 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=kprobe_entry r=4 (OK): p50=711ns p95=1254ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_multi total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=kprobe_multi r=4 (OK): p50=644ns p95=695ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=kprobe_mid_callq r=4 (OK): p50=674ns p95=729ns hits=50000 opt=1
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=kprobe_mid_nonemul r=4 (OK): p50=671ns p95=727ns hits=50000 opt=1
+[hook-spectrum] uno openat hook=off r=5 (OK): p50=4645ns p95=7264ns hits=0 opt=0
+[spectrum_loader] mode=raw_tp_openat total=50071 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=raw_tp_openat r=5 (OK): p50=4723ns p95=7378ns hits=50000 opt=0
+[spectrum_loader] mode=tp_openat total=50070 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=tp_openat r=5 (OK): p50=4721ns p95=7466ns hits=50000 opt=0
+[spectrum_loader] mode=fentry total=50143 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=fentry r=5 (OK): p50=4901ns p95=7567ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50141 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=kprobe_entry r=5 (OK): p50=4749ns p95=7392ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_multi total=50143 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=kprobe_multi r=5 (OK): p50=4916ns p95=7667ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50137 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=kprobe_mid_callq r=5 (OK): p50=4711ns p95=7109ns hits=50000 opt=1
+[spectrum_loader] mode=kprobe_cgroup_hash total=50073 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno openat hook=kprobe_mid_nonemul r=5 (OK): p50=4951ns p95=7529ns hits=50000 opt=1
+[hook-spectrum] uno read   hook=off r=5 (OK): p50=456ns p95=472ns hits=0 opt=0
+[spectrum_loader] mode=fentry total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=fentry r=5 (OK): p50=617ns p95=645ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=kprobe_entry r=5 (OK): p50=671ns p95=722ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_multi total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=kprobe_multi r=5 (OK): p50=673ns p95=718ns hits=50000 opt=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=kprobe_mid_callq r=5 (OK): p50=671ns p95=724ns hits=50000 opt=1
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[hook-spectrum] uno read   hook=kprobe_mid_nonemul r=5 (OK): p50=673ns p95=720ns hits=50000 opt=1
+[attribution] uno read/nonemul tier=off r=1 (OK): p50=429ns p95=450ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/nonemul tier=kprobe_empty r=1 (OK): p50=553ns p95=571ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50012 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/nonemul tier=kprobe_array r=1 (OK): p50=558ns p95=581ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/nonemul tier=kprobe_cgroup_hash r=1 (OK): p50=658ns p95=711ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50056 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] uno read/nonemul tier=kprobe_ringbuf r=1 (OK): p50=1548ns p95=32227ns hits=50000 rb=50000/50000 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/callq   tier=kprobe_empty r=1 (OK): p50=551ns p95=568ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50012 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/callq   tier=kprobe_array r=1 (OK): p50=543ns p95=580ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/callq   tier=kprobe_cgroup_hash r=1 (OK): p50=662ns p95=706ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50052 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] uno read/callq   tier=kprobe_ringbuf r=1 (OK): p50=895ns p95=23205ns hits=50000 rb=50000/50000 drop=0
+[attribution] uno openat/nonemul tier=off r=1 (OK): p50=4486ns p95=7049ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/nonemul tier=kprobe_empty r=1 (OK): p50=4650ns p95=7164ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50075 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/nonemul tier=kprobe_array r=1 (OK): p50=4878ns p95=7654ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50073 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/nonemul tier=kprobe_cgroup_hash r=1 (OK): p50=4897ns p95=7365ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50217 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] uno openat/nonemul tier=kprobe_ringbuf r=1 (OK): p50=27189ns p95=44085ns hits=50000 rb=50000/50000 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/callq   tier=kprobe_empty r=1 (OK): p50=4591ns p95=7008ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50141 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/callq   tier=kprobe_array r=1 (OK): p50=4805ns p95=7403ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50141 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/callq   tier=kprobe_cgroup_hash r=1 (OK): p50=4779ns p95=7273ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50417 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] uno openat/callq   tier=kprobe_ringbuf r=1 (OK): p50=27708ns p95=40916ns hits=50000 rb=50000/50000 drop=0
+[attribution] uno read/nonemul tier=off r=2 (OK): p50=455ns p95=472ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/nonemul tier=kprobe_empty r=2 (OK): p50=543ns p95=560ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50012 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/nonemul tier=kprobe_array r=2 (OK): p50=552ns p95=598ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/nonemul tier=kprobe_cgroup_hash r=2 (OK): p50=663ns p95=712ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50058 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] uno read/nonemul tier=kprobe_ringbuf r=2 (OK): p50=990ns p95=26161ns hits=50000 rb=50000/50000 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/callq   tier=kprobe_empty r=2 (OK): p50=553ns p95=572ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50012 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/callq   tier=kprobe_array r=2 (OK): p50=571ns p95=616ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/callq   tier=kprobe_cgroup_hash r=2 (OK): p50=665ns p95=721ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50054 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] uno read/callq   tier=kprobe_ringbuf r=2 (OK): p50=899ns p95=23212ns hits=50000 rb=50000/50000 drop=0
+[attribution] uno openat/nonemul tier=off r=2 (OK): p50=4459ns p95=7018ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/nonemul tier=kprobe_empty r=2 (OK): p50=4947ns p95=7842ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50073 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/nonemul tier=kprobe_array r=2 (OK): p50=4782ns p95=7177ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50079 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/nonemul tier=kprobe_cgroup_hash r=2 (OK): p50=5015ns p95=7812ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50213 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] uno openat/nonemul tier=kprobe_ringbuf r=2 (OK): p50=27702ns p95=39766ns hits=50000 rb=50000/50000 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/callq   tier=kprobe_empty r=2 (OK): p50=4591ns p95=7074ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50141 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/callq   tier=kprobe_array r=2 (OK): p50=4810ns p95=7410ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50145 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/callq   tier=kprobe_cgroup_hash r=2 (OK): p50=4979ns p95=7839ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50441 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] uno openat/callq   tier=kprobe_ringbuf r=2 (OK): p50=27912ns p95=47141ns hits=50000 rb=50000/50000 drop=0
+[attribution] uno read/nonemul tier=off r=3 (OK): p50=448ns p95=463ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/nonemul tier=kprobe_empty r=3 (OK): p50=553ns p95=601ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50012 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/nonemul tier=kprobe_array r=3 (OK): p50=554ns p95=571ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/nonemul tier=kprobe_cgroup_hash r=3 (OK): p50=669ns p95=711ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50056 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] uno read/nonemul tier=kprobe_ringbuf r=3 (OK): p50=897ns p95=23381ns hits=50000 rb=50000/50000 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/callq   tier=kprobe_empty r=3 (OK): p50=544ns p95=578ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50012 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/callq   tier=kprobe_array r=3 (OK): p50=552ns p95=583ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/callq   tier=kprobe_cgroup_hash r=3 (OK): p50=767ns p95=821ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50058 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] uno read/callq   tier=kprobe_ringbuf r=3 (OK): p50=1464ns p95=31138ns hits=50000 rb=50000/50000 drop=0
+[attribution] uno openat/nonemul tier=off r=3 (OK): p50=4754ns p95=7477ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/nonemul tier=kprobe_empty r=3 (OK): p50=4915ns p95=7509ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50075 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/nonemul tier=kprobe_array r=3 (OK): p50=4815ns p95=7620ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50073 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/nonemul tier=kprobe_cgroup_hash r=3 (OK): p50=4734ns p95=7342ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50213 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] uno openat/nonemul tier=kprobe_ringbuf r=3 (OK): p50=27321ns p95=39565ns hits=50000 rb=50000/50000 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/callq   tier=kprobe_empty r=3 (OK): p50=4808ns p95=7526ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50149 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/callq   tier=kprobe_array r=3 (OK): p50=4818ns p95=7487ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50141 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/callq   tier=kprobe_cgroup_hash r=3 (OK): p50=4756ns p95=7284ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50433 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] uno openat/callq   tier=kprobe_ringbuf r=3 (OK): p50=28540ns p95=42130ns hits=50000 rb=50000/50000 drop=0
+[attribution] uno read/nonemul tier=off r=4 (OK): p50=427ns p95=454ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/nonemul tier=kprobe_empty r=4 (OK): p50=553ns p95=590ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50012 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/nonemul tier=kprobe_array r=4 (OK): p50=547ns p95=588ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/nonemul tier=kprobe_cgroup_hash r=4 (OK): p50=674ns p95=728ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50054 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] uno read/nonemul tier=kprobe_ringbuf r=4 (OK): p50=891ns p95=23165ns hits=50000 rb=50000/50000 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/callq   tier=kprobe_empty r=4 (OK): p50=549ns p95=593ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50012 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/callq   tier=kprobe_array r=4 (OK): p50=546ns p95=570ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/callq   tier=kprobe_cgroup_hash r=4 (OK): p50=710ns p95=759ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50058 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] uno read/callq   tier=kprobe_ringbuf r=4 (OK): p50=903ns p95=23614ns hits=50000 rb=50000/50000 drop=0
+[attribution] uno openat/nonemul tier=off r=4 (OK): p50=4725ns p95=7541ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/nonemul tier=kprobe_empty r=4 (OK): p50=4559ns p95=7101ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50071 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/nonemul tier=kprobe_array r=4 (OK): p50=4610ns p95=7233ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50073 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/nonemul tier=kprobe_cgroup_hash r=4 (OK): p50=4876ns p95=7472ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50209 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] uno openat/nonemul tier=kprobe_ringbuf r=4 (OK): p50=27625ns p95=37515ns hits=50000 rb=50000/50000 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/callq   tier=kprobe_empty r=4 (OK): p50=4892ns p95=7739ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50141 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/callq   tier=kprobe_array r=4 (OK): p50=4762ns p95=7241ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50141 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/callq   tier=kprobe_cgroup_hash r=4 (OK): p50=4973ns p95=7444ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50417 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] uno openat/callq   tier=kprobe_ringbuf r=4 (OK): p50=27861ns p95=39616ns hits=50000 rb=50000/50000 drop=0
+[attribution] uno read/nonemul tier=off r=5 (OK): p50=434ns p95=445ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/nonemul tier=kprobe_empty r=5 (OK): p50=557ns p95=573ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50010 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/nonemul tier=kprobe_array r=5 (OK): p50=584ns p95=659ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/nonemul tier=kprobe_cgroup_hash r=5 (OK): p50=733ns p95=788ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50054 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] uno read/nonemul tier=kprobe_ringbuf r=5 (OK): p50=901ns p95=23443ns hits=50000 rb=50000/50000 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/callq   tier=kprobe_empty r=5 (OK): p50=553ns p95=584ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50012 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/callq   tier=kprobe_array r=5 (OK): p50=555ns p95=581ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50012 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno read/callq   tier=kprobe_cgroup_hash r=5 (OK): p50=663ns p95=712ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50056 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] uno read/callq   tier=kprobe_ringbuf r=5 (OK): p50=1374ns p95=26261ns hits=50000 rb=50000/50000 drop=0
+[attribution] uno openat/nonemul tier=off r=5 (OK): p50=4511ns p95=7011ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/nonemul tier=kprobe_empty r=5 (OK): p50=4762ns p95=7319ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50077 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/nonemul tier=kprobe_array r=5 (OK): p50=4935ns p95=7592ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50075 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/nonemul tier=kprobe_cgroup_hash r=5 (OK): p50=5014ns p95=7895ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50203 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] uno openat/nonemul tier=kprobe_ringbuf r=5 (OK): p50=27199ns p95=35482ns hits=50000 rb=50000/50000 drop=0
+[spectrum_loader] mode=kprobe_empty total=0 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/callq   tier=kprobe_empty r=5 (OK): p50=4854ns p95=7773ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_array total=50137 matched=0 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/callq   tier=kprobe_array r=5 (OK): p50=4599ns p95=7100ns hits=0 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_cgroup_hash total=50141 matched=50000 rb_sub=0 rb_drop=0 rb_cons=0
+[attribution] uno openat/callq   tier=kprobe_cgroup_hash r=5 (OK): p50=4721ns p95=7333ns hits=50000 rb=0/0 drop=0
+[spectrum_loader] mode=kprobe_ringbuf total=50433 matched=50000 rb_sub=50000 rb_drop=0 rb_cons=50000
+[attribution] uno openat/callq   tier=kprobe_ringbuf r=5 (OK): p50=27635ns p95=45307ns hits=50000 rb=50000/50000 drop=0
+=== Guest script exited with code 0 ===
+/sbin/virtualfp-init: line 41: poweroff: command not found
+[  254.254763] sysrq: Power Off
+[  254.256330] ACPI: PM: Preparing to enter system sleep state S5
+[  254.257821] reboot: Power down

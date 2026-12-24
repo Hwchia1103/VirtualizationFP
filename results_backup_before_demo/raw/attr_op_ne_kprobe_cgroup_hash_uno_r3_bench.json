@@ -1,0 +1,17 @@
+{
+  "label": "attr_op_ne_kprobe_cgroup_hash_r3",
+  "syscall": "openat",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 362946842,
+  "mean_ns": 6250.96,
+  "min_ns": 4359,
+  "p50_ns": 4734,
+  "p95_ns": 7342,
+  "p99_ns": 16104,
+  "max_ns": 11117591
+}

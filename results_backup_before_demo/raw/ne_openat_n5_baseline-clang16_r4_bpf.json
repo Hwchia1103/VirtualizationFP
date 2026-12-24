@@ -1,0 +1,49 @@
+{
+  "mode": "kprobe_cgroup_hash",
+  "symbol": "do_sys_openat2",
+  "offset": "0x8e",
+  "num_probes": 5,
+  "nr_cpus": 2,
+  "kprobe_list": "ffffffff8136ed3e  k  do_sys_openat2+0x8e    ",
+  "probes": [
+    {
+      "symbol": "do_sys_openat2",
+      "offset": "0x8e",
+      "kprobe_list": "ffffffff8136ed3e  k  do_sys_openat2+0x8e    "
+    },
+    {
+      "symbol": "build_open_flags",
+      "offset": "0x39",
+      "kprobe_list": "ffffffff8136e859  k  build_open_flags+0x39    "
+    },
+    {
+      "symbol": "build_open_flags",
+      "offset": "0xde",
+      "kprobe_list": "ffffffff8136e8fe  k  build_open_flags+0xde    "
+    },
+    {
+      "symbol": "alloc_fd",
+      "offset": "0x13e",
+      "kprobe_list": "ffffffff8139dfee  k  alloc_fd+0x13e    "
+    },
+    {
+      "symbol": "alloc_fd",
+      "offset": "0x158",
+      "kprobe_list": "ffffffff8139e008  k  alloc_fd+0x158    "
+    }
+  ],
+  "global_total_hits": 250469,
+  "global_matched_hits": 250000,
+  "ringbuf_submitted": 0,
+  "ringbuf_dropped": 0,
+  "ringbuf_consumed": 0,
+  "targets": [
+    {
+      "label": "worker",
+      "pid": 8002,
+      "cgroup_path": "/sys/fs/cgroup/docker/9bfe70a9c627289d2e9b688a695700040d5ec4b9973b0eaa531f40243791df0e",
+      "cgroup_id": 2616,
+      "bpf_hits": 250000
+    }
+  ]
+}

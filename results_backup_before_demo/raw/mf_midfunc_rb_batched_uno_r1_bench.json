@@ -1,0 +1,12 @@
+{
+  "label": "midfunc_rb_batched_r1",
+  "mode": "rcu",
+  "path": "/bench/fast_target",
+  "total_calls": 30000,
+  "ok_calls": 30000,
+  "fail_calls": 0,
+  "batch_ns": 250267043,
+  "mean_ns": 7238.73,
+  "p50_ns": 5741,
+  "p95_ns": 8195
+}

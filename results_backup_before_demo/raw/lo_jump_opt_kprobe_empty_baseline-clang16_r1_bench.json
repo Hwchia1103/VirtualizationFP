@@ -1,0 +1,17 @@
+{
+  "label": "lo_jump_opt_kprobe_empty_r1",
+  "syscall": "read",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 26045454,
+  "mean_ns": 499.37,
+  "min_ns": 440,
+  "p50_ns": 469,
+  "p95_ns": 515,
+  "p99_ns": 565,
+  "max_ns": 100992
+}

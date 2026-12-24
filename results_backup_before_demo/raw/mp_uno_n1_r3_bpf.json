@@ -1,0 +1,25 @@
+{
+  "symbol": "do_filp_open",
+  "offset": "0xb0",
+  "num_probes": 1,
+  "nr_cpus": 2,
+  "kprobe_list": "ffffffff814cbd00  k  do_filp_open+0xb0    [OPTIMIZED]",
+  "probes": [
+    {
+      "symbol": "do_filp_open",
+      "offset": "0xb0",
+      "kprobe_list": "ffffffff814cbd00  k  do_filp_open+0xb0    [OPTIMIZED]"
+    }
+  ],
+  "global_total_hits": 50153,
+  "global_matched_hits": 50000,
+  "targets": [
+    {
+      "label": "mp",
+      "pid": 2086,
+      "cgroup_path": "/sys/fs/cgroup/docker/f81a45d5d7789e587a2974a444c4ba93ac399f205446c21888c95e817ff19a57",
+      "cgroup_id": 610,
+      "bpf_hits": 50000
+    }
+  ]
+}

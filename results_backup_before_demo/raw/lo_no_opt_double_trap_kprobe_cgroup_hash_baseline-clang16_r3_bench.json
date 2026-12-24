@@ -1,0 +1,17 @@
+{
+  "label": "lo_no_opt_double_trap_kprobe_cgroup_hash_r3",
+  "syscall": "read",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 44830386,
+  "mean_ns": 874.21,
+  "min_ns": 803,
+  "p50_ns": 838,
+  "p95_ns": 873,
+  "p99_ns": 1033,
+  "max_ns": 47794
+}

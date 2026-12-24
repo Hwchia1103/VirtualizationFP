@@ -1,0 +1,9 @@
+{
+  "mode": "attack",
+  "benign_opens": 0,
+  "attack_actions": 5,
+  "connect_8888_ok": true,
+  "connect_8888_errno": 0,
+  "connect_9999_ok": false,
+  "connect_9999_errno": 1
+}

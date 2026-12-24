@@ -1,0 +1,31 @@
+{
+  "accelerator": "kvm",
+  "qemu_config": {
+    "smp": 2,
+    "memory_mb": 2048,
+    "cpu": "host"
+  },
+  "paper_table4_reference_baremetal": {
+    "baseline_cycles": 6235,
+    "uno_cycles": 612,
+    "ratio": 10.19,
+    "note": "Reference values from USENIX ATC '24 paper Table 4 (bare metal), kept separate from QEMU/KVM measurements"
+  },
+  "reproduced_qemu_kvm": {
+    "baseline": {
+      "probe_site": "kprobe_bench_test_func+0x33",
+      "kprobes_list": "ffffffff8106b643  k  kprobe_bench_test_func+0x33",
+      "runs_cycles": [1062, 1122, 1027],
+      "median_cycles": 1062,
+      "log_file": "results/microbench_baseline.log"
+    },
+    "uno": {
+      "probe_site": "kprobe_bench_test_func+0x3d",
+      "kprobes_list": "ffffffff8108f34d  k  kprobe_bench_test_func+0x3d    [OPTIMIZED]",
+      "runs_cycles": [69, 69, 70],
+      "median_cycles": 69,
+      "log_file": "results/microbench_uno.log"
+    },
+    "speedup_ratio": 15.39
+  }
+}

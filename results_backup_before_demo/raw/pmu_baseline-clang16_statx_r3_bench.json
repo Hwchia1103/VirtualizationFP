@@ -1,0 +1,17 @@
+{
+  "label": "pmu_statx_r3",
+  "syscall": "statx",
+  "path": "/bench/pmu_target",
+  "cpu": 1,
+  "warmup": 1000,
+  "total_calls": 20000,
+  "ok_calls": 20000,
+  "fail_calls": 0,
+  "batch_ns": 3742364002,
+  "mean_ns": 187039.53,
+  "min_ns": 167453,
+  "p50_ns": 179878,
+  "p95_ns": 218764,
+  "p99_ns": 269308,
+  "max_ns": 4197011
+}

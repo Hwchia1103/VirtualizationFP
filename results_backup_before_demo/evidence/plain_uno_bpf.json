@@ -1,0 +1,17 @@
+{
+  "symbol": "do_filp_open",
+  "offset": "0xb0",
+  "nr_cpus": 2,
+  "kprobe_list": "ffffffff814cbd00  k  do_filp_open+0xb0    [OPTIMIZED]",
+  "global_total_hits": 5039,
+  "global_matched_hits": 5000,
+  "targets": [
+    {
+      "label": "plain",
+      "pid": 84,
+      "cgroup_path": "/sys/fs/cgroup/",
+      "cgroup_id": 1,
+      "bpf_hits": 5000
+    }
+  ]
+}

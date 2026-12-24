@@ -1,0 +1,32 @@
+{
+  "symbol": "do_filp_open",
+  "offset": "0xb0",
+  "num_probes": 1,
+  "nr_cpus": 2,
+  "kprobe_list": "ffffffff814cbd00  k  do_filp_open+0xb0    [OPTIMIZED]",
+  "probes": [
+    {
+      "symbol": "do_filp_open",
+      "offset": "0xb0",
+      "kprobe_list": "ffffffff814cbd00  k  do_filp_open+0xb0    [OPTIMIZED]"
+    }
+  ],
+  "global_total_hits": 100155,
+  "global_matched_hits": 100000,
+  "targets": [
+    {
+      "label": "c1",
+      "pid": 915,
+      "cgroup_path": "/sys/fs/cgroup/docker/548c9c5f62410c56bf841537ccc3e45746fbd3be9dbc85b228c13aa9d2740eb8",
+      "cgroup_id": 315,
+      "bpf_hits": 50000
+    },
+    {
+      "label": "c2",
+      "pid": 981,
+      "cgroup_path": "/sys/fs/cgroup/docker/14a2a126c082d9fa61baf2bf2c730575010c2817eba53aece184b508f828338d",
+      "cgroup_id": 374,
+      "bpf_hits": 50000
+    }
+  ]
+}

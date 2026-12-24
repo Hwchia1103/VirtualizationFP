@@ -2,11 +2,11 @@
   "label": "rcu_fast",
   "mode": "rcu",
   "path": "/bench/fast_target",
-  "total_calls": 10000,
-  "ok_calls": 10000,
+  "total_calls": 1000,
+  "ok_calls": 1000,
   "fail_calls": 0,
-  "batch_ns": 121043515,
-  "mean_ns": 11025.12,
-  "p50_ns": 6077,
-  "p95_ns": 8817
+  "batch_ns": 8876676,
+  "mean_ns": 7611.23,
+  "p50_ns": 5888,
+  "p95_ns": 8783
 }

@@ -1,0 +1,17 @@
+{
+  "label": "pmu_openat_r3",
+  "syscall": "openat",
+  "path": "/bench/pmu_target",
+  "cpu": 1,
+  "warmup": 1000,
+  "total_calls": 20000,
+  "ok_calls": 20000,
+  "fail_calls": 0,
+  "batch_ns": 3821341220,
+  "mean_ns": 189545.60,
+  "min_ns": 170402,
+  "p50_ns": 179394,
+  "p95_ns": 226649,
+  "p99_ns": 294612,
+  "max_ns": 2347400
+}

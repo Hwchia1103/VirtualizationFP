@@ -1,0 +1,17 @@
+{
+  "label": "ne_read_n3_r3",
+  "syscall": "read",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 59952230,
+  "mean_ns": 1178.38,
+  "min_ns": 1059,
+  "p50_ns": 1130,
+  "p95_ns": 1205,
+  "p99_ns": 1290,
+  "max_ns": 89715
+}

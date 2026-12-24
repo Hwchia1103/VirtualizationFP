@@ -1,0 +1,17 @@
+{
+  "label": "sp_op_kprobe_entry_r4",
+  "syscall": "openat",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 383658957,
+  "mean_ns": 6618.56,
+  "min_ns": 4444,
+  "p50_ns": 4869,
+  "p95_ns": 8040,
+  "p99_ns": 16780,
+  "max_ns": 12077824
+}

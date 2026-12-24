@@ -1,0 +1,17 @@
+{
+  "label": "attr_rd_ne_kprobe_ringbuf_r5",
+  "syscall": "read",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 470017903,
+  "mean_ns": 9367.05,
+  "min_ns": 871,
+  "p50_ns": 961,
+  "p95_ns": 28057,
+  "p99_ns": 42366,
+  "max_ns": 465956
+}

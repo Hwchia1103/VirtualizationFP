@@ -5,8 +5,8 @@
   "total_calls": 1000,
   "ok_calls": 1000,
   "fail_calls": 0,
-  "batch_ns": 24199816,
-  "mean_ns": 23145.08,
-  "p50_ns": 27576,
-  "p95_ns": 40101
+  "batch_ns": 25351903,
+  "mean_ns": 24292.48,
+  "p50_ns": 27357,
+  "p95_ns": 38826
 }

@@ -1,0 +1,17 @@
+{
+  "label": "attr_rd_ne_kprobe_empty_r4",
+  "syscall": "read",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 30102022,
+  "mean_ns": 580.95,
+  "min_ns": 525,
+  "p50_ns": 553,
+  "p95_ns": 590,
+  "p99_ns": 619,
+  "max_ns": 153650
+}

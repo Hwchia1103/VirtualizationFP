@@ -1,0 +1,406 @@
+[run_guest] Using accelerator: KVM (-cpu host, smp=2, mem=2048M)
+[    0.000000] Linux version 6.3.6 (root@f1cd26e07c0d) (clang version 16.0.5, LLD 16.0.5) #1 SMP Tue Dec  1 10:12:57 UTC 2026
+[    0.000000] Command line: root=/dev/vda rw rootwait console=ttyS0,115200 nokaslr init=/sbin/virtualfp-init virtualfp_cmd=/work/build/task_stage4_uno.sh
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x020: 'AVX-512 opmask'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x040: 'AVX-512 Hi256'
+[    0.000000] x86/fpu: Supporting XSAVE feature 0x080: 'AVX-512 ZMM_Hi256'
+[    0.000000] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.000000] x86/fpu: xstate_offset[5]:  832, xstate_sizes[5]:   64
+[    0.000000] x86/fpu: xstate_offset[6]:  896, xstate_sizes[6]:  512
+[    0.000000] x86/fpu: xstate_offset[7]: 1408, xstate_sizes[7]: 1024
+[    0.000000] x86/fpu: Enabled xstate features 0xe7, context size is 2432 bytes, using 'compacted' format.
+[    0.000000] signal: max sigframe size: 3632
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000007ffdcfff] usable
+[    0.000000] BIOS-e820: [mem 0x000000007ffdd000-0x000000007fffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000feffc000-0x00000000feffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] SMBIOS 3.0.0 present.
+[    0.000000] DMI: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000001] kvm-clock: using sched offset of 156243601 cycles
+[    0.000003] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000007] tsc: Detected 2303.998 MHz processor
+[    0.000339] last_pfn = 0x7ffdd max_arch_pfn = 0x400000000
+[    0.000488] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.005762] found SMP MP-table at [mem 0x000f5460-0x000f546f]
+[    0.005884] Using GB pages for direct mapping
+[    0.006174] ACPI: Early table checksum verification disabled
+[    0.006200] ACPI: RSDP 0x00000000000F5270 000014 (v00 BOCHS )
+[    0.006224] ACPI: RSDT 0x000000007FFE1C96 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.006229] ACPI: FACP 0x000000007FFE1B42 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.006234] ACPI: DSDT 0x000000007FFE0040 001B02 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.006238] ACPI: FACS 0x000000007FFE0000 000040
+[    0.006241] ACPI: APIC 0x000000007FFE1BB6 000080 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.006244] ACPI: HPET 0x000000007FFE1C36 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.006247] ACPI: WAET 0x000000007FFE1C6E 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.006249] ACPI: Reserving FACP table memory at [mem 0x7ffe1b42-0x7ffe1bb5]
+[    0.006251] ACPI: Reserving DSDT table memory at [mem 0x7ffe0040-0x7ffe1b41]
+[    0.006252] ACPI: Reserving FACS table memory at [mem 0x7ffe0000-0x7ffe003f]
+[    0.006252] ACPI: Reserving APIC table memory at [mem 0x7ffe1bb6-0x7ffe1c35]
+[    0.006253] ACPI: Reserving HPET table memory at [mem 0x7ffe1c36-0x7ffe1c6d]
+[    0.006254] ACPI: Reserving WAET table memory at [mem 0x7ffe1c6e-0x7ffe1c95]
+[    0.006934] No NUMA configuration found
+[    0.006935] Faking a node at [mem 0x0000000000000000-0x000000007ffdcfff]
+[    0.006938] NODE_DATA(0) allocated [mem 0x7ffd9000-0x7ffdcfff]
+[    0.011025] Zone ranges:
+[    0.011029]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.011033]   DMA32    [mem 0x0000000001000000-0x000000007ffdcfff]
+[    0.011035]   Normal   empty
+[    0.011036] Movable zone start for each node
+[    0.011037] Early memory node ranges
+[    0.011038]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.011039]   node   0: [mem 0x0000000000100000-0x000000007ffdcfff]
+[    0.011041] Initmem setup node 0 [mem 0x0000000000001000-0x000000007ffdcfff]
+[    0.011045] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.011066] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.013474] On node 0, zone DMA32: 35 pages in unavailable ranges
+[    0.014563] ACPI: PM-Timer IO Port: 0x608
+[    0.014573] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    0.014680] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.014683] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.014685] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    0.014686] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    0.014687] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    0.014688] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    0.014692] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.014693] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    0.014700] TSC deadline timer available
+[    0.014709] smpboot: Allowing 2 CPUs, 0 hotplug CPUs
+[    0.014756] kvm-guest: KVM setup pv remote TLB flush
+[    0.014771] kvm-guest: setup PV sched yield
+[    0.014782] [mem 0x80000000-0xfeffbfff] available for PCI devices
+[    0.014783] Booting paravirtualized kernel on KVM
+[    0.014786] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.019722] setup_percpu: NR_CPUS:64 nr_cpumask_bits:2 nr_cpu_ids:2 nr_node_ids:1
+[    0.020086] percpu: Embedded 56 pages/cpu s188896 r8192 d32288 u1048576
+[    0.020175] Fallback order for Node 0: 0 
+[    0.020194] Built 1 zonelists, mobility grouping on.  Total pages: 515805
+[    0.020196] Policy zone: DMA32
+[    0.020198] Kernel command line: root=/dev/vda rw rootwait console=ttyS0,115200 nokaslr init=/sbin/virtualfp-init virtualfp_cmd=/work/build/task_stage4_uno.sh
+[    0.020223] Unknown kernel command line parameters "virtualfp_cmd=/work/build/task_stage4_uno.sh", will be passed to user space.
+[    0.020262] random: crng init done
+[    0.020585] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.020663] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.020769] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.020771] stackdepot: allocating hash table via alloc_large_system_hash
+[    0.020954] stackdepot hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.025015] Memory: 2003024K/2096620K available (20480K kernel code, 2522K rwdata, 8504K rodata, 2704K init, 15240K bss, 93340K reserved, 0K cma-reserved)
+[    0.025171] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.025242] ftrace: allocating 36821 entries in 144 pages
+[    0.025384] ftrace: allocated 144 pages with 2 groups
+[    0.025683] Running RCU self tests
+[    0.025684] Running RCU synchronous self tests
+[    0.025690] rcu: Hierarchical RCU implementation.
+[    0.025691] rcu: 	RCU event tracing is enabled.
+[    0.025691] rcu: 	RCU lockdep checking is enabled.
+[    0.025692] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=2.
+[    0.025693] 	Rude variant of Tasks RCU enabled.
+[    0.025694] 	Tracing variant of Tasks RCU enabled.
+[    0.025694] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.025695] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.025708] Running RCU synchronous self tests
+[    0.029893] NR_IRQS: 4352, nr_irqs: 440, preallocated irqs: 16
+[    0.030174] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.030484] Console: colour *CGA 80x25
+[    0.030572] printk: console [ttyS0] enabled
+[    0.179802] Lock dependency validator: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar
+[    0.181479] ... MAX_LOCKDEP_SUBCLASSES:  8
+[    0.182311] ... MAX_LOCK_DEPTH:          48
+[    0.183221] ... MAX_LOCKDEP_KEYS:        8192
+[    0.184133] ... CLASSHASH_SIZE:          4096
+[    0.185100] ... MAX_LOCKDEP_ENTRIES:     32768
+[    0.186073] ... MAX_LOCKDEP_CHAINS:      65536
+[    0.187064] ... CHAINHASH_SIZE:          32768
+[    0.188083]  memory used by lock dependency info: 6365 kB
+[    0.189258]  memory used for stack traces: 4224 kB
+[    0.190320]  per task-struct memory footprint: 1920 bytes
+[    0.191843] ACPI: Core revision 20221020
+[    0.193050] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+[    0.195247] APIC: Switch to symmetric I/O mode setup
+[    0.196511] kvm-guest: setup PV IPIs
+[    0.200347] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.201843] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2135f5e6f15, max_idle_ns: 440795231538 ns
+[    0.204358] Calibrating delay loop (skipped) preset value.. 4607.99 BogoMIPS (lpj=2303998)
+[    0.205346] pid_max: default: 32768 minimum: 301
+[    0.206491] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.207353] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.210081] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.210469] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.211345] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.212366] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.213360] Spectre V2 : Mitigation: Enhanced / Automatic IBRS
+[    0.214345] Spectre V2 : Spectre v2 / SpectreRSB mitigation: Filling RSB on context switch
+[    0.215356] Spectre V2 : Spectre v2 / PBRSB-eIBRS: Retire a single CALL on VMEXIT
+[    0.216357] RETBleed: Mitigation: Enhanced IBRS
+[    0.217365] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[    0.218396] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[    0.238144] Freeing SMP alternatives memory: 40K
+[    0.238447] Running RCU synchronous self tests
+[    0.239353] Running RCU synchronous self tests
+[    0.240813] smpboot: CPU0: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz (family: 0x6, model: 0x8d, stepping: 0x1)
+[    0.242108] cblist_init_generic: Setting adjustable number of callback queues.
+[    0.242354] cblist_init_generic: Setting shift to 1 and lim to 1.
+[    0.243461] cblist_init_generic: Setting shift to 1 and lim to 1.
+[    0.244513] Running RCU-tasks wait API self tests
+[    0.245814] Performance Events: Icelake events, full-width counters, Intel PMU driver.
+[    0.246407] ... version:                2
+[    0.247360] ... bit width:              48
+[    0.248353] ... generic registers:      8
+[    0.249351] ... value mask:             0000ffffffffffff
+[    0.250350] ... max period:             00007fffffffffff
+[    0.251350] ... fixed-purpose events:   3
+[    0.252350] ... event mask:             00000007000000ff
+[    0.253775] rcu: Hierarchical SRCU implementation.
+[    0.254351] rcu: 	Max phase no-delay instances is 400.
+[    0.255915] smp: Bringing up secondary CPUs ...
+[    0.256840] x86: Booting SMP configuration:
+[    0.257364] .... node  #0, CPUs:      #1
+[    0.259550] smp: Brought up 1 node, 2 CPUs
+[    0.261353] smpboot: Max logical packages: 1
+[    0.262350] smpboot: Total of 2 processors activated (9215.99 BogoMIPS)
+[    0.268875] Callback from call_rcu_tasks_trace() invoked.
+[    0.270586] devtmpfs: initialized
+[    0.271856] Running RCU synchronous self tests
+[    0.272378] Running RCU synchronous self tests
+[    0.273384] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.274359] futex hash table entries: 512 (order: 4, 65536 bytes, linear)
+[    0.275974] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.276696] audit: initializing netlink subsys (disabled)
+[    0.277552] thermal_sys: Registered thermal governor 'step_wise'
+[    0.277554] thermal_sys: Registered thermal governor 'user_space'
+[    0.277541] audit: type=2000 audit(1796120631.312:1): state=initialized audit_enabled=0 res=1
+[    0.282520] cpuidle: using governor menu
+[    0.284042] PCI: Using configuration type 1 for base access
+[    0.284547] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.297627] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.299398] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.320042] raid6: avx512x4 gen() 49716 MB/s
+[    0.338349] raid6: avx512x2 gen() 56348 MB/s
+[    0.356108] raid6: avx512x1 gen() 50816 MB/s
+[    0.374100] raid6: avx2x4   gen() 35434 MB/s
+[    0.391472] raid6: avx2x2   gen() 37841 MB/s
+[    0.409358] raid6: avx2x1   gen() 29743 MB/s
+[    0.410342] raid6: using algorithm avx512x2 gen() 56348 MB/s
+[    0.429113] raid6: .... xor() 32619 MB/s, rmw enabled
+[    0.430353] raid6: using avx512x2 recovery algorithm
+[    0.431411] Callback from call_rcu_tasks_rude() invoked.
+[    0.431721] ACPI: Added _OSI(Module Device)
+[    0.433351] ACPI: Added _OSI(Processor Device)
+[    0.434360] ACPI: Added _OSI(3.0 _SCP Extensions)
+[    0.435359] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.439857] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.445724] ACPI: Interpreter enabled
+[    0.446453] ACPI: PM: (supports S0 S5)
+[    0.447633] ACPI: Using IOAPIC for interrupt routing
+[    0.448571] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    0.449350] PCI: Using E820 reservations for host bridge windows
+[    0.450682] ACPI: Enabled 2 GPEs in block 00 to 0F
+[    0.463389] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    0.464372] acpi PNP0A03:00: _OSC: OS supports [ASPM ClockPM Segments MSI HPX-Type3]
+[    0.465351] acpi PNP0A03:00: _OSC: not requesting OS control; OS requires [ExtendedConfig ASPM ClockPM MSI]
+[    0.466704] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    0.467846] PCI host bridge to bus 0000:00
+[    0.468353] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    0.469351] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    0.470350] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    0.471350] pci_bus 0000:00: root bus resource [mem 0x80000000-0xfebfffff window]
+[    0.472350] pci_bus 0000:00: root bus resource [mem 0x100000000-0x17fffffff window]
+[    0.473351] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.474508] pci 0000:00:00.0: [8086:1237] type 00 class 0x060000
+[    0.476464] pci 0000:00:01.0: [8086:7000] type 00 class 0x060100
+[    0.478729] pci 0000:00:01.1: [8086:7010] type 00 class 0x010180
+[    0.481534] pci 0000:00:01.1: reg 0x20: [io  0xc0e0-0xc0ef]
+[    0.483416] pci 0000:00:01.1: legacy IDE quirk: reg 0x10: [io  0x01f0-0x01f7]
+[    0.484350] pci 0000:00:01.1: legacy IDE quirk: reg 0x14: [io  0x03f6]
+[    0.485349] pci 0000:00:01.1: legacy IDE quirk: reg 0x18: [io  0x0170-0x0177]
+[    0.486348] pci 0000:00:01.1: legacy IDE quirk: reg 0x1c: [io  0x0376]
+[    0.487930] pci 0000:00:01.3: [8086:7113] type 00 class 0x068000
+[    0.489417] pci 0000:00:01.3: quirk: [io  0x0600-0x063f] claimed by PIIX4 ACPI
+[    0.490366] pci 0000:00:01.3: quirk: [io  0x0700-0x070f] claimed by PIIX4 SMB
+[    0.492062] pci 0000:00:02.0: [1af4:1005] type 00 class 0x00ff00
+[    0.493029] pci 0000:00:02.0: reg 0x10: [io  0xc080-0xc09f]
+[    0.494092] pci 0000:00:02.0: reg 0x14: [mem 0xfeb80000-0xfeb80fff]
+[    0.497691] pci 0000:00:02.0: reg 0x20: [mem 0xfebf0000-0xfebf3fff 64bit pref]
+[    0.503380] pci 0000:00:03.0: [1af4:1009] type 00 class 0x000200
+[    0.505032] pci 0000:00:03.0: reg 0x10: [io  0xc0a0-0xc0bf]
+[    0.505928] pci 0000:00:03.0: reg 0x14: [mem 0xfeb81000-0xfeb81fff]
+[    0.508358] pci 0000:00:03.0: reg 0x20: [mem 0xfebf4000-0xfebf7fff 64bit pref]
+[    0.514621] pci 0000:00:04.0: [1af4:1000] type 00 class 0x020000
+[    0.516002] pci 0000:00:04.0: reg 0x10: [io  0xc0c0-0xc0df]
+[    0.516857] pci 0000:00:04.0: reg 0x14: [mem 0xfeb82000-0xfeb82fff]
+[    0.520154] pci 0000:00:04.0: reg 0x20: [mem 0xfebf8000-0xfebfbfff 64bit pref]
+[    0.522350] pci 0000:00:04.0: reg 0x30: [mem 0xfeb00000-0xfeb7ffff pref]
+[    0.527602] pci 0000:00:05.0: [1af4:1001] type 00 class 0x010000
+[    0.529351] pci 0000:00:05.0: reg 0x10: [io  0xc000-0xc07f]
+[    0.531619] pci 0000:00:05.0: reg 0x14: [mem 0xfeb83000-0xfeb83fff]
+[    0.535909] pci 0000:00:05.0: reg 0x20: [mem 0xfebfc000-0xfebfffff 64bit pref]
+[    0.542897] ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+[    0.543693] ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+[    0.544635] ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+[    0.545635] ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+[    0.546467] ACPI: PCI: Interrupt link LNKS configured for IRQ 9
+[    0.549073] SCSI subsystem initialized
+[    0.550391] pps_core: LinuxPPS API ver. 1 registered
+[    0.551353] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.553972] PCI: Using ACPI for IRQ routing
+[    0.557657] vgaarb: loaded
+[    0.558342] hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0
+[    0.559360] hpet0: 3 comparators, 64-bit 100.000000 MHz counter
+[    0.565557] clocksource: Switched to clocksource kvm-clock
+[    0.568872] VFS: Disk quotas dquot_6.6.0
+[    0.569926] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.571839] pnp: PnP ACPI init
+[    0.573691] pnp: PnP ACPI: found 5 devices
+[    0.582000] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    0.584280] NET: Registered PF_INET protocol family
+[    0.585736] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.588672] tcp_listen_portaddr_hash hash table entries: 1024 (order: 4, 73728 bytes, linear)
+[    0.591312] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.593612] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.595570] TCP bind hash table entries: 16384 (order: 9, 2359296 bytes, linear)
+[    0.598106] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.599833] UDP hash table entries: 1024 (order: 5, 163840 bytes, linear)
+[    0.601507] UDP-Lite hash table entries: 1024 (order: 5, 163840 bytes, linear)
+[    0.603334] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.605215] pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+[    0.606675] pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+[    0.608171] pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+[    0.609776] pci_bus 0000:00: resource 7 [mem 0x80000000-0xfebfffff window]
+[    0.611378] pci_bus 0000:00: resource 8 [mem 0x100000000-0x17fffffff window]
+[    0.613198] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[    0.614573] pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+[    0.616151] PCI: CLS 0 bytes, default 64
+[    0.617703] RAPL PMU: API unit is 2^-32 Joules, 0 fixed counters, 10737418240 ms ovfl timer
+[    0.620086] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2135f5e6f15, max_idle_ns: 440795231538 ns
+[    0.627080] Initialise system trusted keyrings
+[    0.629256] workingset: timestamp_bits=40 max_order=19 bucket_order=0
+[    0.631616] 9p: Installing v9fs 9p2000 file system support
+[    0.638691] xor: automatically using best checksumming function   avx       
+[    0.640524] Key type asymmetric registered
+[    0.641511] Asymmetric key parser 'x509' registered
+[    0.642672] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 252)
+[    0.644286] io scheduler mq-deadline registered
+[    0.645294] io scheduler kyber registered
+[    0.646704] input: Power Button as /devices/LNXSYSTM:00/LNXPWRBN:00/input/input0
+[    0.648407] ACPI: button: Power Button [PWRF]
+[    0.852599] ACPI: \_SB_.LNKB: Enabled at IRQ 10
+[    1.048770] ACPI: \_SB_.LNKC: Enabled at IRQ 11
+[    1.245482] ACPI: \_SB_.LNKD: Enabled at IRQ 11
+[    1.442316] ACPI: \_SB_.LNKA: Enabled at IRQ 10
+[    1.446384] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    1.451433] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    1.455661] Non-volatile memory driver v1.3
+[    1.462760] loop: module loaded
+[    1.464573] virtio_blk virtio3: 2/0/0 default/read/poll queues
+[    1.469223] virtio_blk virtio3: [vda] 5120000 512-byte logical blocks (2.62 GB/2.44 GiB)
+[    1.475345] scsi host0: ata_piix
+[    1.476589] scsi host1: ata_piix
+[    1.477415] ata1: PATA max MWDMA2 cmd 0x1f0 ctl 0x3f6 bmdma 0xc0e0 irq 14
+[    1.479039] ata2: PATA max MWDMA2 cmd 0x170 ctl 0x376 bmdma 0xc0e8 irq 15
+[    1.486089] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    1.489468] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    1.490771] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    1.493231] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+[    1.493328] rtc_cmos 00:04: RTC can wake from S4
+[    1.499138] rtc_cmos 00:04: registered as rtc0
+[    1.500800] rtc_cmos 00:04: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+[    1.503493] intel_pstate: CPU model not supported
+[    1.507822] hid: raw HID events driver (C) Jiri Kosina
+[    1.519265] Initializing XFRM netlink socket
+[    1.520415] NET: Registered PF_INET6 protocol family
+[    1.522689] Segment Routing with IPv6
+[    1.523680] In-situ OAM (IOAM) with IPv6
+[    1.524798] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    1.526598] NET: Registered PF_PACKET protocol family
+[    1.528022] 9pnet: Installing 9P2000 support
+[    1.532179] IPI shorthand broadcast: enabled
+[    1.537676] sched_clock: Marking stable (1367013047, 170155804)->(1620743151, -83574300)
+[    1.540023] registered taskstats version 1
+[    1.541924] Loading compiled-in X.509 certificates
+[    1.550238] kmemleak: Kernel memory leak detector initialized (mem pool available: 15740)
+[    1.550285] kmemleak: Automatic memory scanning thread started
+[    1.553284] Btrfs loaded, crc32c=crc32c-generic, zoned=no, fsverity=no
+[    1.556610] printk: console [netcon0] enabled
+[    1.557753] netconsole: network logging started
+[    1.560104] KTAP version 1
+[    1.561171] 1..1
+[    1.561727]     KTAP version 1
+[    1.562426]     # Subtest: kprobes_test
+[    1.563451]     1..7
+[    1.567113]     ok 1 test_kprobe
+[    1.567268] kunit_try_catch (51) used greatest stack depth: 13728 bytes left
+[    1.570510]     ok 2 test_kprobes
+[    1.571014]     ok 3 test_kprobe_missed
+[    1.572646]     ok 4 test_kretprobe
+[    1.574753]     ok 5 test_kretprobes
+[    1.577220]     ok 6 test_stacktrace_on_kretprobe
+[    1.579253]     ok 7 test_stacktrace_on_nested_kretprobe
+[    1.580606] # kprobes_test: pass:7 fail:0 skip:0 total:7
+[    1.581855] # Totals: pass:7 fail:0 skip:0 total:7
+[    1.583124] ok 1 kprobes_test
+[    2.133145] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input3
+[    2.144796] EXT4-fs (vda): mounted filesystem d58b9554-f77a-4fee-80db-ebc5fc9d8c06 with ordered data mode. Quota mode: none.
+[    2.146663] VFS: Mounted root (ext4 filesystem) on device 254:0.
+[    2.148068] devtmpfs: mounted
+[    2.159307] Freeing unused kernel image (initmem) memory: 2704K
+[    2.165580] Write protecting the kernel read-only data: 30720k
+[    2.167638] Freeing unused kernel image (rodata/data gap) memory: 1736K
+[    2.178071] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    2.179265] Run /sbin/virtualfp-init as init process
+[    2.208594] mount (62) used greatest stack depth: 12712 bytes left
+mount: /dev: devtmpfs already mounted on /dev.
+       dmesg(1) may have more information after failed mount system call.
+[    2.281086] ip (75) used greatest stack depth: 11320 bytes left
+[    2.284668] 9pnet: Limiting 'msize' to 512000 as this is the maximum supported by transport virtio
+=== Running guest script: /work/build/task_stage4_uno.sh ===
+[guest] Starting containerd and dockerd (cgroupfs on cgroup v2, overlay2 on ext4)...
+[guest] Loading offline benchmark image /work/guest/virtualfp-bench.tar...
+
+[1A[2K7f74ca728556: Loading layer [>                                                  ]  32.77kB/2.211MB[1B[1A[2K7f74ca728556: Loading layer [========================>                          ]  1.081MB/2.211MB[1B[1A[2K7f74ca728556: Loading layer [==================================================>]  2.211MB/2.211MB[1B
+[1A[2K234f6e819cf9: Loading layer [====>                                              ]  32.77kB/374.3kB[1B[1A[2K234f6e819cf9: Loading layer [==================================================>]  374.3kB/374.3kB[1B[1A[2K234f6e819cf9: Loading layer [==================================================>]  374.3kB/374.3kB[1BLoaded image: virtualfp-bench:latest
+=== [Stage 4] Formal latency benchmark: kernel=uno (B0/B1), rounds=10, iters=50000, cpu=1 ===
+[    4.319368] syscall_bench (352) used greatest stack depth: 11280 bytes left
+[Stage 4] B0 round 1 (OK): p50=5356ns p95=8762ns mean=7254.07ns ok=50000 bpf_hits=0
+[trace_loader] B1_r1 (pid=500, cgid=138): bpf_hits=50000
+[Stage 4] B1 round 1 (OK): p50=5187ns p95=8188ns mean=7180.15ns ok=50000 bpf_hits=50000
+[trace_loader] B1_r2 (pid=704, cgid=197): bpf_hits=50000
+[Stage 4] B1 round 2 (OK): p50=5456ns p95=8690ns mean=7258.83ns ok=50000 bpf_hits=50000
+[Stage 4] B0 round 2 (OK): p50=4814ns p95=7960ns mean=6816.28ns ok=50000 bpf_hits=0
+[Stage 4] B0 round 3 (OK): p50=5045ns p95=8183ns mean=6978.86ns ok=50000 bpf_hits=0
+[trace_loader] B1_r3 (pid=1202, cgid=374): bpf_hits=50000
+[Stage 4] B1 round 3 (OK): p50=5316ns p95=8502ns mean=7209.22ns ok=50000 bpf_hits=50000
+[trace_loader] B1_r4 (pid=1410, cgid=433): bpf_hits=50000
+[Stage 4] B1 round 4 (OK): p50=5844ns p95=9938ns mean=8331.69ns ok=50000 bpf_hits=50000
+[Stage 4] B0 round 4 (OK): p50=4680ns p95=7944ns mean=6901.16ns ok=50000 bpf_hits=0
+[Stage 4] B0 round 5 (OK): p50=4928ns p95=8452ns mean=7047.59ns ok=50000 bpf_hits=0
+[trace_loader] B1_r5 (pid=1910, cgid=610): bpf_hits=50000
+[Stage 4] B1 round 5 (OK): p50=5376ns p95=9859ns mean=7414.83ns ok=50000 bpf_hits=50000
+[trace_loader] B1_r6 (pid=2122, cgid=669): bpf_hits=50000
+[Stage 4] B1 round 6 (OK): p50=5558ns p95=9185ns mean=7425.86ns ok=50000 bpf_hits=50000
+[Stage 4] B0 round 6 (OK): p50=5321ns p95=9073ns mean=7124.86ns ok=50000 bpf_hits=0
+[Stage 4] B0 round 7 (OK): p50=5300ns p95=8806ns mean=7359.81ns ok=50000 bpf_hits=0
+[trace_loader] B1_r7 (pid=2622, cgid=846): bpf_hits=50000
+[Stage 4] B1 round 7 (OK): p50=5433ns p95=8635ns mean=7351.37ns ok=50000 bpf_hits=50000
+[trace_loader] B1_r8 (pid=2831, cgid=905): bpf_hits=50000
+[Stage 4] B1 round 8 (OK): p50=5382ns p95=8805ns mean=7393.10ns ok=50000 bpf_hits=50000
+[Stage 4] B0 round 8 (OK): p50=5439ns p95=9368ns mean=6940.11ns ok=50000 bpf_hits=0
+[Stage 4] B0 round 9 (OK): p50=5158ns p95=8646ns mean=7176.63ns ok=50000 bpf_hits=0
+[trace_loader] B1_r9 (pid=3329, cgid=1082): bpf_hits=50000
+[Stage 4] B1 round 9 (OK): p50=5710ns p95=9337ns mean=7575.42ns ok=50000 bpf_hits=50000
+[trace_loader] B1_r10 (pid=3543, cgid=1141): bpf_hits=50000
+[Stage 4] B1 round 10 (OK): p50=6015ns p95=10279ns mean=8571.73ns ok=50000 bpf_hits=50000
+[Stage 4] B0 round 10 (OK): p50=5001ns p95=8115ns mean=6598.33ns ok=50000 bpf_hits=0
+=== Guest script exited with code 0 ===
+/sbin/virtualfp-init: line 41: poweroff: command not found
+[   28.245697] sysrq: Power Off
+[   28.246923] ACPI: PM: Preparing to enter system sleep state S5
+[   28.248149] reboot: Power down

@@ -1,0 +1,12 @@
+{
+  "label": "ref_fallback",
+  "mode": "create",
+  "path": "/bench/create_ref",
+  "total_calls": 5000,
+  "ok_calls": 5000,
+  "fail_calls": 0,
+  "batch_ns": 180372034,
+  "mean_ns": 24451.63,
+  "p50_ns": 15324,
+  "p95_ns": 27385
+}

@@ -1,0 +1,17 @@
+{
+  "label": "mp_baseline-clang16_n5_r4",
+  "syscall": "openat",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 418375448,
+  "mean_ns": 7263.89,
+  "min_ns": 4940,
+  "p50_ns": 5754,
+  "p95_ns": 8795,
+  "p99_ns": 22142,
+  "max_ns": 10379935
+}

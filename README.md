@@ -25,6 +25,7 @@
 2. [專案結構（Repository Structure）](#2-專案結構repository-structure)
 3. [實驗環境與核心設定（Experimental Environment & Setup）](#3-實驗環境與核心設定experimental-environment--setup)
 4. [Artifact 完整重現指南（Artifact Reproduction Guide）](#4-artifact-完整重現指南artifact-reproduction-guide)
+   - [5 分鐘互動式實機 Demo 腳本與展示項目](#步驟-55-分鐘互動式實機-demo-腳本與展示項目interactive-live-demo)
 5. [實驗結果與關鍵發現（Experimental Results & Key Findings）](#5-實驗結果與關鍵發現experimental-results--key-findings)
    - [RQ1：Linux 最佳化限制、Microbenchmark 與活體機制驗證](#rq1linux-最佳化限制microbenchmark-與活體機制驗證)
    - [RQ2：同編譯器靜態成本拆解與硬體 vPMU 微架構診斷](#rq2同編譯器靜態成本拆解與硬體-vpmu-微架構診斷)
@@ -36,6 +37,7 @@
 6. [完整 19 張實驗圖表索引（Artifact Figure Index）](#6-完整-19-張實驗圖表索引artifact-figure-index)
 7. [研究限制與效度威脅（Limitations & Threats to Validity）](#7-研究限制與效度威脅limitations--threats-to-validity)
 8. [參考文獻與引用格式（References & Citation）](#8-參考文獻與引用格式references--citation)
+9. [AI 工具使用聲明（AI Usage Disclosure）](#9-ai-工具使用聲明ai-usage-disclosure)
 
 ---
 
@@ -79,6 +81,7 @@ Linux x86-64 `kprobes` 仰賴兩項既有最佳化機制來降低軟體斷點（
 │   ├── analyze_kprobe_coverage.py / analyze_linux_opt_limits.py
 │   ├── find_{multiprobe,nonemul,midfunc,security}_sites.py
 │   ├── run_{all_experiments,extended,blindspot,midfunc,secpmu,linux_opt,uno_vuln}_*.sh
+│   ├── run_demo.sh / run_demo_guest.sh / demo_table.py  # 5 分鐘互動式 Demo 執行器與終端機表格渲染器
 │   └── plot*.py                  # 產出全部 19 張視覺化圖表與統計摘要 JSON
 └── results/                      # 完整實驗證據：原始 Log、輪次 CSV、統計摘要 JSON、活體 GDB 紀錄與 19 張圖表
     ├── *.png                     # 19 張完整實驗圖表（詳見第 6 節索引）
@@ -196,6 +199,43 @@ python3 ./scripts/analyze_linux_opt_limits.py "$PWD"
 ./scripts/run_uno_vuln_pipeline.sh run
 ./scripts/run_uno_vuln_pipeline.sh plot
 ```
+
+### 步驟 5：5 分鐘互動式實機 Demo 腳本與展示項目（Interactive Live Demo）
+
+為方便於口試或簡報現場快速展示本系統所有實作功能，專案提供獨立的互動式 Demo 工具鏈（[scripts/run_demo.sh](scripts/run_demo.sh)、[scripts/run_demo_guest.sh](scripts/run_demo_guest.sh) 與 [scripts/demo_table.py](scripts/demo_table.py)）：
+
+- **結果完全隔離**：Demo 執行期間僅唯讀讀取 `results/evidence/` 靜態掛點清單，所有即時 JSON/CSV 與 QEMU console log 均寫入 `build/demo_out/`，**絕不覆蓋 `results/` 內既有完整實驗資料**。
+- **終端機表格化輸出**：預設自動收斂冗長的核心開機 `dmesg` 與 Docker 映像載入進度，待 Guest 執行完畢後立即以中英文對齊之 Unicode 框線＋ANSI 配色表格呈現核心指標與講解重點（建議終端機寬度 ≥ 110 字元）。
+
+#### 常用操作指令（`[Host]`）
+
+```bash
+# 一鍵依序展示完整 5 段主流程（每段結束按 Enter 繼續，實機總執行耗時約 70 秒）
+./scripts/run_demo.sh all
+
+# 連續執行不暫停
+./scripts/run_demo.sh all --no-pause
+
+# 單獨執行特定展示項目（part1 | part2 | part2-opt | part3 | part4 | part5）
+./scripts/run_demo.sh part4
+
+# 不重跑 QEMU，直接從上次 build/demo_out/ 結果即時重繪表格（適合預覽排版／字體大小）
+./scripts/run_demo.sh part4 --replay
+
+# 顯示完整 QEMU/KVM 原始執行輸出（供除錯或檢視底層日誌）
+./scripts/run_demo.sh part2 --verbose
+```
+
+#### Demo 展示實驗項目總覽
+
+| 指令 | 對應模組（`src/`） | 預估耗時 | 實機展示之實驗項目與終端機表格內容 |
+|---|---|---:|---|
+| `./scripts/run_demo.sh part1` | 全部 6 大模組 + `results/evidence/` | `< 1s` | 呈現 6 大 eBPF 模組總覽，並並列比對 `do_filp_open` 編譯期前一條指令（Baseline `48 89 de` vs. Uno `0f 1f 44 00 08` 5B NOP）、活體 GDB 記憶體改寫（`int3 (0xcc)` vs. `call kprobe_nop_tramp`）、全核心 Trapless 率（`51.4% → 95.9%`）與微基準加速（`15.4×`）。 |
+| `./scripts/run_demo.sh part2` | `core_bench/` | `~7s` | 於 Uno QEMU/KVM 同時啟動兩個隔離 Docker 容器（Container A：`10,000` 次、Container B：`50,000` 次 `openat()`），以表格對帳 Userspace 呼叫數、cgroup v2 eBPF Hits（`100% MATCH`、`Fail = 0`）、p50 延遲與 `do_filp_open+0xb0 [OPTIMIZED]` 狀態。 |
+| `./scripts/run_demo.sh part2-opt` | `hook_spectrum/` | `~29s` | *（可選對比）*依序啟動 `baseline-clang16` 與 `uno` 核心，實測同一函式 `__x64_sys_pread64()` 內 5 種最佳化狀態（Jump-Opt、`<5B` BB 邊界、撞 `js`、`callq`、`0xf6` 雙陷阱）空 Handler 純探針開銷，直觀對比原版 `1/5 OPT` 延遲斷崖（約 `3.4×`）與 Uno `5/5 OPT` 全面壓平。 |
+| `./scripts/run_demo.sh part3` | `midfunc_observe/` | `~10s` | **表 A**：於內聯函式 `open_last_lookups()`（`path_openat+0x250 [OPTIMIZED]`）同步分流三容器 RCU Fast-Path、`O_CREAT` REF-Walk 與 `-ENOENT` 並輸出核心內 `log2` 直方圖 p50（`0.00%` 掉包）；**表 B**：現場對比 `BPF_RB_NO_WAKEUP` 批次輪詢與預設即時喚醒（IPI 暴衝 `+22 µs`）之 `>25×` 喚醒調校成效。 |
+| `./scripts/run_demo.sh part4` | `runtime_security/` + `pmu_diagnosis/` | `~15s` | **表 A & B**：部署 Mini-Tetragon 20 條中段規則（`20/20 [OPT]`）＋ `cgroup/connect4` 主動阻斷，對比 Benign（`0` 誤報、全放行）與 Attacker（捕獲 `/etc/shadow`、`/bench/secret_key`、`execve`、`commit_creds`、逃逸與 Port `9999` 主動 `BLOCKED (-EPERM)`）；**表 C**：即時讀取 5 種未掛探針 Syscall 之 Intel 硬體 vPMU（`Cycles`、`Insns`、`IPC`、`L1-I Miss`、`iTLB Miss`、`Branch Miss`）。 |
+| `./scripts/run_demo.sh part5` | `uno_vuln_guard/` | `~36s` | **表 A**：活體觸發並緩解 4 項上游漏洞——（1）`strncpy_from_user+0xc1` SMAP `EFLAGS.AC=1` 100% Fail-Closed 中止；（2）`{do,undo}_nop_opt` TOCTOU 切換盲窗（雙層 `fentry` 100% 補抓漏報事件）；（3）載入 `1,047` 筆分支繞過黑名單並即時告警 `migrate_pages+0x10ab`（`1/1`）；（4）活體證實 `/sys/kernel/debug/kprobes/blacklist` 漏列 `kprobe_nop_tramp`。**表 B**：5 輪交錯 × 50,000 次 `openat()` 配對中位數防護開銷實測。 |
 
 ---
 
@@ -454,3 +494,17 @@ Baseline 一旦離開函式入口進入中段不可模擬點，開銷立即飆�
   note         = {Artifact repository built on Linux 6.3.6, LLVM/Clang 16, and QEMU/KVM}
 }
 ```
+
+---
+
+## 9. AI 工具使用聲明（AI Usage Disclosure）
+
+本專案於研究實作與工程自動化過程中，秉持透明與可重現原則，將大型語言模型／AI 編碼代理（Coding Agent）作為開發協作工具使用，具體分工與驗證界線如下：
+
+1. **AI 輔助之開發與分析環節**：
+   - **建置與實驗管線自動化**：協助撰寫低記憶體 `Release` 版建置腳本（`Dockerfile.uno-build`）、QEMU/KVM 多核心實驗編排腳本（`scripts/run_*_{guest,pipeline}.sh`）、vmlinux 反組譯靜態分析工具（`analyze_*.py`、`find_*_sites.py`）、19 張視覺化繪圖腳本（`plot*.py`），以及終端機表格化互動 Demo 腳本（`run_demo.sh`、`run_demo_guest.sh`、`demo_table.py`）。
+   - **eBPF 與 Userspace 程式碼協作**：協助草擬、除錯與重構 `src/` 下 6 大 eBPF 模組（包含 CO-RE／指標偏移讀取、eBPF Verifier 邊界檢查修補、`BPF_RB_NO_WAKEUP` 環形緩衝區調校與 `PERF_EVENT_ARRAY` vPMU 讀取）。
+   - **程式碼審計與文件潤飾**：輔助檢視上游 `atc24-uno-kprobe` 之 `nop-opt.c` / `nop-opt_64.S` 實作潛在缺陷，並協助整理 `README.md`、實驗報告與 Demo 簡報講稿之排版結構。
+2. **人工主導設計與實機實證保證**：
+   - **零捏造數據**：本專案所有實驗數據（涵蓋逾 1,000 輪 QEMU/KVM 容器壓測、活體 GDB 記憶體轉儲、Intel Icelake 硬體 vPMU 計數器讀值、Mini-Tetragon 攻防阻斷紀錄與 4 項 Uno-kprobe 漏洞實機重現證據）皆由本機實際編譯三顆核心並執行取得，完整原始日誌、CSV 與 JSON 均留存於 `results/` 供獨立核驗，未包含任何由 AI 臆測或生成之模擬數值。
+   - **完整檢驗責任**：所有研究問題（RQ1–RQ6）之實驗設計、三核心編譯器控制組設定、對照組隔離邏輯、異常數值排查與最終程式碼／結論之正確性，均由專案作者親自審查並負完全責任。

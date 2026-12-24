@@ -1,0 +1,17 @@
+{
+  "label": "lo_boost_only_next_nb_kprobe_empty_r1",
+  "syscall": "read",
+  "path": "/bench/target",
+  "cpu": 1,
+  "warmup": 2000,
+  "total_calls": 50000,
+  "ok_calls": 50000,
+  "fail_calls": 0,
+  "batch_ns": 30715891,
+  "mean_ns": 591.32,
+  "min_ns": 528,
+  "p50_ns": 554,
+  "p95_ns": 572,
+  "p99_ns": 669,
+  "max_ns": 64646
+}

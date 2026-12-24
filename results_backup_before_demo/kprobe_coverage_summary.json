@@ -1,0 +1,118 @@
+{
+  "kernels": {
+    "baseline": {
+      "mode": "baseline",
+      "elf_sizes": {
+        "vmlinux_text_bytes": 26638899,
+        "vmlinux_data_bytes": 8169183,
+        "vmlinux_bss_bytes": 16011264,
+        "bzimage_bytes": 11568464,
+        "do_filp_open_bytes": 308,
+        "path_openat_bytes": 3301,
+        "do_sys_openat2_bytes": 330,
+        "kprobe_bench_test_func_bytes": 92
+      },
+      "full_text": {
+        "total_insns": 3921275,
+        "uno_nop5_inserted": 0,
+        "boostable_insns": 3093897,
+        "non_boostable_insns": 827378,
+        "non_boostable_pct": 21.1,
+        "non_boostable_with_nop5": 0,
+        "non_boostable_rescued_pct": 0.0,
+        "boostable_bb_tail_with_nop5": 0,
+        "call_insns": 202359,
+        "call_with_nop5": 0,
+        "call_rescued_pct": 0.0,
+        "boostable_coverage_pct": 78.9,
+        "uno_trapless_coverage_pct": 78.9
+      },
+      "vfs_openat_funcs": {
+        "total_insns": 1333,
+        "uno_nop5_count": 0,
+        "non_boost_total": 456,
+        "non_boost_with_nop5": 0,
+        "call_total": 122,
+        "call_with_nop5": 0,
+        "non_boostable_rescued_pct": 0.0,
+        "call_rescued_pct": 0.0
+      }
+    },
+    "baseline-clang16": {
+      "mode": "baseline-clang16",
+      "elf_sizes": {
+        "vmlinux_text_bytes": 26658230,
+        "vmlinux_data_bytes": 8165191,
+        "vmlinux_bss_bytes": 15978496,
+        "bzimage_bytes": 11562112,
+        "do_filp_open_bytes": 318,
+        "path_openat_bytes": 3393,
+        "do_sys_openat2_bytes": 330,
+        "kprobe_bench_test_func_bytes": 92
+      },
+      "full_text": {
+        "total_insns": 3923088,
+        "uno_nop5_inserted": 0,
+        "boostable_insns": 3092508,
+        "non_boostable_insns": 830580,
+        "non_boostable_pct": 21.17,
+        "non_boostable_with_nop5": 0,
+        "non_boostable_rescued_pct": 0.0,
+        "boostable_bb_tail_with_nop5": 0,
+        "call_insns": 202354,
+        "call_with_nop5": 0,
+        "call_rescued_pct": 0.0,
+        "boostable_coverage_pct": 78.83,
+        "uno_trapless_coverage_pct": 78.83
+      },
+      "vfs_openat_funcs": {
+        "total_insns": 1355,
+        "uno_nop5_count": 0,
+        "non_boost_total": 457,
+        "non_boost_with_nop5": 0,
+        "call_total": 122,
+        "call_with_nop5": 0,
+        "non_boostable_rescued_pct": 0.0,
+        "call_rescued_pct": 0.0
+      }
+    },
+    "uno": {
+      "mode": "uno",
+      "elf_sizes": {
+        "vmlinux_text_bytes": 31062521,
+        "vmlinux_data_bytes": 8165271,
+        "vmlinux_bss_bytes": 15769600,
+        "bzimage_bytes": 12209552,
+        "do_filp_open_bytes": 415,
+        "path_openat_bytes": 4950,
+        "do_sys_openat2_bytes": 488,
+        "kprobe_bench_test_func_bytes": 107
+      },
+      "full_text": {
+        "total_insns": 3879957,
+        "uno_nop5_inserted": 838082,
+        "boostable_insns": 3049325,
+        "non_boostable_insns": 830632,
+        "non_boostable_pct": 21.41,
+        "non_boostable_with_nop5": 754043,
+        "non_boostable_rescued_pct": 90.78,
+        "boostable_bb_tail_with_nop5": 80819,
+        "call_insns": 202373,
+        "call_with_nop5": 201243,
+        "call_rescued_pct": 99.44,
+        "boostable_coverage_pct": 78.59,
+        "uno_trapless_coverage_pct": 98.03
+      },
+      "vfs_openat_funcs": {
+        "total_insns": 1362,
+        "uno_nop5_count": 471,
+        "non_boost_total": 457,
+        "non_boost_with_nop5": 431,
+        "call_total": 122,
+        "call_with_nop5": 122,
+        "non_boostable_rescued_pct": 94.31,
+        "call_rescued_pct": 100.0
+      }
+    }
+  }
+}

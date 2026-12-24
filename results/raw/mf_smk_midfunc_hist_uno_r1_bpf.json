@@ -5,12 +5,12 @@
   "poll_ms": 1,
   "kprobes": {
     "rcu_fast": "ffffffff814cbd00  k  do_filp_open+0xb0    [OPTIMIZED]",
-    "ref_fallback": "ffffffff814d4f37  k  legitimize_links+0x17    [OPTIMIZED]",
+    "ref_fallback": "ffffffff814cc050  k  path_openat+0x250    [OPTIMIZED]",
     "estale_retry": "ffffffff814cbdd3  k  do_filp_open+0x183    [OPTIMIZED]"
   },
   "global": {
     "rcu_hits": 1025,
-    "ref_hits": 1094,
+    "ref_hits": 3,
     "estale_hits": 0,
     "matched_opens": 1000,
     "rb_submitted": 0,
@@ -21,22 +21,22 @@
   "targets": [
     {
       "label": "worker",
-      "pid": 837,
+      "pid": 836,
       "cgroup_id": 315,
       "total_opens": 1000,
-      "rcu_fast_opens": 0,
-      "ref_fallback_opens": 1000,
+      "rcu_fast_opens": 1000,
+      "ref_fallback_opens": 0,
       "estale_retry_opens": 0,
       "error_opens": 0,
-      "kernel_mean_ns": 5009.17,
-      "kernel_min_ns": 3221,
-      "kernel_max_ns": 880635,
-      "kernel_hist_p50_ns": 3230.4,
-      "kernel_hist_p95_ns": 6939.5,
+      "kernel_mean_ns": 14373.13,
+      "kernel_min_ns": 4441,
+      "kernel_max_ns": 6763566,
+      "kernel_hist_p50_ns": 6392.0,
+      "kernel_hist_p95_ns": 14057.9,
       "last_open_flag": 32768,
       "last_err_code": 0,
       "last_filename": "/bench/fast_target",
-      "hist_slots": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 866, 121, 6, 3, 2, 0, 1, 0, 1, 0, 0, 0, 0]
+      "hist_slots": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 892, 81, 10, 13, 2, 0, 0, 1, 0, 0, 1, 0]
     }
   ],
   "sample_events": [

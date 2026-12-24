@@ -1,0 +1,12 @@
+{
+  "label": "smk_fentry_fexit_hist_r1",
+  "mode": "rcu",
+  "path": "/bench/fast_target",
+  "total_calls": 1000,
+  "ok_calls": 1000,
+  "fail_calls": 0,
+  "batch_ns": 10928809,
+  "mean_ns": 9777.62,
+  "p50_ns": 7243,
+  "p95_ns": 11984
+}
